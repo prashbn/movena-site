@@ -1,5 +1,4 @@
-/* Copy-only owner variant of the original homepage. Layout, photos and motion
-   continue to come from home.css, home-discovery.css and motion.css. */
+/* Owner variant of the original homepage, plus the optional seasonal offer. */
 .home-owner-copy .hero .owner-eyebrow {
   max-width: 42ch;
   margin: 0 0 1.2rem;
@@ -7,4 +6,98 @@
   font-size: .82rem;
   font-weight: 550;
   line-height: 1.55;
+}
+
+.home-owner-copy .home-trial-promo {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: clamp(1.5rem, 4vw, 4rem);
+  width: calc(100% - 2 * var(--site-gutter));
+  max-width: var(--home-content-width);
+  margin: 0 auto var(--home-section-gap);
+  padding: clamp(1.65rem, 3.5vw, 3.5rem);
+  border: 1px solid #e6d8c2;
+  border-radius: var(--radius-panel-premium);
+  background:
+    radial-gradient(circle at 88% 12%, rgba(189, 146, 79, 0.22), transparent 36%),
+    linear-gradient(115deg, #faf5eb, #fffdf9 68%);
+  box-shadow: 0 18px 44px -34px rgba(92, 70, 39, 0.36);
+}
+
+.home-owner-copy .home-trial-promo__copy {
+  max-width: 50rem;
+}
+
+.home-owner-copy .home-trial-promo__eyebrow {
+  margin: 0 0 0.85rem;
+  color: #806037;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.home-owner-copy .home-trial-promo h2 {
+  max-width: 23ch;
+  margin: 0;
+  color: #1c2631;
+  font-size: clamp(2rem, 3.4vw, 3.35rem);
+}
+
+.home-owner-copy .home-trial-promo__detail {
+  max-width: 65ch;
+  margin: 1rem 0 0;
+  color: #555d65;
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.home-owner-copy .home-trial-promo__link {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 3rem;
+  padding: 0.65rem 1.2rem;
+  border-radius: 999px;
+  background: #1c2631;
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.home-owner-copy .home-trial-promo__link:hover,
+.home-owner-copy .home-trial-promo__link:focus-visible {
+  background: #354354;
+  color: #fff;
+}
+
+:root[data-theme="dark"] .home-owner-copy .home-trial-promo {
+  border-color: #675b4b;
+  background:
+    radial-gradient(circle at 88% 12%, rgba(193, 150, 83, 0.19), transparent 36%),
+    linear-gradient(115deg, #282722, #1d242c 72%);
+}
+
+:root[data-theme="dark"] .home-owner-copy .home-trial-promo__eyebrow {
+  color: #efc78f;
+}
+
+:root[data-theme="dark"] .home-owner-copy .home-trial-promo h2,
+:root[data-theme="dark"] .home-owner-copy .home-trial-promo__detail {
+  color: #f7f2e9;
+}
+
+@media (max-width: 760px) {
+  .home-owner-copy .home-trial-promo {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .home-owner-copy .home-trial-promo__link {
+    align-self: flex-start;
+  }
 }

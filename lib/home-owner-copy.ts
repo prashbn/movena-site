@@ -1,6 +1,6 @@
-// Owner wording applied to the preserved homepage markup. Its photos, sections,
-// classes, links and media remain in the original layout.
-export function rewriteHomepageForOwners(original: string): string {
+// Owner wording applied to the preserved homepage markup. The seasonal trial
+// block is inserted only when the catalogue confirms the offer at build time.
+export function rewriteHomepageForOwners(original: string, showTrialPromotion = false): string {
   const replacements = [
     ["<h1>The gym platform that remembers the training.</h1>", "<p class=\"owner-eyebrow\">One location or many. Five spreadsheets. No idea what's working.</p>\n        <h1>Run every location from one place.</h1>"],
     ["Memberships, payments, bookings, team management and workout programming. Plus a training history members keep.", "Memberships, bookings, payments, programs, waivers, check-ins and door access, with every coach's classes and every task in view. Start with one location; add the next on the same system."],
@@ -26,8 +26,21 @@ export function rewriteHomepageForOwners(original: string): string {
     ["Single sites and multi-location groups. Tell us about yours.", "You shouldn’t have to change systems to grow. Tell us where your business is today and where you want to take it."],
   ] as const;
 
-  return replacements.reduce((markup, [before, after]) => {
+  const rewritten = replacements.reduce((markup, [before, after]) => {
     if (!markup.includes(before)) throw new Error(`Preserved homepage copy not found: ${before}`);
     return markup.replace(before, after);
   }, original);
+
+  if (!showTrialPromotion) return rewritten;
+  const facts = '<div class="facts">';
+  if (!rewritten.includes(facts)) throw new Error("Homepage facts section not found for trial promotion");
+  return rewritten.replace(facts, `<section class="home-trial-promo" aria-labelledby="home-trial-promo-heading">
+  <div class="home-trial-promo__copy">
+    <p class="home-trial-promo__eyebrow">Your Christmas gift came early.</p>
+    <h2 id="home-trial-promo-heading">Your first 90 days of Movena plan fees are on us.</h2>
+    <p class="home-trial-promo__detail">For new gyms on Movena One or Collective. Stripe processing and Stripe Billing fees, plus Movena’s platform administration fee, still apply where relevant.</p>
+  </div>
+  <a class="home-trial-promo__link" href="/pricing/">See the plans <span aria-hidden="true">↗</span></a>
+</section>
+${facts}`);
 }

@@ -103,7 +103,20 @@ test("resolveCommercialPricing: live when the app answers, committed strings on 
     () => resolveCommercialPricing({ MOVENA_APP_ORIGIN: "https://app.example.test/" }),
   );
   assert.equal(live.source, "live");
-  assert.deepEqual(seen, ["https://app.example.test/api/public/pricing"]);
+  assert.match(seen[0], /^https:\/\/app\.example\.test\/api\/public\/pricing\?siteBuild=[0-9a-z]+$/);
+
+  const buildSpecific = await withFetch(
+    async (url) => {
+      seen.push(url);
+      return new Response(JSON.stringify(payload), { status: 200 });
+    },
+    () => resolveCommercialPricing({
+      MOVENA_APP_ORIGIN: "https://app.example.test",
+      VERCEL_GIT_COMMIT_SHA: "a".repeat(40),
+    }),
+  );
+  assert.equal(buildSpecific.source, "live");
+  assert.equal(seen.at(-1), "https://app.example.test/api/public/pricing?siteBuild=aaaaaaaaaaaa");
 
   const badStatus = await withFetch(
     async () => new Response("nope", { status: 503 }),

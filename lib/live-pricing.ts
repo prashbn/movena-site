@@ -22,6 +22,8 @@ import {
 } from "./commercial.ts";
 import { siteConfig } from "./site-config.ts";
 
+const localBuildKey = Date.now().toString(36);
+
 /** Shape served by gym-os `src/lib/services/public-pricing.ts`. */
 export interface PublicPricingPayload {
   generatedAt: string;
@@ -52,7 +54,7 @@ export interface CommercialPackage {
   id: (typeof movenaPackages)[number]["id"];
   name: string;
   price: string;
-  /** "30-day free trial" for a new gym, or null when unknown or none. */
+  /** Trial label for a new gym, or null when unknown or none. */
   trial: string | null;
   positioning: string;
   highlights: readonly string[];
@@ -198,10 +200,15 @@ export async function resolveCommercialPricing(
 ): Promise<CommercialPricing> {
   if (env.MOVENA_LIVE_PRICING?.trim().toLowerCase() === "off") return staticCommercialPricing();
   const origin = (env.MOVENA_APP_ORIGIN?.trim() || siteConfig.appOrigin).replace(/\/+$/, "");
+  // Next's force-cache can survive between deployments. A new commit must read
+  // the current trial policy instead of reusing the previous build's answer.
+  const commitSha = env.VERCEL_GIT_COMMIT_SHA?.trim();
+  const buildKey = commitSha && /^[0-9a-f]{40}$/i.test(commitSha)
+    ? commitSha.slice(0, 12) : localBuildKey;
   try {
     // A literal `fetch(` on purpose: the architecture guard counts fetch call
     // sites by that token, and this module is on its allowlist.
-    const res = await fetch(`${origin}/api/public/pricing`, {
+    const res = await fetch(`${origin}/api/public/pricing?siteBuild=${buildKey}`, {
       headers: { accept: "application/json" },
       cache: "force-cache",
     });
