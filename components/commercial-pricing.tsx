@@ -78,9 +78,10 @@ export async function PackageCards() {
         </div>
         {packages.some((plan) => plan.trial) ? (
           <p className="pricing-trial-note">
-            The trial waives Movena plan fees for new gyms. Stripe processing and
-            Stripe Billing fees, and Movena’s platform administration fee, still
-            apply where relevant.
+            For eligible new gyms, the trial shown above is applied automatically
+            at checkout. No code needed. It waives Movena subscription fees.
+            Stripe processing and Stripe Billing fees, plus Movena’s platform
+            administration fee, still apply where relevant.
           </p>
         ) : null}
       </div>

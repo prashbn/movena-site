@@ -44,6 +44,7 @@ export function rewriteHomepageForOwners(original: string, showTrialPromotion = 
       <h2 id="home-trial-promo-heading">90 days on us.</h2>
       <p class="home-trial-promo__support">Your first 90 days of Movena subscription fees are on us.</p>
       <a class="home-trial-promo__link" href="/pricing/">See the plans <span aria-hidden="true">↗</span></a>
+      <p class="home-trial-promo__checkout">For eligible new gyms, the 90-day subscription trial is applied automatically at checkout. No code needed.</p>
     </div>
     <div class="home-trial-promo__art" aria-hidden="true">
       <img src="/christmas-gift.webp" width="960" height="640" loading="lazy" alt="">

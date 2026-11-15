@@ -136,6 +136,14 @@
   color: #fff;
 }
 
+.home-owner-copy .home-trial-promo__checkout {
+  max-width: 37rem;
+  margin: 0.8rem 0 0;
+  color: #3e4c48;
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
 .home-owner-copy .home-trial-promo__art {
   min-width: 0;
   align-self: center;
