@@ -35,8 +35,9 @@ test("the optional homepage block states what the trial covers and links to pric
   const visible = rewriteHomepageForOwners(original, true);
   assert.doesNotMatch(hidden, /Christmas gift came early/);
   assert.match(visible, /Christmas gift came early/);
-  assert.match(visible, /first 90 days of Movena plan fees/);
-  assert.match(visible, /Stripe processing and Stripe Billing fees/);
-  assert.match(visible, /Movena’s platform administration fee/);
-  assert.match(visible, /href="\/pricing\/"/);
+  assert.match(visible, /<h2 id="home-trial-promo-heading">90 days on us\.<\/h2>/);
+  assert.match(visible, /Your first 90 days of Movena subscription fees are on us\./);
+  assert.ok(visible.includes("For new gyms on Movena One or Collective. Stripe processing and Stripe Billing fees, plus Movena’s platform administration fee, still apply where relevant."));
+  assert.match(visible, /src="\/christmas-gift\.webp"[^>]*alt=""/);
+  assert.match(visible, /href="\/pricing\/">See the plans/);
 });
