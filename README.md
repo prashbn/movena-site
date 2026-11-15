@@ -28,6 +28,18 @@ tokens rather than creating page-specific colour palettes.
 See [Movena visual design and approved colour palette](docs/design-guidelines.md)
 before changing colours, surfaces, branded integrations, or shared components.
 
+## Christmas trial promotion
+
+The homepage promotion is on by default. Set `MOVENA_CHRISTMAS_PROMO=off` in the
+relevant Vercel environment and redeploy to hide the promotion block. Remove
+that value or set it to `on` and redeploy to show it again. Preview and Production
+can be controlled separately.
+
+The block appears only when the public Movena pricing feed confirms a 90-day
+trial for both Movena One and Collective. The pricing cards also read their
+trial length from that feed at build time. Changing the trial policy requires
+a new site deployment to update these static pages.
+
 ## Contact form configuration
 
 The `/contact/` form posts to the server-only `/api/contact/` route. The route
