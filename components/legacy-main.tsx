@@ -7,6 +7,7 @@ import { HomeEnquiryStory } from "./home-enquiry-story";
 import { HomeBusinessConstellation } from "./home-business-constellation";
 import { HomeTrainingDisciplines } from "./home-training-connection";
 import { AiConnections } from "./ai-connections";
+import { PlatformWebsiteJourney } from "./platform-website-journey";
 import { rewriteHomepageForOwners } from "@/lib/home-owner-copy";
 import { rewriteMarketingPageCopy } from "@/lib/marketing-page-copy";
 
@@ -30,6 +31,18 @@ export function LegacyMain({ source, ownerHomepage = false, showTrialPromotion =
       if (section.startsWith('<section id="disciplines">')) return <HomeTrainingDisciplines key="disciplines" ownerFirst={ownerHomepage} />;
       return <div key={index} dangerouslySetInnerHTML={{ __html: section }} />;
     })}</main>;
+  }
+  if (source === "platform/index.html") {
+    const marker = '<div class="wrap-band" style="margin-top:80px">';
+    const insertion = markup.indexOf(marker);
+    if (insertion === -1) throw new Error("Platform website section insertion point missing");
+    return (
+      <main id="main">
+        <div dangerouslySetInnerHTML={{ __html: markup.slice(0, insertion) }} />
+        <PlatformWebsiteJourney />
+        <div dangerouslySetInnerHTML={{ __html: markup.slice(insertion) }} />
+      </main>
+    );
   }
   return (
     <main

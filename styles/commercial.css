@@ -209,6 +209,43 @@
   line-height: 1.55;
 }
 
+.pricing-membership-options {
+  border-top: 1px solid var(--site-line);
+  background: var(--site-surface-tint);
+}
+
+.pricing-membership-options__list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0;
+}
+
+.pricing-membership-options__list > div {
+  min-width: 0;
+  padding: clamp(1.25rem, 2vw, 1.75rem);
+  border: 1px solid var(--site-line);
+  border-radius: var(--radius-panel-premium);
+  background: var(--site-surface);
+}
+
+.pricing-membership-options__list dt {
+  color: var(--site-ink);
+  font-size: 1.15rem;
+  font-weight: 650;
+}
+
+.pricing-membership-options__list dd {
+  margin: 0.75rem 0 0;
+  color: var(--site-ink-soft);
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+@media (max-width: 860px) {
+  .pricing-membership-options__list { grid-template-columns: 1fr; }
+}
+
 .pricing-card--enterprise .pricing-card__price,
 .pricing-card--enterprise .pricing-card__positioning {
   color: var(--site-white);

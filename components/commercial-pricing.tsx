@@ -185,6 +185,33 @@ export async function PackageComparison() {
   );
 }
 
+export function MembershipOptions() {
+  return (
+    <section className="commercial-section pricing-membership-options" aria-labelledby="pricing-membership-options-heading">
+      <div className="commercial-wrap">
+        <div className="commercial-section__heading">
+          <p className="commercial-kicker">Membership options</p>
+          <h2 id="pricing-membership-options-heading">Set the rules that fit your gym.</h2>
+        </div>
+        <dl className="pricing-membership-options__list">
+          <div>
+            <dt>Joining fees</dt>
+            <dd>Set a one-off joining fee on a membership plan. Your team can change or waive it when signing up a member through the staff checkout.</dd>
+          </div>
+          <div>
+            <dt>Promotion codes</dt>
+            <dd>Offer a discount on eligible memberships or packs paid through Stripe. Codes do not discount joining fees.</dd>
+          </div>
+          <div>
+            <dt>Unused sessions</dt>
+            <dd>Choose whether unused sessions from a limited recurring membership carry forward, and how long they last. Carry starts switched off.</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+  );
+}
+
 export function CommercialCta() {
   return (
     <section className="commercial-cta" aria-labelledby="commercial-cta-heading">

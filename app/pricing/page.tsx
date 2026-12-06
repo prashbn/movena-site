@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 
 import {
   CommercialCta,
+  MembershipOptions,
   OptionalAddOns,
   PackageCards,
   PackageComparison,
@@ -35,6 +36,7 @@ export default function PricingPage() {
       <PackageCards />
       <PlatformFee />
       <PackageComparison />
+      <MembershipOptions />
       <OptionalAddOns />
       <CommercialCta />
     </CommercialPageShell>
