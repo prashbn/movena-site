@@ -52,12 +52,14 @@
   text-transform: uppercase;
 }
 
+.marketing-page .platform-proof__demos h3,
 .marketing-page .platform-proof__copy h3,
 .marketing-page .platform-proof__card h3 {
   margin: 0.75rem 0 0;
   letter-spacing: -0.035em;
 }
 
+.marketing-page .platform-proof__demos h3,
 .marketing-page .platform-proof__copy h3 {
   font-size: clamp(1.75rem, 3vw, 2.65rem);
 }
@@ -167,6 +169,24 @@
 
 .marketing-page .platform-proof__card h3 {
   font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+}
+
+.marketing-page .platform-proof__demos {
+  padding: 0;
+  margin-top: clamp(3rem, 6vw, 5rem);
+  scroll-margin-top: 6rem;
+}
+
+.marketing-page .platform-proof__demos picture {
+  display: block;
+  margin-top: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+.marketing-page .platform-proof__demos img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: clamp(0.5rem, 1.5vw, var(--radius-panel-premium));
 }
 
 .marketing-page .platform-proof__note {

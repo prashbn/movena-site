@@ -2,7 +2,7 @@ export const businessTypes = [
   {
     name: "Functional fitness",
     description:
-      "Put the class workout on a paired TV. Coaches can start the timer, pause between rounds and show exercise demos where available.",
+      "Put the class workout on a paired TV. Coaches can start the timer, pause between rounds and move to the next exercise block.",
     capabilities: ["Timetable and waitlists", "TV workouts", "Interval timers"],
   },
   {

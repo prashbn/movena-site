@@ -395,7 +395,7 @@ async function runContract() {
     "Accounting exports",
     "Member status", "Recurring bookings", "day or week calendar", "Make-goods",
     "The import skips plans and balances", "when a re-test is due",
-    "Tick each set", "available exercise videos", "extra permission is off by default",
+    "Tick each set", "control the timer from the session or the TV remote", "extra permission is off by default",
     "Let members browse and pay in the Movena app, then collect their purchase at the gym",
     "The numbers behind your next decision.",
     "/product-screenshots/movena-financials.png",
@@ -409,9 +409,25 @@ async function runContract() {
       new RegExp(marker.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")),
     );
   }
-  assert.doesNotMatch(platformHtml, /Closed beta/);
+  assert.doesNotMatch(platformHtml, /Closed beta|524 videos|available exercise videos|play silently beside the timer/i);
+  const demos = platformHtml.match(/<section class="platform-proof__demos"[\s\S]*?<\/section>/)?.[0];
+  assert.ok(demos);
+  assert.match(demos, /Exercise demos<\/span>/);
+  assert.match(demos, /See it before you lift it\./);
+  assert.ok(demos.includes("524 exercises in the Movena app come with a short demo video and a clear start picture, across gym training, yoga and Pilates. Members see the demo right inside the workout their coach set."));
+  assert.match(demos, /width="2400" height="1200" loading="lazy" decoding="async"/);
+  assert.match(demos, /alt="A grid of 32 exercise demo start pictures from the Movena app, including rowing, a sled push, reformer Pilates, mat Pilates and yoga poses\."/);
+  for (const suffix of [".webp", "-1200x600.webp", ".jpg"]) {
+    const path = `/product-screenshots/movena-exercise-demo-library${suffix}`;
+    assert.ok(demos.includes(path));
+    const image = await fetch(origin + path);
+    assert.equal(image.status, 200);
+    assert.equal(image.headers.get("content-type"), suffix === ".jpg" ? "image/jpeg" : "image/webp");
+    await image.arrayBuffer();
+  }
 
   const businessesHtml = await (await fetch(`${origin}/businesses/`)).text();
+  assert.doesNotMatch(businessesHtml, /show exercise demos where available/);
   for (const marker of [
     "Built for how your business trains.",
     "Functional fitness",
