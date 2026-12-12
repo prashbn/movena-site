@@ -128,7 +128,7 @@ async function runContract() {
   for (const marker of [
     "Run every location from one place.", "See every location.", "Know what needs you.",
     "Turn enquiries into members.", "Keep your team on track.",
-    "The gym platform that remembers the training.", "Sign-up without the paperwork",
+    "The gym platform that remembers the training.", "sign waivers and complete intake forms",
     "Grows with you", "Illustrative workflow · Not a product screen",
     "escalates overdue follow-ups to you", "approve it before anything is sent",
     "Facebook and Instagram lead ads", "Google lead forms", "Kisi hardware at each site",
@@ -156,9 +156,10 @@ async function runContract() {
   assert.ok(homepageMain.indexOf('id="enquiries"') < homepageMain.indexOf('id="ai-connections"'));
   const discovery = homepageMain.match(/<section id="platform"[\s\S]*?<\/section>/)?.[0];
   assert.ok(discovery);
-  assert.match(discovery, /Illustrative timetable · Sample bookings/);
+  assert.match(discovery, /Sample timetable and bookings/);
   assert.match(discovery, /10 of 12 places booked/);
-  assert.match(discovery, /Illustrative TV display/);
+  assert.match(discovery, /Two spots left at 6 am/);
+  assert.doesNotMatch(discovery, /class-tv\.webp|Illustrative TV display/);
   assert.equal(discovery.match(/role="tab"/g)?.length, 4);
   assert.equal(discovery.match(/role="tabpanel"/g)?.length, 4);
   assert.equal(discovery.match(/aria-selected="true"/g)?.length, 1);
@@ -172,7 +173,7 @@ async function runContract() {
   for (const path of [
     "/product-screenshots/movena-financials.png", "/product-screenshots/movena-program-builder.png",
     "/members-screens/1.8.0/workout-dark.png", "/members-screens/1.8.0/home.png", "/members-screens/1.8.0/progress-dark.png",
-    "/home-day/timetable.webp", "/home-day/timetable-mobile.webp", "/home-day/class-tv.webp",
+    "/home-day/timetable.webp", "/home-day/timetable-mobile.webp", "/home-day/before-class.webp",
     "/home-yoga/group-1600.jpg", "/home-pilates/class-1600.jpg", "/home-closing/member-1800.jpg",
     "/integration-logos/openai-blossom.svg", "/integration-logos/anthropic-symbol.svg",
     "/assets/badges/retention-milestone-005.png", "/assets/badges/retention-challenge-winner.png",

@@ -6,14 +6,35 @@ import { HomeProductWindow } from "./home-product-window";
 import { homeWorkflows as originalAreas } from "@/lib/home-workflows";
 import { ownerHomeWorkflows } from "@/lib/home-owner-workflows";
 
-// These are flattened illustrations. Never serve the source screens or gym records.
-function MorningTimetable() {
+function MorningClass({ area }: { area: (typeof ownerHomeWorkflows)[0] }) {
   return (
-    <picture className="home-day-timetable">
-      <source media="(max-width: 550px)" srcSet="/home-day/timetable-mobile.webp" width={672} height={600} />
-      <Image src="/home-day/timetable.webp" width={1152} height={648} unoptimized
-        alt="Example timetable showing 10 of 12 places booked for Monday’s 6 am strength class and 3 of 5 for small group PT at 7 am." />
-    </picture>
+    <>
+      <div className="home-discovery-panel__copy">
+        <span className="home-workflow-kicker">{area.example}</span>
+        <h3>{area.title}</h3>
+        <p className="home-discovery-panel__description">{area.description}</p>
+      </div>
+      <figure className="home-day-class">
+        <Image src="/home-day/before-class.webp" width={1440} height={960} unoptimized
+          alt="A member checks her phone beside her gym bag before class." />
+        {/* Only the flattened example is public. No gym records or staff controls. */}
+        <picture>
+          <source media="(max-width: 550px)" srcSet="/home-day/timetable-mobile.webp" width={672} height={600} />
+          <Image src="/home-day/timetable.webp" width={1152} height={648} unoptimized
+            alt="Example timetable showing 10 of 12 places booked for Monday’s 6 am strength class and 3 of 5 for small group PT at 7 am." />
+        </picture>
+        <figcaption>Sample timetable and bookings</figcaption>
+      </figure>
+      <div className="home-workflow">
+        <ol>{area.steps.map((step, index) => (
+          <li key={step.title}>
+            <span className="home-workflow__number" aria-hidden="true">{index + 1}</span>
+            <div><strong>{step.title}</strong><p>{step.detail}</p></div>
+          </li>
+        ))}</ol>
+        <p className="home-workflow__note">{area.note}</p>
+      </div>
+    </>
   );
 }
 
@@ -58,28 +79,27 @@ export function HomePlatformDiscovery({ ownerFirst = false }: { ownerFirst?: boo
           {areas.map((area, index) => (
             <div key={area.id} className="home-discovery-panel" id={`home-area-${area.id}`} role="tabpanel"
               aria-labelledby={`home-tab-${area.id}`} hidden={index !== active} inert={index !== active ? true : undefined} tabIndex={0}>
-              <div className="home-discovery-panel__copy">
-                {ownerFirst && area.id === "day" && <MorningTimetable />}
-                <span className="home-workflow-kicker">{ownerFirst && area.id === "day" ? "Illustrative timetable · Sample bookings" : `${area.label} / In practice`}</span>
-                <h3>{area.title}</h3>
-                <p className="home-discovery-panel__description">{area.description}</p>
-                <ul>{area.features.map(([title, description]) => <li key={title}><h4>{title}</h4><p>{description}</p></li>)}</ul>
-              </div>
-              <div className="home-workflow">
-                {ownerFirst && area.id === "day" && (
-                  <Image className="home-day-tv" src="/home-day/class-tv.webp" width={1672} height={941} unoptimized
-                    alt="Illustration of a gym TV showing an exercise demonstration, sets, reps and a timer." />
-                )}
-                <span className="home-workflow-kicker">{ownerFirst && area.id === "day" ? "Gym floor · Illustrative TV display" : "Illustrative workflow · Not a product screen"}</span>
-                <h4>{area.example}</h4>
-                <ol>{area.steps.map((step, stepIndex) => (
-                  <li key={step.title}>
-                    <span className="home-workflow__number" aria-hidden="true">{stepIndex + 1}</span>
-                    <div><span className="home-workflow__mode">{step.mode}</span><strong>{step.title}</strong><p>{step.detail}</p></div>
-                  </li>
-                ))}</ol>
-                <p className="home-workflow__note">{area.note}{ownerFirst && area.id === "member" && <> <a href="/legal/privacy/">How we use your information.</a></>}</p>
-              </div>
+              {"features" in area ? (
+                <>
+                  <div className="home-discovery-panel__copy">
+                    <span className="home-workflow-kicker">{area.label} / In practice</span>
+                    <h3>{area.title}</h3>
+                    <p className="home-discovery-panel__description">{area.description}</p>
+                    <ul>{area.features.map(([title, description]) => <li key={title}><h4>{title}</h4><p>{description}</p></li>)}</ul>
+                  </div>
+                  <div className="home-workflow">
+                    <span className="home-workflow-kicker">Illustrative workflow · Not a product screen</span>
+                    <h4>{area.example}</h4>
+                    <ol>{area.steps.map((step, stepIndex) => (
+                      <li key={step.title}>
+                        <span className="home-workflow__number" aria-hidden="true">{stepIndex + 1}</span>
+                        <div><span className="home-workflow__mode">{step.mode}</span><strong>{step.title}</strong><p>{step.detail}</p></div>
+                      </li>
+                    ))}</ol>
+                    <p className="home-workflow__note">{area.note}{ownerFirst && area.id === "member" && <> <a href="/legal/privacy/">How we use your information.</a></>}</p>
+                  </div>
+                </>
+              ) : <MorningClass area={area} />}
             </div>
           ))}
         </div>

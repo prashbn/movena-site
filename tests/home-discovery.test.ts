@@ -9,8 +9,8 @@ const platform = readFileSync("components/home-platform-discovery.tsx", "utf8");
 const loop = readFileSync("components/home-loop.tsx", "utf8");
 const css = readFileSync("styles/home-discovery.css", "utf8");
 
-test("the timetable and TV previews ship only the three flattened illustrations", () => {
-  const assets = ["class-tv.webp", "timetable-mobile.webp", "timetable.webp"];
+test("the morning preview ships only the stock photo and flattened sample timetables", () => {
+  const assets = ["before-class.webp", "timetable-mobile.webp", "timetable.webp"];
   assert.deepEqual(readdirSync("public/home-day").sort(), assets);
   for (const file of assets) {
     const bytes = readFileSync(`public/home-day/${file}`);

@@ -2,19 +2,15 @@
 // workflow layout; new owner wording only. These remain illustrative workflows.
 export const ownerHomeWorkflows = [
   {
-    id: "day", label: "The day", title: "See where there’s room.",
-    description: "Monday’s 6 am strength class has two places left. Check bookings against capacity for the day or week, by coach and location.",
-    features: [
-      ["Member out of credits?", "Choose an eligible make-good credit or pack as you book them into the session."],
-      ["Sign-up without the paperwork", "Members can complete waivers and intake forms on their phone or at your kiosk."],
-    ],
-    example: "Run the 6 am class.",
+    id: "day", label: "The day", example: "Monday / Strength",
+    title: "Two spots left at 6 am.",
+    description: "Monday’s strength class has 10 bookings for 12 places. Check the day or week by coach and location to see which classes have room.",
     steps: [
-      { title: "Choose the workout", detail: "Check the exercises before adding the workout to the class.", mode: "Your coaches" },
-      { title: "Start the timer", detail: "Show the workout on a paired TV with exercise demos where available.", mode: "Your coaches" },
-      { title: "Check attendance", detail: "Compare bookings, attendance and cancellations by coach and location.", mode: "You" },
+      { title: "Use a session credit", detail: "Apply an eligible make-good credit or pack when you book a member in." },
+      { title: "Welcome a first-timer", detail: "New members can sign waivers and complete intake forms on their phone or at your kiosk." },
+      { title: "Coach the class", detail: "Show the workout on a paired TV, start the timer and play exercise demos where available." },
     ],
-    note: "Managers see their locations. You see them all.",
+    note: "After class, compare bookings, attendance and cancellations by coach and location.",
   },
   {
     id: "money", label: "The money", title: "Know what needs you.",
