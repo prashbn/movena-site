@@ -1,9 +1,21 @@
 "use client";
 
+import Image from "next/image";
 import { useRef, useState } from "react";
 import { HomeProductWindow } from "./home-product-window";
 import { homeWorkflows as originalAreas } from "@/lib/home-workflows";
 import { ownerHomeWorkflows } from "@/lib/home-owner-workflows";
+
+// These are flattened illustrations. Never serve the source screens or gym records.
+function MorningTimetable() {
+  return (
+    <picture className="home-day-timetable">
+      <source media="(max-width: 550px)" srcSet="/home-day/timetable-mobile.webp" width={672} height={600} />
+      <Image src="/home-day/timetable.webp" width={1152} height={648} unoptimized
+        alt="Example timetable showing 10 of 12 places booked for Monday’s 6 am strength class and 3 of 5 for small group PT at 7 am." />
+    </picture>
+  );
+}
 
 export function HomePlatformDiscovery({ ownerFirst = false }: { ownerFirst?: boolean } = {}) {
   const areas = ownerFirst ? ownerHomeWorkflows : originalAreas;
@@ -47,13 +59,18 @@ export function HomePlatformDiscovery({ ownerFirst = false }: { ownerFirst?: boo
             <div key={area.id} className="home-discovery-panel" id={`home-area-${area.id}`} role="tabpanel"
               aria-labelledby={`home-tab-${area.id}`} hidden={index !== active} inert={index !== active ? true : undefined} tabIndex={0}>
               <div className="home-discovery-panel__copy">
-                <span className="home-workflow-kicker">{area.label} / In practice</span>
+                {ownerFirst && area.id === "day" && <MorningTimetable />}
+                <span className="home-workflow-kicker">{ownerFirst && area.id === "day" ? "Illustrative timetable · Sample bookings" : `${area.label} / In practice`}</span>
                 <h3>{area.title}</h3>
                 <p className="home-discovery-panel__description">{area.description}</p>
                 <ul>{area.features.map(([title, description]) => <li key={title}><h4>{title}</h4><p>{description}</p></li>)}</ul>
               </div>
               <div className="home-workflow">
-                <span className="home-workflow-kicker">Illustrative workflow · Not a product screen</span>
+                {ownerFirst && area.id === "day" && (
+                  <Image className="home-day-tv" src="/home-day/class-tv.webp" width={1672} height={941} unoptimized
+                    alt="Illustration of a gym TV showing an exercise demonstration, sets, reps and a timer." />
+                )}
+                <span className="home-workflow-kicker">{ownerFirst && area.id === "day" ? "Gym floor · Illustrative TV display" : "Illustrative workflow · Not a product screen"}</span>
                 <h4>{area.example}</h4>
                 <ol>{area.steps.map((step, stepIndex) => (
                   <li key={step.title}>

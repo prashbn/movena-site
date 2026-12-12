@@ -156,6 +156,9 @@ async function runContract() {
   assert.ok(homepageMain.indexOf('id="enquiries"') < homepageMain.indexOf('id="ai-connections"'));
   const discovery = homepageMain.match(/<section id="platform"[\s\S]*?<\/section>/)?.[0];
   assert.ok(discovery);
+  assert.match(discovery, /Illustrative timetable · Sample bookings/);
+  assert.match(discovery, /10 of 12 places booked/);
+  assert.match(discovery, /Illustrative TV display/);
   assert.equal(discovery.match(/role="tab"/g)?.length, 4);
   assert.equal(discovery.match(/role="tabpanel"/g)?.length, 4);
   assert.equal(discovery.match(/aria-selected="true"/g)?.length, 1);
@@ -169,6 +172,7 @@ async function runContract() {
   for (const path of [
     "/product-screenshots/movena-financials.png", "/product-screenshots/movena-program-builder.png",
     "/members-screens/1.8.0/workout-dark.png", "/members-screens/1.8.0/home.png", "/members-screens/1.8.0/progress-dark.png",
+    "/home-day/timetable.webp", "/home-day/timetable-mobile.webp", "/home-day/class-tv.webp",
     "/home-yoga/group-1600.jpg", "/home-pilates/class-1600.jpg", "/home-closing/member-1800.jpg",
     "/integration-logos/openai-blossom.svg", "/integration-logos/anthropic-symbol.svg",
     "/assets/badges/retention-milestone-005.png", "/assets/badges/retention-challenge-winner.png",
@@ -186,6 +190,7 @@ async function runContract() {
   assert.ok(preserved.includes("An app worth opening."));
   assert.ok(preserved.includes("Coaches and members record it."));
   assert.ok(preserved.includes("ChatGPT"));
+  assert.doesNotMatch(preserved, /\/home-day\//);
 
   const contactHtml = await (await fetch(`${origin}/contact/`)).text();
   for (const email of ["sales@movena.com.au", "info@movena.com.au", "support@movena.com.au"]) {
