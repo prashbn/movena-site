@@ -409,12 +409,13 @@ async function runContract() {
       new RegExp(marker.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")),
     );
   }
-  assert.doesNotMatch(platformHtml, /Closed beta|524 videos|available exercise videos|play silently beside the timer/i);
+  assert.doesNotMatch(platformHtml, /Closed beta|available exercise videos|play silently beside the timer/i);
   const demos = platformHtml.match(/<section class="platform-proof__demos"[\s\S]*?<\/section>/)?.[0];
   assert.ok(demos);
+  assert.doesNotMatch(demos, /\b[0-9][0-9,]*\s+(?:exercises|(?:short )?(?:demo )?videos)\b/i);
   assert.match(demos, /Exercise demos<\/span>/);
   assert.match(demos, /See it before you lift it\./);
-  assert.ok(demos.includes("524 exercises in the Movena app come with a short demo video and a clear start picture, across gym training, yoga and Pilates. Members see the demo right inside the workout their coach set."));
+  assert.ok(demos.includes("Our curated library includes hundreds of short demo videos for gym training, yoga and Pilates. Members see the demo and a clear start picture right inside their workout in the Movena app."));
   assert.match(demos, /width="2400" height="1200" loading="lazy" decoding="async"/);
   assert.match(demos, /alt="A grid of 32 exercise demo start pictures from the Movena app, including rowing, a sled push, reformer Pilates, mat Pilates and yoga poses\."/);
   for (const suffix of [".webp", "-1200x600.webp", ".jpg"]) {

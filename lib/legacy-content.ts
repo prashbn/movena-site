@@ -364,7 +364,7 @@ function rewritePlatformProductProof(
           <span class="platform-proof__label mono">Exercise demos</span>
           <h3 id="exercise-demos-heading">See it before you lift it.</h3>
         </div>
-        <p>524 exercises in the Movena app come with a short demo video and a clear start picture, across gym training, yoga and Pilates. Members see the demo right inside the workout their coach set.</p>
+        <p>Our curated library includes hundreds of short demo videos for gym training, yoga and Pilates. Members see the demo and a clear start picture right inside their workout in the Movena app.</p>
       </div>
       <picture>
         <source type="image/webp"
