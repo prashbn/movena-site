@@ -117,7 +117,7 @@ async function runContract() {
   const sectionMarkers = [
     'class="hero"', 'id="connected-business"', 'id="members"', 'id="loop"', 'class="home-community"',
     'id="platform"', 'id="ai-connections"', 'class="home-access"',
-    'id="disciplines"', 'id="retention"', 'id="boundaries"', 'class="home-closing"',
+    'id="disciplines"', 'id="exercise-demos"', 'id="retention"', 'id="kiosk-leaderboard"', 'id="boundaries"', 'class="home-closing"',
   ];
   let previousSection = -1;
   for (const marker of sectionMarkers) {
@@ -412,6 +412,15 @@ async function runContract() {
   assert.doesNotMatch(platformHtml, /Closed beta|available exercise videos|play silently beside the timer/i);
   const demos = platformHtml.match(/<section class="platform-proof__demos"[\s\S]*?<\/section>/)?.[0];
   assert.ok(demos);
+  assert.equal(homepageMain.match(/id="exercise-demos"/g)?.length, 1);
+  assert.ok(homepageMain.includes(demos), "Home and Platform share the exercise gallery");
+  assert.doesNotMatch(preserved, /id="(?:exercise-demos|kiosk-leaderboard)"/);
+  const kiosk = homepageMain.match(/<aside class="kiosk-board"[\s\S]*?<\/aside>/)?.[0];
+  assert.ok(kiosk);
+  assert.match(kiosk, /This month · Sample data/);
+  assert.match(kiosk, /Pause leaderboard scrolling/);
+  assert.equal(kiosk.match(/<li>/g)?.length, 11);
+  assert.doesNotMatch(kiosk, /<img|<picture/);
   assert.doesNotMatch(demos, /\b[0-9][0-9,]*\s+(?:exercises|(?:short )?(?:demo )?videos)\b/i);
   assert.match(demos, /Exercise demos<\/span>/);
   assert.match(demos, /See it before you lift it\./);

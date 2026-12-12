@@ -1,4 +1,4 @@
-/* Real product proof for the legacy-backed Platform page. */
+/* Platform product proof and the shared homepage exercise gallery. */
 
 .marketing-page .platform-proof {
   margin-top: 96px;
@@ -7,19 +7,19 @@
   background: var(--site-surface-tint);
 }
 
-.marketing-page .platform-proof__intro {
+.site-shell .platform-proof__intro {
   display: grid;
   grid-template-columns: minmax(0, 1.2fr) minmax(18rem, 0.8fr);
   align-items: end;
   gap: clamp(2rem, 5vw, 5rem);
 }
 
-.marketing-page .platform-proof__intro h2 {
+.site-shell .platform-proof__intro h2 {
   max-width: 14ch;
   margin-top: 0.65rem;
 }
 
-.marketing-page .platform-proof__intro > p {
+.site-shell .platform-proof__intro > p {
   max-width: 42rem;
   margin: 0 0 0.35rem;
   color: var(--site-ink-soft);
@@ -44,7 +44,7 @@
   padding: clamp(0.4rem, 1.4vw, 1rem);
 }
 
-.marketing-page .platform-proof__label {
+.site-shell .platform-proof__label {
   color: var(--site-blue-deep);
   font-size: 0.72rem;
   font-weight: 600;
@@ -52,14 +52,14 @@
   text-transform: uppercase;
 }
 
-.marketing-page .platform-proof__demos h3,
+.site-shell .platform-proof__demos h3,
 .marketing-page .platform-proof__copy h3,
 .marketing-page .platform-proof__card h3 {
   margin: 0.75rem 0 0;
   letter-spacing: -0.035em;
 }
 
-.marketing-page .platform-proof__demos h3,
+.site-shell .platform-proof__demos h3,
 .marketing-page .platform-proof__copy h3 {
   font-size: clamp(1.75rem, 3vw, 2.65rem);
 }
@@ -171,18 +171,18 @@
   font-size: clamp(1.35rem, 2.2vw, 1.85rem);
 }
 
-.marketing-page .platform-proof__demos {
+.site-shell .platform-proof__demos {
   padding: 0;
   margin-top: clamp(3rem, 6vw, 5rem);
   scroll-margin-top: 6rem;
 }
 
-.marketing-page .platform-proof__demos picture {
+.site-shell .platform-proof__demos picture {
   display: block;
   margin-top: clamp(1.25rem, 2.5vw, 2rem);
 }
 
-.marketing-page .platform-proof__demos img {
+.site-shell .platform-proof__demos img {
   display: block;
   width: 100%;
   height: auto;
@@ -197,12 +197,12 @@
 }
 
 @media (max-width: 900px) {
-  .marketing-page .platform-proof__intro,
+  .site-shell .platform-proof__intro,
   .marketing-page .platform-proof__feature {
     grid-template-columns: 1fr;
   }
 
-  .marketing-page .platform-proof__intro {
+  .site-shell .platform-proof__intro {
     align-items: start;
     gap: 1.25rem;
   }

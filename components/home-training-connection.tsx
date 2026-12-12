@@ -1,3 +1,4 @@
+import { exerciseDemosMarkup } from "@/lib/exercise-demos";
 import { HomeProductWindow } from "./home-product-window";
 
 const disciplines = [
@@ -24,6 +25,7 @@ export function HomeTrainingDisciplines({ ownerFirst = false }: { ownerFirst?: b
         </figure>
         <HomeTrainingConnection ownerFirst={ownerFirst} />
         <a className="link-arrow home-training-connection__link" href="/platform/">See the workout builder <span aria-hidden="true">→</span></a>
+        {ownerFirst && <div dangerouslySetInnerHTML={{ __html: exerciseDemosMarkup }} />}
       </div>
     </section>
   );
