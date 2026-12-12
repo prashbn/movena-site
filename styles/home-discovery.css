@@ -82,7 +82,7 @@
   background: var(--site-canvas);
 }
 
-/* Product examples paired with gym photography. */
+/* Real product proof, inside the existing homepage grid and visual system. */
 .home-page .home-financials-proof {
   display: grid;
   grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
@@ -108,88 +108,51 @@
 
 .home-page .home-financials-proof__copy .home-financials-proof__detail {
   margin: 1.25rem 0 0;
-  max-width: none;
-  text-wrap: balance;
   color: var(--site-ink-soft);
   font-size: 0.8rem;
 }
 
-.home-product-window {
-  container-type: inline-size;
-  display: grid;
-  min-width: 0;
+.home-page .home-product-window {
   width: 100%;
-  max-width: 54rem;
-  margin: 0 auto;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--site-line);
+  border-radius: var(--radius-panel-premium);
+  background: var(--site-surface);
+  box-shadow: var(--home-panel-shadow);
 }
 
-.home-product-window img,
+.home-page .home-product-window__bar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.8rem 1.1rem;
+  background: var(--site-surface-soft);
+  border-bottom: 1px solid var(--site-line);
+  color: var(--site-ink-soft);
+  font-size: 0.72rem;
+}
+
+.home-page .home-product-window__bar > span:first-child {
+  color: var(--site-ink-faint);
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+}
+
+.home-page .home-product-window img,
 .home-page .home-product-phone img {
   display: block;
   width: 100%;
   height: auto;
 }
 
-.home-product-window .home-product-window__photo {
-  grid-area: 1 / 1;
-  justify-self: end;
-  width: 68%;
-  aspect-ratio: 1.2;
-  object-fit: cover;
-  object-position: 70% center;
-  border-radius: var(--radius-panel-premium);
-  margin-bottom: 7%;
-}
-
-.home-product-window .home-product-window__sample {
-  grid-area: 1 / 1;
-  align-self: end;
-  position: relative;
-  width: 61%;
-  border: 1px solid var(--site-line);
-  border-radius: 1rem;
-  box-shadow: var(--home-panel-shadow, var(--shadow-media-premium));
-}
-
-.home-product-window--workout .home-product-window__photo {
-  justify-self: start;
-  object-position: 32% top;
-}
-
-.home-product-window--workout .home-product-window__sample {
-  justify-self: end;
-}
-
-.home-product-window figcaption {
-  margin-top: 0.85rem;
+.home-page .home-product-window figcaption {
+  padding: 0.75rem 1.1rem;
+  border-top: 1px solid var(--site-line);
+  background: var(--site-surface-soft);
   color: var(--site-ink-soft);
-  font-size: 0.72rem;
-}
-
-.home-product-window--workout figcaption { text-align: right; }
-
-@container (max-width: 620px) {
-  .home-product-window .home-product-window__photo {
-    width: 94%;
-    aspect-ratio: 1.55;
-    margin-bottom: 38%;
-  }
-
-  .home-product-window .home-product-window__sample { width: 88%; }
-}
-
-@container (max-width: 410px) {
-  .home-product-window .home-product-window__photo {
-    width: 100%;
-    margin-bottom: 45%;
-  }
-
-  .home-product-window .home-product-window__sample {
-    width: 96%;
-    justify-self: center;
-  }
-
-  .home-product-window figcaption { text-align: center; }
+  font-size: 0.68rem;
 }
 
 .home-page .home-training-connection { margin-top: var(--home-section-gap); }
@@ -273,84 +236,6 @@
   border: 1px solid var(--site-line);
   border-radius: 1.5rem;
   background: var(--site-surface-tint);
-}
-
-.home-owner-copy #home-area-day {
-  row-gap: 0;
-}
-
-.home-owner-copy #home-area-day .home-discovery-panel__copy {
-  align-self: end;
-}
-
-.home-owner-copy #home-area-day .home-workflow {
-  align-self: start;
-  padding: 0;
-  border: 0;
-  background: transparent;
-}
-
-.home-owner-copy #home-area-day .home-workflow li p {
-  font-size: 0.92rem;
-}
-
-.home-owner-copy #home-area-day .home-workflow__note {
-  font-size: 0.85rem;
-}
-
-.home-day-class {
-  grid-area: 1 / 2 / 3;
-  min-width: 0;
-  margin: 0;
-}
-
-.home-day-class > img {
-  display: block;
-  width: 92%;
-  height: auto;
-  margin-left: auto;
-  border-radius: var(--radius-panel-premium);
-}
-
-.home-day-class picture {
-  position: relative;
-  display: block;
-  width: 80%;
-  max-width: 34rem;
-  margin-top: -16%;
-  border-radius: 1rem;
-  overflow: hidden;
-  box-shadow: var(--home-panel-shadow);
-}
-
-.home-day-class picture img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-.home-day-class figcaption {
-  margin-top: 0.85rem;
-  font-size: 0.72rem;
-  color: var(--site-ink-soft);
-}
-
-@media (max-width: 1000px) {
-  .home-owner-copy #home-area-day {
-    align-content: space-evenly;
-  }
-  .home-day-class {
-    grid-area: auto;
-    margin-block: 0.75rem 2rem;
-    width: min(100%, 42rem);
-    justify-self: center;
-  }
-}
-
-@media (max-width: 640px) {
-  .home-day-class > img { width: 100%; }
-  .home-day-class picture { width: 96%; margin-inline: auto; }
-  .home-day-class figcaption { text-align: center; }
 }
 
 /* Hidden panels reserve height so changing categories never shifts the page. */

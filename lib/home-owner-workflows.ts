@@ -2,15 +2,19 @@
 // workflow layout; new owner wording only. These remain illustrative workflows.
 export const ownerHomeWorkflows = [
   {
-    id: "day", label: "The day", example: "Monday / Strength",
-    title: "Two spots left at 6 am.",
-    description: "Monday’s strength class has 10 bookings for 12 places. Check the day or week by coach and location to see which classes have room.",
-    steps: [
-      { title: "Use a session credit", detail: "Apply an eligible make-good credit or pack when you book a member in." },
-      { title: "Welcome a first-timer", detail: "New members can sign waivers and complete intake forms on their phone or at your kiosk." },
-      { title: "Coach the class", detail: "Show the workout on a paired TV, start the timer and play exercise demos where available." },
+    id: "day", label: "The day", title: "From the timetable to the gym floor.",
+    description: "See the day or week by coach and location. Filter for drafts, publish the sessions that are ready and see how many places are left.",
+    features: [
+      ["Member out of credits?", "When you add a member to a session, choose an eligible make-good credit or pack right there."],
+      ["Sign-up without the paperwork", "Digital waivers and intake questions, signed on a phone or your front-desk kiosk. Stored against the member."],
     ],
-    note: "After class, compare bookings, attendance and cancellations by coach and location.",
+    example: "The 6 am class",
+    steps: [
+      { title: "Choose the workout", detail: "Preview the exercises and add the workout to the class.", mode: "Your coaches" },
+      { title: "Start the timer", detail: "Show the workout on a paired TV and run the intervals from the session.", mode: "Your coaches" },
+      { title: "Check attendance", detail: "Compare bookings, attendance and cancellations by coach and location.", mode: "You" },
+    ],
+    note: "Your managers see their own locations. You keep the view across them all.",
   },
   {
     id: "money", label: "The money", title: "Know what needs you.",

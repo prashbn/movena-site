@@ -1,5 +1,3 @@
-import { productExamples } from "./product-examples.ts";
-
 export type BlogSection = {
   heading: string;
   paragraphs: readonly string[];
@@ -422,9 +420,9 @@ export const blogPosts = [
     published: "2026-09-02",
     publishedLabel: "2 September 2026",
     readingTime: "6 minute read",
-    image: productExamples.financials.sample,
-    imageFit: "contain",
-    imageAlt: productExamples.financials.alt,
+    image: "/product-screenshots/movena-financials.png",
+    imageAlt:
+      "Movena Financials showing collected revenue, fees, payouts and revenue movement",
     introduction: [
       "Australian gyms can offer members card, BECS direct debit or PayTo through Movena. Each method can support recurring payments, but confirmation, member authorisation and failure handling are not identical.",
       "Payments settle into the gym’s own Stripe account. Stripe sets and discloses its processing fees; Movena’s published pricing separately states its platform administration fee on applicable Movena-processed payments.",

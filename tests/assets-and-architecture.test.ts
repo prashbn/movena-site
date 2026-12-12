@@ -61,14 +61,17 @@ test("Next public assets are an exact, non-destructive copy of legacy assets", (
   }
 });
 
-test("financials and workout samples replace the full screens in public assets", () => {
-  assert.deepEqual(readdirSync("public/product-screenshots"), ["movena-exercise-library.png"]);
-  const files = ["coach.webp", "financials.webp", "gym-owner.webp", "workout.webp"];
-  assert.deepEqual(readdirSync("public/product-examples").sort(), files);
-  for (const file of files) {
-    const bytes = readFileSync(join("public/product-examples", file));
-    assert.equal(bytes.toString("ascii", 8, 12), "WEBP");
-    assert.match(bytes.toString("ascii", 12, 16), /^VP8[ L]$/);
+test("the Platform product proof uses repository-owned product screenshots", () => {
+  for (const screenshot of [
+    "movena-financials.png",
+    "movena-program-builder.png",
+    "movena-exercise-library.png",
+  ]) {
+    assert.equal(
+      existsSync(join("public/product-screenshots", screenshot)),
+      true,
+      screenshot,
+    );
   }
 });
 

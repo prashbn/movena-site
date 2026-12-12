@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readdirSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import test from "node:test";
 
 import { homeWorkflows } from "../lib/home-workflows.ts";
@@ -8,16 +8,6 @@ import { readLegacyMainMarkup } from "../lib/legacy-content.ts";
 const platform = readFileSync("components/home-platform-discovery.tsx", "utf8");
 const loop = readFileSync("components/home-loop.tsx", "utf8");
 const css = readFileSync("styles/home-discovery.css", "utf8");
-
-test("the morning preview ships only the stock photo and flattened sample timetables", () => {
-  const assets = ["before-class.webp", "timetable-mobile.webp", "timetable.webp"];
-  assert.deepEqual(readdirSync("public/home-day").sort(), assets);
-  for (const file of assets) {
-    const bytes = readFileSync(`public/home-day/${file}`);
-    assert.equal(bytes.toString("ascii", 8, 12), "WEBP");
-    assert.doesNotMatch(bytes.toString("latin1", 12, 16), /VP8X/); // No metadata or extra layers.
-  }
-});
 
 test("each discovery category has a concrete three-step workflow and concise benefits", () => {
   assert.deepEqual(homeWorkflows.map(area => area.id), ["day", "money", "member", "team"]);

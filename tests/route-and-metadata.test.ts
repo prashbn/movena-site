@@ -130,8 +130,8 @@ test("the live marketing pages use the approved public-facing payments copy", ()
   );
   assert.match(homepage, /Available now for Australian gyms/);
   assert.match(platform, /Know what changed\. Know what to do next\./);
-  assert.match(platform, /\/product-examples\/financials\.webp/);
-  assert.match(platform, /\/product-examples\/workout\.webp/);
+  assert.match(platform, /\/product-screenshots\/movena-financials\.png/);
+  assert.match(platform, /\/product-screenshots\/movena-program-builder\.png/);
   assert.match(platform, /\/product-screenshots\/movena-exercise-library\.png/);
 });
 

@@ -18,7 +18,6 @@
   .home-page .home-app-showcase__screen[data-motion="visible"],
   .home-page .home-training-connection__member[data-motion="visible"] .home-product-phone,
   .members-page .member-screen[data-motion="visible"],
-  .platform-page .home-product-window[data-motion="visible"],
   .platform-page .platform-product-window[data-motion="visible"] {
     animation: movena-phone-float 4400ms ease-in-out backwards;
   }
@@ -122,13 +121,13 @@
 
 @media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
   .ai-connection,
-  .home-product-window,
+  .home-page .home-product-window,
   .platform-page .platform-product-window {
     transition: translate 220ms var(--motion-standard);
   }
 
   .ai-connection:hover,
-  .home-product-window:hover,
+  .home-page .home-product-window:hover,
   .platform-page .platform-product-window:hover {
     translate: 0 -5px;
   }

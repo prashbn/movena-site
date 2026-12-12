@@ -35,10 +35,12 @@ export function HomeTrainingConnection({ ownerFirst = false }: { ownerFirst?: bo
       <div className="home-training-connection__intro">
         <span className="kicker">{ownerFirst ? "From your coaches to the class" : "From the coach to the member"}</span>
         <h3 id="home-training-heading">{ownerFirst ? "Programs your coaches run." : "The session doesn’t end at the gym door."}</h3>
-        <p>{ownerFirst ? "Your coach chooses the exercises and plans the sets and reps. Members follow the workout in the app and can look back at what they lifted last time." : "Build the program. Record the movements, loads and results. The day’s training is there for members to follow in the app."}</p>
+        <p>{ownerFirst ? "Coaches build programs and session types, run the class and record the training. Members follow along in the app and see their progress. Those records give you the class and coach numbers." : "Build the program. Record the movements, loads and results. The day’s training is there for members to follow in the app."}</p>
       </div>
       <div className="home-training-connection__flow">
-        <HomeProductWindow example="workout" />
+        <HomeProductWindow label="For the coach / Program builder"
+          src="/product-screenshots/movena-program-builder.png" width={3352} height={1922}
+          alt="Movena program builder showing a strength program with four training days" />
         <span className="home-training-connection__arrow" aria-hidden="true">→</span>
         <figure className="home-training-connection__member">
           <div className="home-product-phone">
