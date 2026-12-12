@@ -6,9 +6,9 @@ export const legacyRoutes = [
     source: "index.html",
     title: "Gym CRM and management software Australia — Movena",
     description:
-      "Australian gym CRM and management software for leads, memberships, bookings, payments and programs. Start with one location; grow on the same system.",
+      "Australian gym CRM and management software for leads, memberships, bookings, payments and coaching. Ask ChatGPT or Claude about your gym.",
     socialDescription:
-      "Run every location from one place. Start with one location; add the next on the same system.",
+      "Run every location from one place. Ask ChatGPT or Claude about bookings and member follow-ups.",
     kind: "marketing",
   },
   {
@@ -16,9 +16,9 @@ export const legacyRoutes = [
     source: "platform/index.html",
     title: "Gym CRM, bookings and memberships — Movena",
     description:
-      "Gym CRM and lead management, connected to memberships, bookings, payments and programs. Run your team and every location from the same system.",
+      "Manage leads, memberships and payments. Import members, publish your timetable, show workouts on a TV and log sets as you coach.",
     socialDescription:
-      "Run the day. See the whole business. One system for your first location and the next.",
+      "From bookings to the gym floor, run your timetable, class timers and member programs in Movena.",
     kind: "marketing",
   },
   {
@@ -44,7 +44,7 @@ export const legacyRoutes = [
     source: "help/ai-assistants/index.html",
     title: "Connect Movena to ChatGPT and Claude — Movena Help",
     description:
-      "Movena AI connections: ChatGPT setup, permissions, optional member sharing and disconnecting. The Claude connector is enabled; its Anthropic directory listing is in review.",
+      "Find Movena in Claude’s connector directory or connect ChatGPT. Choose what to share with each assistant, check permissions and disconnect at any time.",
     kind: "document",
   },
   {
@@ -92,7 +92,7 @@ export const commercialRoutes = [
     path: "/businesses/",
     title: "Gym and studio software — Who Movena is for",
     description:
-      "Movena brings memberships, bookings, payments, check-ins, programming, progress and optional Kisi access together for gyms, studios and coaching businesses.",
+      "See how gyms, studios and personal trainers use Movena for class bookings, TV workouts, assessments, memberships and optional Kisi access.",
     kind: "marketing",
   },
   {
@@ -106,7 +106,7 @@ export const commercialRoutes = [
     path: "/integrations/",
     title: "Integrations — Movena",
     description:
-      "From the first enquiry to the gym floor: connect leads, memberships, Stripe payments, bookings and Kisi access. Explore booking patterns with permission-based ChatGPT answers.",
+      "Connect Stripe, Xero and Kisi. Find Movena in Claude’s connector directory or connect ChatGPT for read-only answers about bookings, leads and check-ins.",
     kind: "marketing",
   },
   {
@@ -134,7 +134,7 @@ export const commercialRoutes = [
     path: "/faq/",
     title: "Frequently asked questions — Movena",
     description:
-      "Clear answers about Movena contracts, data migration, payments, the member app, Kisi access control, lead tracking, data hosting and ownership.",
+      "Learn how to import members from a CSV file, take payments, run class workouts and manage access. Find answers about contracts, the member app and your data.",
     kind: "marketing",
   },
 ] as const;

@@ -149,7 +149,7 @@ export default function IntegrationsPage() {
                 </div>
                 {"href" in integration ? (
                   <Link className="integration-card__link" href={integration.href}>
-                    View integration <span aria-hidden="true">→</span>
+                    {"linkLabel" in integration ? integration.linkLabel : "View integration"} <span aria-hidden="true">→</span>
                   </Link>
                 ) : null}
               </article>
@@ -157,9 +157,8 @@ export default function IntegrationsPage() {
           </div>
           <p className="integrations-trademarks">
             Third-party product names and marks belong to their respective
-            owners. Their display identifies compatibility or the stated
-            review/availability status and does not imply
-            endorsement. Intuit and QuickBooks are trademarks of Intuit Inc.,
+            owners. Their display identifies compatibility and does
+            not imply endorsement. Intuit and QuickBooks are trademarks of Intuit Inc.,
             registered in the US and other countries. Movena is not endorsed
             or sponsored by Intuit. MYOB is a registered trademark of MYOB
             Technology Pty Ltd. Apple and iPhone are trademarks of Apple Inc.,

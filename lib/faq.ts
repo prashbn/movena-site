@@ -35,11 +35,11 @@ export const faqItems = [
     content: [
       {
         type: "paragraph",
-        text: "You won’t start from scratch. Send us an export from your current software and we’ll help bring across your members, memberships and contact details.",
+        text: "Owners and managers can import member contact details from a CSV file with up to 2,000 rows. Managers can only import into their own locations. Before you save, you can see who will be added, who is already a member and which rows need fixing.",
       },
       {
         type: "paragraph",
-        text: "Every platform structures its export differently, so we’ll work through it with you—not hand you a template and wish you luck.",
+        text: "Download the problem rows to fix and try again. Plans and balances aren’t imported. Assign plans from your own records, then send welcome emails when you’re ready. Importing alone won’t email anyone. If you need help with the move, we can work through your export with you.",
       },
     ],
   },
@@ -134,19 +134,19 @@ export const faqItems = [
     content: [
       {
         type: "paragraph",
-        text: "No. Bookings and billing are the foundation, not the whole product.",
+        text: "Coaches can build workouts and programs for members to follow in the app. For a class, pair a TV with a web browser to show the workout and run the timer from the session or the remote.",
       },
       {
         type: "paragraph",
-        text: "Coaches build workouts and programs in Movena, and they arrive in the member app. Members follow the programming you write—not a whiteboard photo or a PDF that gets forgotten.",
+        text: "If a member needs a different exercise today, their coach can swap it for that session only and record each set. Members can look back at their training history and personal bests in the app.",
       },
       {
         type: "paragraph",
-        text: "Members keep their own training history alongside it: what they lifted, when they last did it and when they beat it. That record gives them a reason to return to the app between classes.",
+        text: "Only owners, managers and coaches can see assessments and re-test dates. Assessment results stay out of the member app and connected assistants.",
       },
       {
         type: "paragraph",
-        text: "Challenges score from attendance: classes attended, minutes attended or a daily streak. Choose a goal and date range, with a live leaderboard and an optional finish line that awards a finisher badge. Workout results don’t count, and there’s no manual tallying.",
+        text: "For a gym challenge, choose classes attended, minutes attended or a daily streak. Movena updates the leaderboard from attendance. Workout results don’t count.",
       },
     ],
   },

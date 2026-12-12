@@ -2,13 +2,13 @@ export const businessTypes = [
   {
     name: "Functional fitness",
     description:
-      "Run the timetable, waitlists and check-ins, then send the day’s programming straight to the member app. Challenges and training history build from the work members already do.",
-    capabilities: ["Timetable and waitlists", "Programming", "Challenges"],
+      "Put the class workout on a paired TV. Coaches can start the timer, pause between rounds and show exercise demos where available.",
+    capabilities: ["Timetable and waitlists", "TV workouts", "Interval timers"],
   },
   {
     name: "Strength and conditioning",
     description:
-      "Build sessions with movements, sets and loads. Members follow the program in the app and keep a clear history of what they trained and when they improved.",
+      "Swap a lift in one member’s workout just for today. Log each set as they train and keep the rest of their program in place.",
     capabilities: ["Workout builder", "Movement history", "Personal bests"],
   },
   {
@@ -26,8 +26,8 @@ export const businessTypes = [
   {
     name: "Personal training",
     description:
-      "Give each member a program they can follow and a record they can keep. Bookings, messages and training history stay connected to the same member profile.",
-    capabilities: ["Individual programs", "Bookings", "Private messages"],
+      "Where recurring bookings are enabled, preview four weeks of PT with the same coach. Compare assessment results and see when each member is due for a re-test.",
+    capabilities: ["Individual programs", "Recurring PT", "Assessments"],
   },
   {
     name: "24/7 and unstaffed gyms",
@@ -42,7 +42,7 @@ export const businessTypes = [
   {
     name: "Multi-discipline gyms",
     description:
-      "Offer different ways to train without stitching together different systems. Use one member record across disciplines, teams and locations.",
+      "Keep one member record across disciplines. Choose who can handle membership changes and refunds at each location.",
     capabilities: ["One member record", "Team roles", "Multiple locations"],
   },
 ] as const;

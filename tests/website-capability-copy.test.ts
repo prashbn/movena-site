@@ -30,12 +30,17 @@ test("platform copy separates connections, exports and gym-enabled automation", 
 
 test("AI help agrees with Claude availability and preserves sharing safeguards", () => {
   const help = readLegacyMainMarkup("help/ai-assistants/index.html");
-  assert.match(help, /Last updated: 11 October 2026/);
-  assert.match(help, /id="claude">Claude — directory listing in review/);
-  assert.match(help, /Claude connector is enabled in production/);
-  assert.doesNotMatch(help, /not yet available/);
+  assert.match(help, /Last updated: 12 December 2026/);
+  assert.match(help, /id="claude">Connect Claude/);
+  assert.match(help, /Customize.*Connectors.*Discover/);
+  assert.match(help, /Search Claude’s connector directory for <strong>Movena/);
+  assert.match(help, /Claude needs separate approval/);
+  assert.match(help, /assigned leads/);
+  assert.match(help, /Staff-only and member-only connections can’t access these reports/);
+  assert.match(help, /totals without names, contact details, notes or health data/);
+  assert.doesNotMatch(help, /not yet available|in review|enabled in production/);
   assert.doesNotMatch(help, /Add custom connector|api\/mcp|Make the same choices as above/);
-  assert.match(help, /Every choice starts unticked/);
+  assert.equal(help.match(/Every choice starts unticked/g)?.length, 2);
   assert.match(help, /The assistant can only read/);
   assert.match(help, /My training and My session health are separate choices/);
   assert.match(help, /Members aged 18 or over/);

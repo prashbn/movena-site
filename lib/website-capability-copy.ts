@@ -66,20 +66,37 @@ export function rewriteWebsiteCapabilityCopy(markup: string, source: LegacySourc
   }
 
   if (source === "help/ai-assistants/index.html") {
+    const sharingChoices = "Choose the locations to share as a gym team member, or select <strong>My training</strong>, <strong>My session health</strong> or both as a member. Every choice starts unticked. Choose <strong>Approve</strong>.";
     return markup
-      .replace("Last updated: 8 October 2026", "Last updated: 11 October 2026")
+      .replace("Last updated: 8 October 2026", "Last updated: 12 December 2026")
       .replace(
         /Movena works with <strong>Claude<\/strong>[\s\S]*?summarise your own training\./,
-        "Connect Movena to <strong>ChatGPT</strong> to explore your gym’s bookings, find available capacity and get answers about using Movena. Members can separately choose to share their own training summaries. The <strong>Claude connector is enabled in production; its Anthropic directory listing is in review</strong>.",
+        "Connect <strong>Claude</strong> or <strong>ChatGPT</strong> to ask about bookings, leads and member follow-ups, or get help using Movena. Members can separately choose to share their own training summaries.",
       )
       .replace(
-        /<h2 id="claude">Connect Claude<\/h2>\s*<ol>[\s\S]*?<\/ol>/,
-        '<h2 id="claude">Claude — directory listing in review</h2>\n    <p>The Claude connector is enabled in production. Its Anthropic directory listing is in review, so don’t expect to find a public Movena listing there yet. Contact <a href="mailto:support@movena.com.au">support@movena.com.au</a> for current connection options. Claude requires its own approval; connecting ChatGPT does not approve Claude.</p>',
+        "<h2>Before you connect</h2>",
+        `<h2>Leads and member check-ins</h2>
+    <p>Owners and managers can ask about locations they’ve approved and still have access to. Try “How many leads are at each stage?” or “How many member check-ins are overdue at each location?”</p>
+    <p>Coaches need lead access and can only ask about assigned leads. Their member check-ins follow the usual assignment and location rules. Staff-only and member-only connections can’t access these reports.</p>
+    <p>These read-only reports show totals without names, contact details, notes or health data. Open Leads or Retention in Movena to follow up.</p>
+
+    <h2>Before you connect</h2>`,
       )
       .replace(
-        "Make the same choices as above (each starts unticked) and choose <strong>Approve</strong>.",
+        "For booking reports and help: an Owner, Manager, Coach or Staff role at a gym that uses Movena.",
+        "Owners, managers and coaches can request booking reports within their permissions. Anyone with a staff role can ask for product help.",
+      )
+      .replace(
+        /<li>In Claude, open [\s\S]*?<\/li>/,
+        `<li>In Claude, open <a href="https://claude.ai/customize">Customize</a> or <strong>Plugins</strong> in the sidebar. Choose <strong>Connectors</strong>, then <strong>Discover</strong>.</li>
+      <li>Search Claude’s connector directory for <strong>Movena</strong> and choose <strong>Connect</strong>. Claude needs separate approval even if you’ve already connected ChatGPT.</li>`,
+      )
+      .replace(
         "Gym team members choose the locations to share; members choose <strong>My training</strong> and/or <strong>My session health</strong>. Every choice starts unticked. Choose <strong>Approve</strong>.",
-      );
+        sharingChoices,
+      )
+      .replace("Make the same choices as above (each starts unticked) and choose <strong>Approve</strong>.", sharingChoices)
+      .replace("How is this week booking?", "Which sessions still have places this week?");
   }
 
   return markup;

@@ -38,7 +38,7 @@ const routes = [
 
 const frozenDocumentMarkers = new Map([
   ["/help/", ["Help &amp; Support", "Last updated: 2 August 2026"]],
-  ["/help/ai-assistants/", ["Connect Movena to an AI assistant", "Last updated: 11 October 2026", "Claude — directory listing in review"]],
+  ["/help/ai-assistants/", ["Connect Movena to an AI assistant", "Last updated: 12 December 2026", 'id="claude">Connect Claude', "Claude needs separate approval", "totals without names"]],
   ["/integrations/kisi/", ["Movena + Kisi", "Ending the integration"]],
   ["/legal/privacy/", ["Privacy Policy", "Last updated: 19 October 2026"]],
   ["/legal/terms/", ["Terms of Service", "Last updated: 19 September 2026"]],
@@ -136,6 +136,8 @@ async function runContract() {
     "Your gym.", "A conversation away.", "ChatGPT", "Claude",
     'href="/help/ai-assistants/#chatgpt"', 'href="/help/ai-assistants/#claude"',
     "Access respects your role, permissions and member consent",
+    "Listed in Claude’s connector directory", "How many member check-ins are overdue",
+    "make-good credit or pack", "Show the workout on a paired TV",
   ]) assert.ok(homepageMain.includes(marker), marker);
   assert.doesNotMatch(homepageMain, /AI-powered|enterprise-grade|payroll|commissions|on autopilot|never lose a lead|staff performance scores|readiness score/i);
   const connectedBusiness = homepageMain.match(/<section id="connected-business"[\s\S]*?<\/section>/)?.[0];
@@ -346,6 +348,7 @@ async function runContract() {
     assert.equal(software.publisher["@id"], organization["@id"]);
     assert.equal(software.applicationCategory, "BusinessApplication");
     assert.match(software.featureList.join(" "), /reviewed and approved before sending/);
+    assert.match(software.featureList.join(" "), /Read-only.*ChatGPT and Claude/);
     assert.ok(!("aggregateRating" in software || "review" in software || "offers" in software));
   }
   assert.ok(structuredDataFromHtml(homepageHtml).some((entity) => entity["@type"] === "WebSite"));
@@ -390,7 +393,9 @@ async function runContract() {
   for (const marker of [
     "Offer card, BECS direct debit or PayTo",
     "Accounting exports",
-    "Member status",
+    "Member status", "Recurring bookings", "day or week calendar", "Make-goods",
+    "The import skips plans and balances", "when a re-test is due",
+    "Tick each set", "available exercise videos", "extra permission is off by default",
     "Let members browse and pay in the Movena app, then collect their purchase at the gym",
     "The numbers behind your next decision.",
     "/product-screenshots/movena-financials.png",
@@ -416,6 +421,7 @@ async function runContract() {
     "Personal training",
     "24/7 and unstaffed gyms",
     "Multi-discipline gyms",
+    "class workout on a paired TV", "preview four weeks of PT", "due for a re-test",
     "Eighteen disciplines. Already set up.",
     "Show us how your business runs.",
   ]) {
@@ -454,7 +460,8 @@ async function runContract() {
   for (const marker of [
     "From the first enquiry to the gym floor.",
     "A conversation away.",
-    "AI connections provide read-only answers.",
+    "Both assistants give read-only answers.",
+    "Lead and check-in reports leave out names.",
     "Xero",
     "Connect directly to Xero, with exports also available.",
     "QuickBooks®",
@@ -476,8 +483,9 @@ async function runContract() {
     "Stripe",
     "Take payments for memberships, bookings and gym purchases.",
     "Claude by Anthropic",
-    "Directory listing in review",
-    "Connect Claude with approved Movena information. Connector enabled in production; directory listing in review.",
+    "Listed in Claude’s connector directory",
+    "Ask about bookings, lead stages and overdue member check-ins at approved locations.",
+    'href="/help/ai-assistants/#claude"',
     "https://www.facebook.com/profile.php?id=61594035146486",
     "https://www.instagram.com/movena_au/",
     "https://www.linkedin.com/company/movena-au/",
@@ -509,6 +517,8 @@ async function runContract() {
   const faqHtml = await (await fetch(`${origin}/faq/`)).text();
   for (const marker of [
     "Questions, answered.",
+    "Plans and balances aren’t imported", "send welcome emails when you’re ready",
+    "Assessment results stay out of the member app and connected assistants",
     "Do we have to sign a lock-in contract?",
     "30 days’ notice",
     "Payments settle into your own Stripe account",
@@ -611,6 +621,9 @@ async function runContract() {
       `${route} canonical`,
     );
 
+    if (["/", "/integrations/", "/help/ai-assistants/"].includes(route)) {
+      assert.doesNotMatch(html, /listing (?:is )?in review|enabled in production|Add custom connector|api\/mcp/i);
+    }
     for (const marker of frozenDocumentMarkers.get(route) ?? []) {
       assert.match(
         html,

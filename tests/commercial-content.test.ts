@@ -303,8 +303,10 @@ test("the public integrations surface remains exact and conservative", () => {
     },
     {
       name: "Claude by Anthropic",
-      status: "Directory listing in review",
-      description: "Connect Claude with approved Movena information. Connector enabled in production; directory listing in review.",
+      status: "Listed in Claude’s connector directory",
+      href: "/help/ai-assistants/#claude",
+      linkLabel: "How to connect Claude",
+      description: "Ask about bookings, lead stages and overdue member check-ins at approved locations.",
       mark: {
         kind: "image",
         src: "/integration-logos/anthropic-symbol.svg",
@@ -340,10 +342,9 @@ test("the public integrations surface remains exact and conservative", () => {
   ));
   const claude = publicIntegrations.find(({ name }) => name === "Claude by Anthropic");
   assert.ok(claude && claude.name === "Claude by Anthropic");
-  assert.equal(claude.status, "Directory listing in review");
-  assert.ok(!("href" in claude));
-  assert.match(claude.description, /Connector enabled in production/);
-  assert.match(claude.description, /directory listing in review/);
+  assert.equal(claude.status, "Listed in Claude’s connector directory");
+  assert.equal(claude.href, "/help/ai-assistants/#claude");
+  assert.match(claude.description, /approved locations/);
 
   const paidAddOns = optionalAddOns.map((addOn) => addOn.name);
   assert.doesNotMatch(paidAddOns.join(" "), /Apple Health|Health Connect/);
