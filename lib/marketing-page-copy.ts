@@ -60,7 +60,6 @@ const platformCopy: readonly CopyPair[] = [
   ["Revenue, billing, programming and the training floor stay connected, so the numbers lead back to the work your team can act on.", "See what each location brings in, what needs following up and what your coaches are running. The detail is there when you need it."],
   ["Turn payment data into the next decision.", "Every location.<br>Every dollar."],
   ["See what was collected, what will settle next, and where revenue is moving without assembling another report.", "See recorded collections by location, fees and the next payout. Keep estimated recurring revenue separate from money collected."],
-  ["Collections, payouts and operating indicators in one workspace.", "Payments, payouts and financials by location."],
   ["Build it once. Coach it through the app.", "From the program to the gym floor."],
   ["Create reusable, versioned programs and enrol members without sending another PDF.", "Build a program your coaches can use in class and your members can follow in the app."],
   ["Start with a deep exercise library, then keep your own coaching detail alongside it.", "Use your own exercise videos or show Movena’s demonstrations where available. On a paired TV, they play silently beside the timer."],

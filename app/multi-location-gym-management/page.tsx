@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 
+import { HomeProductWindow } from "@/components/home-product-window";
 import { FeatureClosing, FeatureFacts, FeatureHero, FeatureIntro, FeatureQuestions, PlatformFeaturePage, WorkflowExample } from "@/components/platform-feature-page";
 import { createRouteMetadata } from "@/lib/metadata";
 import { multiLocationQuestions } from "@/lib/platform-features";
@@ -48,11 +49,7 @@ export default function MultiLocationPage() {
               <p>Review collected payments, fees and your next payout. Compare financials by location without rebuilding the numbers in a spreadsheet.</p>
               <ul><li>Collected payments and payouts</li><li>Financials by location</li><li>Past-due members and amounts owed</li></ul>
             </div>
-            <figure className="platform-product-window">
-              <div className="platform-product-window__bar"><span /><span /><span /><b>Movena / Financials</b></div>
-              <Image src="/product-screenshots/movena-financials.png" width={3350} height={1776} sizes="(max-width: 900px) 100vw, 800px" alt="Movena Financials showing collected payments, fees, next payout and revenue by product and location" />
-              <figcaption>Actual product screen · Demonstration data</figcaption>
-            </figure>
+            <HomeProductWindow example="financials" />
           </div>
         </div>
       </section>

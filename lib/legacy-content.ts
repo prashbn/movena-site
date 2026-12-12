@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
 import type { LegacySource } from "./routes.ts";
+import { productExamples } from "./product-examples.ts";
 import { siteConfig } from "./site-config.ts";
 import { rewriteWebsiteContactEmails } from "./website-contact-emails.ts";
 import { rewriteWebsiteCapabilityCopy } from "./website-capability-copy.ts";
@@ -310,15 +311,12 @@ function rewritePlatformProductProof(
           <li>Failed payments and aged receivables</li>
         </ul>
       </div>
-      <figure class="platform-product-window">
-        <div class="platform-product-window__bar" aria-hidden="true">
-          <span></span><span></span><span></span>
-          <b>Movena Financials</b>
-        </div>
-        <img src="/product-screenshots/movena-financials.png"
-             width="3350" height="1776" loading="lazy" decoding="async"
-             alt="Movena Financials showing collected revenue, fees, the next payout and a six-month revenue chart">
-        <figcaption>Collections, payouts and operating indicators in one workspace.</figcaption>
+      <figure class="home-product-window home-product-window--financials">
+        <img class="home-product-window__photo" src="${productExamples.financials.photo}"
+             width="1280" height="853" loading="lazy" decoding="async" alt="">
+        <img class="home-product-window__sample" src="${productExamples.financials.sample}"
+             width="1440" height="900" loading="lazy" decoding="async" alt="${productExamples.financials.alt}">
+        <figcaption>${productExamples.financials.caption}</figcaption>
       </figure>
     </article>
 
@@ -327,11 +325,11 @@ function rewritePlatformProductProof(
         <figure class="platform-product-window">
           <div class="platform-product-window__bar" aria-hidden="true">
             <span></span><span></span><span></span>
-            <b>Program Library</b>
+            <b>For the coach</b>
           </div>
-          <img src="/product-screenshots/movena-program-builder.png"
-               width="3352" height="1922" loading="lazy" decoding="async"
-               alt="Movena Program Library showing a versioned twelve-week strength program with four training days">
+          <img src="${productExamples.workout.sample}"
+               width="1440" height="900" loading="lazy" decoding="async"
+               alt="${productExamples.workout.alt}">
         </figure>
         <div>
           <span class="platform-proof__label mono">Programming</span>
@@ -358,7 +356,7 @@ function rewritePlatformProductProof(
       </article>
     </div>
 
-    <p class="platform-proof__note">Product screens shown with demonstration data.</p>
+    <p class="platform-proof__note">Financials and the workout builder are simplified examples.</p>
   </div>
 </section>`;
 

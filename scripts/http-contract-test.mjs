@@ -132,7 +132,7 @@ async function runContract() {
     "Grows with you", "Illustrative workflow · Not a product screen",
     "escalates overdue follow-ups to you", "approve it before anything is sent",
     "Facebook and Instagram lead ads", "Google lead forms", "Kisi hardware at each site",
-    "past-due amounts", "Actual product screen · Demonstration data",
+    "past-due amounts", "Financials · Example figures", "For the coach / Sample workout",
     "Your gym.", "A conversation away.", "ChatGPT", "Claude",
     'href="/help/ai-assistants/#chatgpt"', 'href="/help/ai-assistants/#claude"',
     "Access respects your role, permissions and member consent",
@@ -171,7 +171,8 @@ async function runContract() {
   assert.ok(homepageMain.includes('href="/legal/privacy/"'));
   assert.doesNotMatch(homepageMain, /owner-section|owner-proof|owner-task-board|owner-location-switcher/);
   for (const path of [
-    "/product-screenshots/movena-financials.png", "/product-screenshots/movena-program-builder.png",
+    "/product-examples/gym-owner.webp", "/product-examples/coach.webp",
+    "/product-examples/financials.webp", "/product-examples/workout.webp",
     "/members-screens/1.8.0/workout-dark.png", "/members-screens/1.8.0/home.png", "/members-screens/1.8.0/progress-dark.png",
     "/home-day/timetable.webp", "/home-day/timetable-mobile.webp", "/home-day/before-class.webp",
     "/home-yoga/group-1600.jpg", "/home-pilates/class-1600.jpg", "/home-closing/member-1800.jpg",
@@ -183,6 +184,11 @@ async function runContract() {
     assert.equal(asset.status, 200, path);
     assert.match(asset.headers.get("content-type") ?? "", /^image\//);
     await asset.arrayBuffer();
+  }
+
+  for (const file of ["movena-financials.png", "movena-program-builder.png"]) {
+    const oldScreen = await fetch(`${origin}/product-screenshots/${file}`);
+    assert.equal(oldScreen.status, 404, file);
   }
 
   const preserved = await (await fetch(`${origin}/review/home-before/`)).text();
@@ -392,7 +398,8 @@ async function runContract() {
       assert.match(main, /Location allowances and reporting capabilities depend on your plan/);
       assert.match(main, /Kisi door access is an optional add-on/);
       assert.match(main, /Each site needs Kisi hardware/);
-      assert.match(main, /Actual product screen · Demonstration data/);
+      assert.match(main, /Financials · Example figures/);
+      assert.ok(main.includes("/product-examples/financials.webp"));
       assert.match(main, /bookings against capacity, attendance and cancellations/);
     }
   }
@@ -404,10 +411,10 @@ async function runContract() {
     "Tick each set", "available exercise videos", "extra permission is off by default",
     "Let members browse and pay in the Movena app, then collect their purchase at the gym",
     "The numbers behind your next decision.",
-    "/product-screenshots/movena-financials.png",
-    "/product-screenshots/movena-program-builder.png",
+    "/product-examples/financials.webp",
+    "/product-examples/workout.webp",
     "/product-screenshots/movena-exercise-library.png",
-    "Product screens shown with demonstration data.",
+    "Financials and the workout builder are simplified examples.",
     "See Movena in action",
   ]) {
     assert.match(

@@ -51,13 +51,11 @@ export function HomePlatformDiscovery({ ownerFirst = false }: { ownerFirst?: boo
         <div className="home-financials-proof">
           <div className="home-financials-proof__copy">
             {ownerFirst ? <h3>Every location.<br />Every dollar.</h3> : <h3>Less switching.<br />More coaching.</h3>}
-            <p>{ownerFirst ? "See each location’s members, billing and financials. Switch between sites in your dashboard and analytics. Your managers see their locations. You see them all." : "Memberships, payments, bookings and your team. Connected in one place, so the business keeps moving while you’re on the floor."}</p>
+            <p>{ownerFirst ? "Compare what each gym collected this month. Check fees and your next payout, then follow up on overdue payments." : "Memberships, payments, bookings and your team. Connected in one place, so the business keeps moving while you’re on the floor."}</p>
             <a className="link-arrow" href="/platform/">Explore the platform <span aria-hidden="true">→</span></a>
             <p className="home-financials-proof__detail">{ownerFirst ? "Stripe payments + Direct Debit · Xero · Kiosk check-in · Retail" : "Card · BECS direct debit · PayTo"}</p>
           </div>
-          <HomeProductWindow label="Movena / Financials"
-            src="/product-screenshots/movena-financials.png" width={3350} height={1776}
-            alt="Movena Financials showing collected payments, fees, next payout and revenue by product and location" />
+          <HomeProductWindow example="financials" />
         </div>
         <div className="home-discovery-tabs" role="tablist" aria-label="Explore the platform">
           {areas.map((area, index) => (

@@ -224,7 +224,7 @@ test("the homepage showcases the native member app with real product screens", (
   assert.doesNotMatch(homeCss, /scroll-snap-type/);
 });
 
-test("real product proof is integrated into the original homepage sections", () => {
+test("illustrations pair with stock photos in the original homepage sections", () => {
   const homepage = readLegacyMainMarkup("index.html");
   const platform = readFileSync("components/home-platform-discovery.tsx", "utf8");
   const training = readFileSync("components/home-training-connection.tsx", "utf8");
@@ -236,17 +236,18 @@ test("real product proof is integrated into the original homepage sections", () 
   assert.match(homepage, /<div class="hero">[\s\S]*<\/div>\s*<\/div>\s*<div class="facts">/);
   assert.match(platform, /Everything a gym runs on\./);
   assert.match(platform, /Less switching\.<br \/>More coaching\./);
-  assert.match(platform, /movena-financials\.png/);
+  assert.match(platform, /example="financials"/);
   assert.match(platform, /role="tablist"/);
   assert.match(training, /id="disciplines"/);
   assert.match(training, /Built for how your gym trains\./);
   assert.match(training, /The session doesn’t end at the gym door\./);
-  assert.match(training, /movena-program-builder\.png/);
+  assert.match(training, /example="workout"/);
   assert.match(training, /workout-dark\.png/);
   assert.match(training, /home-pilates\/class-1600\.jpg/);
   assert.equal(training.match(/"(?:CrossFit|Yoga|Personal Training)"/g)?.length, 3);
   assert.match(renderer, /<HomeTrainingDisciplines/);
-  assert.match(window, /Actual product screen · Demonstration data/);
+  assert.match(window, /productExamples\[example\]/);
+  assert.doesNotMatch(window, /Actual product screen/);
   assert.match(css, /\.home-product-window img,[\s\S]*height: auto;/);
   assert.match(css, /@media \(max-width: 640px\)[\s\S]*\.home-training-connection__flow \{ grid-template-columns: minmax\(0, 1fr\)/);
 });

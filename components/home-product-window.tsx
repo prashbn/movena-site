@@ -1,21 +1,13 @@
-type HomeProductWindowProps = {
-  label: string;
-  src: string;
-  width: number;
-  height: number;
-  alt: string;
-};
+import Image from "next/image";
+import { productExamples } from "@/lib/product-examples";
 
-export function HomeProductWindow({ label, src, width, height, alt }: HomeProductWindowProps) {
+export function HomeProductWindow({ example }: { example: keyof typeof productExamples }) {
+  const { photo, sample, alt, caption } = productExamples[example];
   return (
-    <figure className="home-product-window">
-      <div className="home-product-window__bar">
-        <span aria-hidden="true">● ● ●</span><span>{label}</span>
-      </div>
-      {/* Preserve the actual product screen and its original proportions. */}
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={src} width={width} height={height} alt={alt} loading="lazy" decoding="async" />
-      <figcaption>Actual product screen · Demonstration data</figcaption>
+    <figure className={`home-product-window home-product-window--${example}`}>
+      <Image className="home-product-window__photo" src={photo} alt="" width={1280} height={853} unoptimized />
+      <Image className="home-product-window__sample" src={sample} alt={alt} width={1440} height={900} unoptimized />
+      <figcaption>{caption}</figcaption>
     </figure>
   );
 }
