@@ -4,6 +4,7 @@ import type { LegacySource } from "@/lib/routes";
 import { HomeKioskLeaderboard } from "./home-kiosk-leaderboard";
 import { HomeLoop } from "./home-loop";
 import { HomePlatformDiscovery } from "./home-platform-discovery";
+import { HomeWorkflowStudio } from "./home-workflow-studio";
 import { HomeEnquiryStory } from "./home-enquiry-story";
 import { HomeBusinessConstellation } from "./home-business-constellation";
 import { HomeTrainingDisciplines } from "./home-training-connection";
@@ -28,7 +29,14 @@ export function LegacyMain({ source, ownerHomepage = false, showTrialPromotion =
     return <main id="main" className={ownerHomepage ? "home-owner-copy" : undefined}>{sections.map((section, index) => {
       if (section.startsWith('<section id="members"')) return <Fragment key="members">{ownerHomepage && <HomeBusinessConstellation />}<div dangerouslySetInnerHTML={{ __html: section }} /></Fragment>;
       if (section.startsWith('<section id="loop">')) return <HomeLoop key="loop" ownerFirst={ownerHomepage} />;
-      if (section.startsWith('<section id="platform">')) return <div key="platform"><HomePlatformDiscovery ownerFirst={ownerHomepage} />{ownerHomepage && <HomeEnquiryStory />}<AiConnections ownerFirst={ownerHomepage} /></div>;
+      if (section.startsWith('<section id="platform">')) return (
+        <div key="platform">
+          <HomePlatformDiscovery ownerFirst={ownerHomepage} />
+          {ownerHomepage && <HomeEnquiryStory />}
+          {ownerHomepage && <HomeWorkflowStudio />}
+          <AiConnections ownerFirst={ownerHomepage} />
+        </div>
+      );
       if (section.startsWith('<section id="disciplines">')) return <HomeTrainingDisciplines key="disciplines" ownerFirst={ownerHomepage} />;
       if (ownerHomepage && section.startsWith('<section id="retention">')) {
         const content = section.match(/^<section id="retention">\s*<div class="wrap">([\s\S]*?)(<div class="ladder">[\s\S]*)<\/div>\s*<\/section>$/);

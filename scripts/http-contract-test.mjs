@@ -157,7 +157,20 @@ async function runContract() {
   assert.equal(enquiryStory.match(/Approved by Coach/g)?.length, 1);
   assert.doesNotMatch(enquiryStory, /<video|<canvas|<img|\b(?:AI|agent|agentic|bot|assistant|artificial intelligence)\b/i);
   assert.ok(homepageMain.indexOf('id="enquiries"') > homepageMain.indexOf('id="platform"'));
-  assert.ok(homepageMain.indexOf('id="enquiries"') < homepageMain.indexOf('id="ai-connections"'));
+  const studio = homepageMain.match(/<section id="workflow-studio"[\s\S]*?<\/section>/)?.[0];
+  assert.ok(studio);
+  assert.ok(homepageMain.includes(enquiryStory + studio), "Studio directly follows the two enquiry examples");
+  assert.ok(homepageMain.indexOf('id="workflow-studio"') < homepageMain.indexOf('id="ai-connections"'));
+  for (const marker of [
+    'aria-label="Workflow Studio test journey"', 'class="visually-hidden"', 'aria-controls="studio-test"',
+    'id="studio-test" aria-hidden="true"', "Build the journey. Test it before any lead sees it.",
+    "A test never sends a message or makes a booking.", "Test run · no messages or bookings",
+    "Northside", "Membership enquiry", "Meta lead form", "Journey complete", "Example journey. Test leads are fictional.",
+  ]) assert.ok(studio.includes(marker), marker);
+  assert.equal(studio.match(/class="studio-node /g)?.length, 5);
+  assert.equal(studio.match(/class="studio-motion studio-light /g)?.length, 4);
+  assert.equal(studio.match(/class="studio-motion studio-path /g)?.length, 3);
+  assert.doesNotMatch(studio, /<img|<video|<canvas|<input|\b(?:AI|agent|agentic|bot|assistant|artificial intelligence)\b/i);
   const discovery = homepageMain.match(/<section id="platform"[\s\S]*?<\/section>/)?.[0];
   assert.ok(discovery);
   assert.equal(discovery.match(/role="tab"/g)?.length, 4);

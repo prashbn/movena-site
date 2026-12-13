@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useStoryPlayback } from "./use-story-playback";
 import { enquiries } from "@/lib/enquiry-story";
 import { HomeDiscoveryIcon as Icon } from "./home-discovery-icon";
 
@@ -71,26 +71,7 @@ function EnquiryLane({ lead }: { lead: Enquiry }) {
 }
 
 export function HomeEnquiryStory() {
-  const frame = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
-  const [paused, setPaused] = useState(false);
-
-  useEffect(() => {
-    const target = frame.current;
-    if (!target) return;
-    let inView = false;
-    const update = () => setVisible(inView && !document.hidden);
-    const observer = new IntersectionObserver(([entry]) => {
-      inView = entry.isIntersecting;
-      update();
-    });
-    observer.observe(target);
-    document.addEventListener("visibilitychange", update);
-    return () => {
-      observer.disconnect();
-      document.removeEventListener("visibilitychange", update);
-    };
-  }, []);
+  const { frame, paused, setPaused, running } = useStoryPlayback();
 
   return (
     <section id="enquiries" className="home-enquiry-story" aria-label="Lead follow-up, from enquiry to membership">
@@ -108,7 +89,7 @@ export function HomeEnquiryStory() {
           Both reply YES. Sam books with Coach Alex for Thursday at 4 pm and later joins on an unlimited membership.
           Priya books with Coach Jordan for Saturday at 9:30 am and later buys a 10-class pack.
         </p>
-        <div className="lead-stage" ref={frame} data-running={visible && !paused}>
+        <div className="lead-stage" ref={frame} data-running={running}>
           <div className="lead-toolbar">
             <div className="lead-sources" aria-hidden="true">
               <span>
