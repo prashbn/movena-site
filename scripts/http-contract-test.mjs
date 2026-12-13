@@ -147,11 +147,15 @@ async function runContract() {
   assert.match(connectedBusiness, /ChatGPT (?:&amp;|&) Claude/);
   const enquiryStory = homepageMain.match(/<section id="enquiries"[\s\S]*?<\/section>/)?.[0];
   assert.ok(enquiryStory, "Homepage enquiry story is server rendered");
-  for (const marker of ["Enquiry arrives", "Team follows up", "You see what needs you", "You approve", "Edit the example follow-up draft", "Approve example draft", "No email is sent.", 'href="/gym-crm/"']) assert.ok(enquiryStory.includes(marker), marker);
-  assert.equal(enquiryStory.match(/aria-current="step"/g)?.length, 1);
-  assert.equal(enquiryStory.match(/hidden="" inert=""/g)?.length, 3);
-  for (const marker of ["Action center", "2 leads awaiting follow-up", "No reply in over 24 hours", "1 membership past due", "1 refund didn’t reach the member", "configured business hours and business-day escalation timers", "Approved gym fact:", "Screened latest email reply:", "Drafting is optional."]) assert.ok(enquiryStory.includes(marker), marker);
-  assert.doesNotMatch(enquiryStory, /30 min overdue|From Sarah’s enquiry|Alex Morgan|Jamie Lee|Open Sarah’s lead/);
+  for (const marker of [
+    "Lead follow-up", "Enquiry answered.", "Consultation booked.", "Example gym, people and messages.",
+    "Instagram ad, 8:42 pm", "Search ad, 6:15 am", "Approved by Coach Alex", "Priya messages on WhatsApp", "Automatic reply · WhatsApp",
+    "Thu 4:00 pm", "Sat 9:30 am", "Unlimited membership", "10-class pack", 'href="/gym-crm/"',
+    'class="visually-hidden"', 'aria-controls="lead-lanes"', 'id="lead-lanes" aria-hidden="true"',
+  ]) assert.ok(enquiryStory.includes(marker), marker);
+  assert.equal(enquiryStory.match(/class="lead-window"/g)?.length, 2);
+  assert.equal(enquiryStory.match(/Approved by Coach/g)?.length, 1);
+  assert.doesNotMatch(enquiryStory, /<video|<canvas|<img|\b(?:AI|agent|agentic|bot|assistant|artificial intelligence)\b/i);
   assert.ok(homepageMain.indexOf('id="enquiries"') > homepageMain.indexOf('id="platform"'));
   assert.ok(homepageMain.indexOf('id="enquiries"') < homepageMain.indexOf('id="ai-connections"'));
   const discovery = homepageMain.match(/<section id="platform"[\s\S]*?<\/section>/)?.[0];
