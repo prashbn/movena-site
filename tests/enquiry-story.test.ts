@@ -1,25 +1,32 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { enquiries } from "../lib/enquiry-story.ts";
+import { consultation, enquiries } from "../lib/enquiry-story.ts";
 
-test("each enquiry has a different source and first reply channel", () => {
-  assert.deepEqual(enquiries.map(({source, reply}) => [source, reply]), [
-    ["Meta", "SMS"], ["Google", "WhatsApp"],
-  ]);
+test("the demo starts with SMS and rotates through five distinct enquiries", () => {
+  assert.deepEqual(enquiries.map(lead => lead.source), ["SMS", "WhatsApp", "Meta", "Google", "Lead form"]);
+  assert.equal(new Set(enquiries.map(lead => lead.question)).size, enquiries.length);
+  assert.equal(new Set(enquiries.map(lead => lead.icon)).size, enquiries.length);
 });
 
-test("each consultation uses a supported channel and the time offered", () => {
+test("the examples distinguish coach review and automatic replies", () => {
   for (const lead of enquiries) {
-    assert.ok(["SMS", "Email"].includes(lead.offer));
-    assert.ok(lead.invitation.includes(lead.time));
-    assert.match(lead.invitation, /Reply YES/);
-    assert.match(lead.invitation, /30-minute consultation/);
+    assert.ok(lead.answer.includes(lead.name));
+    if (lead.name === "Sam") {
+      assert.deepEqual([lead.reply, lead.automatic, lead.offer], ["SMS", false, "SMS"]);
+    } else {
+      assert.deepEqual([lead.reply, lead.automatic, lead.offer], ["WhatsApp", true, "Email"]);
+    }
   }
 });
 
-test("the two examples show distinct coaches and membership choices", () => {
-  assert.deepEqual(enquiries.map(({name, coach, joined}) => [name, coach, joined]), [
-    ["Sam", "Coach Alex", "Unlimited membership"],
-    ["Priya", "Coach Jordan", "10-class pack"],
-  ]);
+test("the offer and confirmation agree on the coach and time", () => {
+  for (const lead of enquiries) {
+    const { invitation, confirmation } = consultation(lead);
+    const slot = lead.name === "Sam" ? "Coach Alex on Thu at 4:00 pm" : "Coach Jordan on Sat at 9:30 am";
+    assert.ok(invitation.includes(slot));
+    assert.ok(confirmation.includes(slot));
+    assert.match(invitation, /Reply YES/);
+    assert.match(invitation, /30-minute consultation/);
+    assert.match(confirmation, /30 min/);
+  }
 });

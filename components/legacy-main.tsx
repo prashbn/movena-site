@@ -4,7 +4,6 @@ import type { LegacySource } from "@/lib/routes";
 import { HomeKioskLeaderboard } from "./home-kiosk-leaderboard";
 import { HomeLoop } from "./home-loop";
 import { HomePlatformDiscovery } from "./home-platform-discovery";
-import { HomeWorkflowStudio } from "./home-workflow-studio";
 import { HomeEnquiryStory } from "./home-enquiry-story";
 import { HomeBusinessConstellation } from "./home-business-constellation";
 import { HomeTrainingDisciplines } from "./home-training-connection";
@@ -33,7 +32,6 @@ export function LegacyMain({ source, ownerHomepage = false, showTrialPromotion =
         <div key="platform">
           <HomePlatformDiscovery ownerFirst={ownerHomepage} />
           {ownerHomepage && <HomeEnquiryStory />}
-          {ownerHomepage && <HomeWorkflowStudio />}
           <AiConnections ownerFirst={ownerHomepage} />
         </div>
       );
