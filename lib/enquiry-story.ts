@@ -16,9 +16,10 @@ export const enquiries = [
     answer: "Hi Sam, we set aside 30 minutes for your first consultation.",
   },
   {
-    ...priya, source: "WhatsApp", icon: "wa",
-    question: "Can we chat about my goals?",
-    answer: "Yes, Priya. Let’s find a time with a coach.",
+    name: "Priya", source: "WhatsApp", icon: "wa", reply: "WhatsApp", automatic: true,
+    question: "What happens on my first visit?",
+    answer: "Hi Priya, a coach will show you around and chat about your goals.",
+    followUp: "Can I bring a friend on Saturday?",
   },
   {
     ...sam, source: "Meta", icon: "meta",
@@ -39,7 +40,7 @@ export const enquiries = [
 
 export type Enquiry = (typeof enquiries)[number];
 
-export function consultation(lead: Enquiry) {
+export function consultation(lead: Exclude<Enquiry, { followUp: string }>) {
   const slot = lead.coach + " on " + lead.time.replace(" ", " at ");
   return {
     invitation: "Free 30-minute consultation with " + slot + "? Reply YES to book.",

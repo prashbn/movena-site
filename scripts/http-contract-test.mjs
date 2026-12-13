@@ -148,6 +148,7 @@ async function runContract() {
   const enquiryStory = homepageMain.match(/<section id="enquiries"[\s\S]*?<\/section>/)?.[0];
   assert.ok(enquiryStory, "Homepage enquiry story is server rendered");
   for (const marker of [
+    'data-port="prospect"', 'data-from="prospect" data-to="route"', "Choose WhatsApp to see a team handover.",
     "Lead follow-up", "From first message to booked consultation.", "Example gym, people and messages.",
     "Movena Intelligence", "Your gym’s knowledge", "Drafting a reply", "Approved by Coach Alex",
     "How long is a first visit?", "Thu at 4:00 pm", "Reply YES to book.", "Consultation booked",

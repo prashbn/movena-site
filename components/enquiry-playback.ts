@@ -10,6 +10,7 @@ export const cues = {
   intake: 1000, route: 1930, compose: 2450, knowledge: 2810,
   draft: 3870, sent: 5180, search: 6130, offer: 7140,
   yes: 8840, booking: 9210, booked: 10600,
+  followUp: 6550, recheck: 8040, unknown: 8610, review: 9370, handover: 10600,
 };
 
 // Measure the actual ports, including the stacked layout on small screens.
@@ -19,6 +20,7 @@ function connect(board: HTMLElement, group: SVGGElement) {
   const base = group.querySelector<SVGPathElement>(".wire")!;
   const dot = group.querySelector("circle")!;
   const arrivals = group.dataset.times!.split(",").filter(Boolean).map(Number);
+  const returns = group.dataset.returns?.split(",").map(Number) ?? [];
   const travel = group.classList.contains("auxline") ? 420 : 520;
   let length = 0;
 
@@ -32,7 +34,9 @@ function connect(board: HTMLElement, group: SVGGElement) {
     const b = port(group.dataset.to);
     const x = (vertical ? a.left + a.width / 2 : a.right) - origin.left;
     const y = (vertical ? a.bottom : a.top + a.height / 2) - origin.top;
-    const endX = (vertical ? b.left + b.width / 2 : b.left) - origin.left;
+    // Leave the centre of the channel free for the prospect on narrow screens.
+    const inset = mobile && from === "intake" ? b.width * 0.28 : 0;
+    const endX = (vertical ? b.left + b.width / 2 + inset : b.left) - origin.left;
     const endY = (vertical ? b.top : b.top + b.height / 2) - origin.top;
     const midX = (x + endX) / 2;
     const midY = (y + endY) / 2;
@@ -47,7 +51,7 @@ function connect(board: HTMLElement, group: SVGGElement) {
     const active = arrivals.length > 0 && ms > arrivals[0] - travel;
     line.style.opacity = active ? "0.83" : "0";
     const pass = arrivals.findIndex(t => ms <= t);
-    const reverse = pass === 1;
+    const reverse = returns.includes(pass < 0 ? arrivals.length - 1 : pass);
     if (active) line.style.strokeDashoffset = String((reverse ? 1 : -1) * Math.min(ms, arrivals.at(-1)!) / 42);
     const moving = pass >= 0 && ms > arrivals[pass] - travel;
     dot.style.opacity = moving ? "1" : "0";
