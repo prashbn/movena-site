@@ -44,22 +44,22 @@ export default function GymCrmPage() {
       <section className="band" aria-labelledby="crm-follow-up-heading">
         <div className="wrap split">
           <div className="feature-copy">
-            <FeatureIntro id="crm-follow-up-heading" number="02" label="Follow up" title={<>A person to follow up.<br />A time to do it.</>} />
-            <p>A good conversation needs a next step. Assign the person responsible and when the follow-up is due.</p>
-            <p>Movena reminds the right person. When a follow-up is overdue, it escalates to you. Leads waiting also appear in your “needs you” list, with a direct path to the person.</p>
+            <FeatureIntro id="crm-follow-up-heading" number="02" label="Follow up" title="Agentic workflows for gym leads." />
+            <p>In Workflow Studio, choose when Movena can reply automatically and when your team reviews a draft. Run a test with a fictional lead. The test never sends a message or makes a booking.</p>
+            <p>If your gym hasn’t approved an answer, Movena passes the conversation to your team. Assign a person and a due time. Movena reminds them and escalates to you if the follow-up is overdue.</p>
           </div>
           <WorkflowExample label="Lead follow-up / Example" steps={[
-            { title: "Set the next step", detail: "Choose who follows up and when." },
-            { title: "Remind the right person", detail: "Keep the due time in view." },
-            { title: "Bring overdue work to you", detail: "Open the lead and choose what happens next." },
+            { title: "Answer the enquiry", detail: "Sam asks how long a first visit takes. Movena replies by SMS using your gym’s approved information." },
+            { title: "Offer a consultation", detail: "Movena offers Sam a 30-minute appointment with Coach Alex on Thursday at 4 pm." },
+            { title: "Book when Sam confirms", detail: "Sam replies YES. Movena adds the consultation to the coach’s calendar and sends a confirmation." },
           ]} />
         </div>
       </section>
 
       <section aria-labelledby="crm-drafts-heading">
         <div className="wrap">
-          <FeatureIntro id="crm-drafts-heading" number="03" label="Your conversation" title="A draft you have the final say on.">
-            Optional drafting uses your approved gym facts and may include a screened version of the lead’s latest email reply. Enquiry form answers are not used for drafting. You read it, edit it and approve it before anything is sent.
+          <FeatureIntro id="crm-drafts-heading" number="03" label="Email review" title="A draft you have the final say on.">
+            When you choose to review emails, optional drafting uses your approved gym facts and may include a screened version of the lead’s latest email reply. Enquiry form answers are not used for drafting. You read it, edit it and approve it before anything is sent.
           </FeatureIntro>
           <div className="steps">
             <article className="card"><span className="n">01 / Context</span><h3>Start with what’s approved.</h3><p>Your approved gym facts and, when permitted, a screened latest email reply give the draft its starting point.</p></article>

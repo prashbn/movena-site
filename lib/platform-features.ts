@@ -6,8 +6,12 @@ export const crmQuestions: readonly FeatureQuestion[] = [
     answer: "Your website form, Facebook and Instagram lead ads, and Google lead forms. Enquiries arrive in Movena for your team to follow up.",
   },
   {
+    question: "What is an agentic workflow for leads?",
+    answer: "An agentic workflow follows the steps your gym sets and chooses the next step based on the prospect’s reply. For example, Movena can answer a question, offer a consultation and book it when the prospect confirms. If there’s no approved answer, it hands the conversation to your team.",
+  },
+  {
     question: "Who approves a follow-up email?",
-    answer: "You or the person following up reads, edits and approves the draft before anything is sent. Optional drafting uses approved gym facts and may include a screened latest email reply. Enquiry form answers are not used for drafting.",
+    answer: "With email review enabled, you or a team member can edit and approve the draft before sending. Optional drafting uses approved gym facts and may include a screened latest email reply. Enquiry form answers are not used for drafting.",
   },
   {
     question: "What happens when a follow-up is overdue?",

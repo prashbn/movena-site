@@ -49,6 +49,7 @@ export const softwareStructuredData = {
   publisher: { "@id": organizationStructuredData["@id"] },
   featureList: [
     "Lead capture, follow-up reminders and a funnel by location",
+    "Agentic workflows for leads that answer gym enquiries, book confirmed consultations and pass unanswered questions to staff",
     "Follow-up email drafts reviewed and approved before sending",
     "Memberships, class bookings and payments",
     "Member contact imports from CSV with a preview before saving",

@@ -236,10 +236,10 @@ export function HomeEnquiryStory() {
       <div className="wrap">
         <div className="lead-intro">
           <div>
-            <span className="kicker mono">Lead follow-up</span>
+            <span className="kicker mono">Agentic workflows for leads</span>
             <h2>From first message to booked consultation.</h2>
           </div>
-          <p className="sec-lede">Movena uses your gym’s knowledge to draft replies for review or send them automatically. When a prospect replies YES to a time, Movena books the consultation. If there’s no approved answer, Movena passes the question to your team.</p>
+          <p className="sec-lede">Movena answers enquiries using information your gym approves. Review replies or let Movena send them automatically. When a prospect replies YES to a time, Movena books the consultation. Questions without an approved answer go to your team.</p>
         </div>
         <p className="visually-hidden" id="lead-summary">
           {lead.name} enquires via {lead.source}. Movena Intelligence drafts a reply using your gym’s knowledge.

@@ -6,9 +6,9 @@ export const legacyRoutes = [
     source: "index.html",
     title: "Gym CRM and management software Australia — Movena",
     description:
-      "Australian gym CRM and management software for leads, memberships, bookings, payments and coaching. Ask ChatGPT or Claude about your gym.",
+      "Australian gym CRM and management software with agentic workflows for leads. Manage memberships, bookings and payments. Ask ChatGPT or Claude about your gym.",
     socialDescription:
-      "Run every location from one place. Ask ChatGPT or Claude about bookings and member follow-ups.",
+      "Run every location from one place. See how Movena’s agentic workflows help gym leads get answers and book a consultation.",
     kind: "marketing",
   },
   {
@@ -16,7 +16,7 @@ export const legacyRoutes = [
     source: "platform/index.html",
     title: "Gym CRM, bookings and memberships — Movena",
     description:
-      "Manage leads, memberships and payments. Import members, publish your timetable, show workouts on a TV and log sets as you coach.",
+      "Explore agentic workflows for gym leads, from the first reply to a booked consultation. Manage memberships, payments, class timetables and workouts in Movena.",
     socialDescription:
       "From bookings to the gym floor, run your timetable, class timers and member programs in Movena.",
     kind: "marketing",
@@ -76,9 +76,9 @@ export const legacyRoutes = [
 export const commercialRoutes = [
   {
     path: "/gym-crm/",
-    title: "Gym CRM and lead management software Australia — Movena",
+    title: "Gym CRM Australia | Agentic workflows for leads — Movena",
     description:
-      "Bring gym enquiries together, assign follow-ups and see conversions by location. Movena drafts emails for your team to review and approve before sending.",
+      "Movena’s gym CRM uses agentic workflows for lead follow-up. Answer enquiries, book consultations and hand questions to your team when there’s no approved answer.",
     kind: "marketing",
   },
   {

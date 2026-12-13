@@ -149,7 +149,7 @@ async function runContract() {
   assert.ok(enquiryStory, "Homepage enquiry story is server rendered");
   for (const marker of [
     'data-port="prospect"', 'data-from="prospect" data-to="route"', "Choose WhatsApp to see a team handover.",
-    "Lead follow-up", "From first message to booked consultation.", "Example gym, people and messages.",
+    "Agentic workflows for leads", "From first message to booked consultation.", "Example gym, people and messages.",
     "Movena Intelligence", "Your gym’s knowledge", "Drafting a reply", "Approved by Coach Alex",
     "How long is a first visit?", "Thu at 4:00 pm", "Reply YES to book.", "Consultation booked",
     'class="visually-hidden"', 'aria-controls="lead-flow"', 'aria-label="Journey timeline"', 'href="/gym-crm/"',
@@ -158,7 +158,7 @@ async function runContract() {
     ["sms", "wa", "meta", "google", "form"]);
   assert.equal(enquiryStory.match(/class="lit-cell"/g)?.length, 7);
   assert.equal(enquiryStory.match(/class="unit lit /g)?.length, 5);
-  assert.doesNotMatch(enquiryStory, /<video|<canvas|<img|\b(?:AI|agent|agentic|bot|assistant|artificial intelligence)\b/i);
+  assert.doesNotMatch(enquiryStory, /<video|<canvas|<img|\b(?:AI|agent|bot|assistant|artificial intelligence)\b/i);
   assert.equal(homepageMain.match(/id="enquiries"/g)?.length, 1);
   assert.doesNotMatch(homepageMain, /id="workflow-studio"|class="lead-window"/);
   assert.ok(homepageMain.indexOf('id="enquiries"') > homepageMain.indexOf('id="platform"'));
@@ -356,12 +356,14 @@ async function runContract() {
     assert.equal(software["@id"], "https://movena.com.au/#software");
     assert.equal(software.publisher["@id"], organization["@id"]);
     assert.equal(software.applicationCategory, "BusinessApplication");
+    assert.match(software.featureList.join(" "), /Agentic workflows for leads/);
     assert.match(software.featureList.join(" "), /reviewed and approved before sending/);
     assert.match(software.featureList.join(" "), /Read-only.*ChatGPT and Claude/);
     assert.ok(!("aggregateRating" in software || "review" in software || "offers" in software));
   }
   assert.ok(structuredDataFromHtml(homepageHtml).some((entity) => entity["@type"] === "WebSite"));
   assert.match(platformHtml, /<h3>Gym CRM and lead management<\/h3>/);
+  assert.match(platformHtml, /Movena’s agentic workflows for gym leads/);
   for (const path of ["/gym-crm/", "/multi-location-gym-management/"]) {
     const html = await (await fetch(`${origin}${path}`)).text();
     const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1];
@@ -371,12 +373,13 @@ async function runContract() {
     assert.match(html, /href="\/gym-crm\/"/);
     assert.match(html, /href="\/multi-location-gym-management\/"/);
     assert.match(main, /Illustrative workflow · Not a product screenshot/);
-    assert.equal(main.match(/<details\b/g)?.length, 4);
+    const questionCount = path === "/gym-crm/" ? 5 : 4;
+    assert.equal(main.match(/<details\b/g)?.length, questionCount);
     const data = structuredDataFromHtml(html);
     const graph = data.find(entity => entity["@graph"])?.["@graph"];
     assert.ok(graph, `${path} structured data`);
     const faq = graph.find(entity => entity["@type"] === "FAQPage");
-    assert.equal(faq.mainEntity.length, 4);
+    assert.equal(faq.mainEntity.length, questionCount);
     for (const question of faq.mainEntity) {
       assert.ok(main.includes(question.name), `${path} FAQ question is in the document`);
       assert.ok(main.includes(question.acceptedAnswer.text), `${path} FAQ answer is in the document`);
@@ -386,6 +389,8 @@ async function runContract() {
     assert.ok(data.some(entity => entity["@id"] === "https://movena.com.au/#software"));
     assert.doesNotMatch(main, /payroll|commissions|performance scores|emails sent automatically|on autopilot|never lose a lead|enterprise-grade|white-label|SSO|legally binding/i);
     if (path === "/gym-crm/") {
+      assert.match(main, /<h2 id="crm-follow-up-heading">Agentic workflows for gym leads[.]<\/h2>/);
+      assert.ok(faq.mainEntity.some(item => item.name === "What is an agentic workflow for leads?"));
       assert.match(main, /approve it before anything is sent/);
       assert.match(main, /Facebook and Instagram lead ads/);
       assert.match(main, /Google lead forms/);
