@@ -68,7 +68,11 @@ export function rewriteWebsiteCapabilityCopy(markup: string, source: LegacySourc
   if (source === "help/ai-assistants/index.html") {
     const sharingChoices = "Choose the locations to share as a gym team member, or select <strong>My training</strong>, <strong>My session health</strong> or both as a member. Every choice starts unticked. Choose <strong>Approve</strong>.";
     return markup
-      .replace("Last updated: 8 October 2026", "Last updated: 12 December 2026")
+      .replace("Last updated: 8 October 2026", "Last updated: 25 December 2026")
+      .replace(
+        "A connection lasts one hour. After that, the assistant asks you to connect again.",
+        "You stay connected until you disconnect, sign out of Movena or reset your password. If you don’t use the connection for a while, the assistant asks you to connect again.",
+      )
       .replace(
         /Movena works with <strong>Claude<\/strong>[\s\S]*?summarise your own training\./,
         "Connect <strong>Claude</strong> or <strong>ChatGPT</strong> to ask about bookings, leads and member follow-ups, or get help using Movena. Members can separately choose to share their own training summaries.",

@@ -3,11 +3,6 @@ const sam = {
   time: "Thu 4:00 pm", automatic: false,
 } as const;
 
-const priya = {
-  name: "Priya", reply: "WhatsApp", offer: "Email", coach: "Coach Jordan",
-  time: "Sat 9:30 am", automatic: true,
-} as const;
-
 // This order is shared by the source buttons and automatic playback.
 export const enquiries = [
   {
@@ -20,16 +15,22 @@ export const enquiries = [
     question: "What happens on my first visit?",
     answer: "Hi Priya, a coach will show you around and chat about your goals.",
     followUp: "Can I bring a friend on Saturday?",
+    handover: { reason: "No approved answer", node: "No match", checking: "Checking the next question" },
+  },
+  // On Instagram and Messenger, booking requests go to the gym's team.
+  {
+    name: "Sam", source: "Instagram", icon: "instagram", reply: "Instagram", automatic: true,
+    question: "Are beginners welcome?",
+    answer: "Hi Sam, yes. Our coached classes are suitable for beginners.",
+    followUp: "Can you book me in for Thursday?",
+    handover: { reason: "Booking request", node: "Booking request", checking: "Checking the next message" },
   },
   {
-    ...sam, source: "Meta", icon: "meta",
-    question: "What’s a first visit like?",
-    answer: "Hi Sam, we’ll show you around and talk through your goals.",
-  },
-  {
-    ...priya, source: "Google", icon: "google",
-    question: "Can I meet a coach first?",
-    answer: "Of course, Priya. You can meet a coach before you join.",
+    name: "Priya", source: "Messenger", icon: "messenger", reply: "Messenger", automatic: true,
+    question: "What time do you open on Saturday?",
+    answer: "Hi Priya, we’re open from 7 am to 2 pm on Saturday.",
+    followUp: "Can I come in for a look around?",
+    handover: { reason: "Visit request", node: "Visit request", checking: "Checking the next message" },
   },
   {
     ...sam, source: "Lead form", icon: "form",

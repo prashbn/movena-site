@@ -16,6 +16,8 @@ const allowedSourceHosts = new Set([
   "hyrox.com",
   "developer.apple.com",
   "learn.chatgpt.com",
+  "hbr.org",
+  "www.acma.gov.au",
 ]);
 
 test("the blog publishes distinct, static member and owner articles", () => {
@@ -31,10 +33,11 @@ test("the blog publishes distinct, static member and owner articles", () => {
       "notice-member-drift-before-cancellation",
       "questions-before-choosing-gym-software",
       "from-dashboards-to-conversations",
+      "why-gyms-should-prioritise-a-sales-agent",
     ],
   );
 
-  assert.equal(new Set(blogPosts.map((post) => post.slug)).size, 9);
+  assert.equal(new Set(blogPosts.map((post) => post.slug)).size, 10);
   assert.equal(blogPostBySlug("missing-article"), undefined);
 
   for (const post of blogPosts) {
@@ -69,6 +72,16 @@ test("the ChatGPT and Siri announcement stays precise about access and availabil
     JSON.stringify(announcement),
     /world['’]?s first|OpenAI (?:approved|endorsed)|official OpenAI partner/i,
   );
+});
+
+test("the sales agent article keeps the team and channel limits clear", () => {
+  const article = JSON.stringify(blogPostBySlug("why-gyms-should-prioritise-a-sales-agent"));
+
+  assert.match(article, /It doesn’t replace them/);
+  assert.match(article, /Booking requests on Instagram and Messenger go to your team/);
+  assert.match(article, /optional add-on for each location/);
+  assert.match(article, /check that you have consent/);
+  assert.doesNotMatch(article, /\d+ times more likely|on autopilot|never lose a lead|guarantee/i);
 });
 
 test("owner articles keep product and supplier boundaries explicit", () => {

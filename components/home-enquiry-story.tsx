@@ -13,7 +13,8 @@ const paths = {
   inbox: "M3 13l3-9h12l3 9v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z M3 13h5l1.5 3h5L16 13h5",
   offer: "M3 9h18M7 2v4M17 2v4M5 4h14q2 0 2 2v13q0 2-2 2H5q-2 0-2-2V6q0-2 2-2M12 12v6m-3-3h6",
   booked: "M3 9h18M7 2v4M17 2v4M5 4h14q2 0 2 2v13q0 2-2 2H5q-2 0-2-2V6q0-2 2-2M8.5 15l2.5 2.5 5-5",
-  meta: "M1.5 15.5C1.5 10 5 5 8 5c4.5 0 8.1 13.3 11.7 13.3 5.1 0 2.3-13.3-3.4-13.3C11.1 5 8.6 18.3 4.5 18.3c-2 0-3-1-3-2.8z",
+  instagram: "M8 3h8a5 5 0 0 1 5 5v8a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V8a5 5 0 0 1 5-5M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0M17.2 6.8h.01",
+  messenger: "M12 3c5 0 9 3.7 9 8.5S17 20 12 20q-1.5 0-2.9-.4L6 21v-3.2Q3 15.5 3 11.5C3 6.7 7 3 12 3M7.5 13.5l3-3.2 3 2.2 3-3",
   review: "M9 9a3 3 0 1 1 5 2.3Q12 12.6 12 14m0 3h.01M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0",
   team: "M15 20v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M12 7.5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0M16 4.2a3.5 3.5 0 0 1 0 6.6M18 14a4.5 4.5 0 0 1 4 4.5V20",
   replay: "M4 10a8 8 0 1 1 1 7 M4 4v6h6",
@@ -139,7 +140,7 @@ function Activity({ lead }: { lead: Enquiry }) {
     [0, "Lead follow-up"], [cues.compose, "Reviewing the enquiry"], [cues.draft, "Drafting a reply"],
     [cues.sent, lead.automatic ? "Reply sent automatically" : "Approved by " + lead.coach],
     ...("followUp" in lead ? [
-      [cues.followUp, "Checking the next question"], [cues.unknown, "No approved answer"],
+      [cues.followUp, lead.handover.checking], [cues.unknown, lead.handover.reason],
       [cues.review, "Passing to your team"], [cues.handover, "Your team takes over"],
     ] as const : [
       [cues.search, "Finding a time"], [cues.offer, "Waiting for YES"],
@@ -157,7 +158,7 @@ function Steps({ lead }: { lead: Enquiry }) {
     ["route", "split", "Channel", lead.reply, "#96ceff", cues.route],
     ["compose", "mark", "Movena", "Intelligence", "#daad65", cues.compose],
     ...("followUp" in lead ? [
-      ["invite", "review", "Needs review", "No match", "#efc179", cues.review],
+      ["invite", "review", "Needs review", lead.handover.node, "#efc179", cues.review],
       ["finish", "team", "Gym team", "Handed over", "#72dfbd", cues.handover],
     ] as const : [
       ["invite", "offer", "Offer a time", lead.offer, "#a9d6ff", cues.offer],
@@ -190,7 +191,7 @@ function Outcome({ lead }: { lead: Enquiry }) {
       <div className="handover" data-in={cues.unknown}>
         <SymbolIcon name="team" />
         <div>
-          <strong>No approved answer</strong>
+          <strong>{lead.handover.reason}</strong>
           <span data-in={cues.handover}>Your gym team takes over the conversation.</span>
         </div>
       </div>
@@ -239,13 +240,13 @@ export function HomeEnquiryStory() {
             <span className="kicker mono">Agentic workflows for leads</span>
             <h2>From first message to booked consultation.</h2>
           </div>
-          <p className="sec-lede">Movena answers enquiries using information your gym approves. Review replies or let Movena send them automatically. When a prospect replies YES to a time, Movena books the consultation. Questions without an approved answer go to your team.</p>
+          <p className="sec-lede">Movena answers enquiries using information your gym approves. Review replies or let Movena send them automatically. When a prospect replies YES to a time, Movena books the consultation. Questions without an approved answer, and booking requests on Instagram and Messenger, go to your team.</p>
         </div>
         <p className="visually-hidden" id="lead-summary">
           {lead.name} enquires via {lead.source}. Movena Intelligence drafts a reply using your gym’s knowledge.
           {lead.automatic ? " The reply goes out automatically." : " Coach Alex approves the reply."}
           {"followUp" in lead
-            ? <> {lead.name} asks, “{lead.followUp}” There’s no approved answer, so Movena passes the conversation to the gym team.</>
+            ? <> {lead.name} asks, “{lead.followUp}” {lead.handover.reason}: Movena passes the conversation to the gym team.</>
             : <> {lead.name} replies YES by {lead.offer} and books a 30-minute consultation with {lead.coach} on {lead.time}.</>}
         </p>
         <div className="lead-stage" ref={frame} data-running={running}>
@@ -255,7 +256,7 @@ export function HomeEnquiryStory() {
               <button key={icon} type="button" className={"entry route-" + icon} aria-pressed={source === i}
                 style={{ "--start": i * 4 + 1 } as CSSProperties} onClick={() => select(i)}>
                 <span className="plate" data-port={icon} aria-hidden="true">
-                  {icon === "google" ? <span className="google-mark" /> : <SymbolIcon name={icon} />}
+                  <SymbolIcon name={icon} />
                 </span>
                 <strong>{label}</strong>
               </button>
@@ -278,7 +279,7 @@ export function HomeEnquiryStory() {
           </div>
         </div>
         <div className="lead-note">
-          <span>Choose WhatsApp to see a team handover. Example gym, people and messages.</span>
+          <span>Choose WhatsApp, Instagram or Messenger to see a team handover. Example gym, people and messages.</span>
           <a className="link-arrow" href="/gym-crm/">Explore gym CRM <span aria-hidden="true">→</span></a>
           <a href="/legal/privacy/">How we use your information</a>
         </div>

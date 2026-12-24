@@ -94,9 +94,6 @@
 .lead-network .wire { stroke: var(--stroke); fill: none; }
 .lead-network .stream { stroke: var(--accent); fill: none; }
 .lead-network .packet { stroke: var(--tint); }
-.lead-network .google-mark {
-  background: url("/integration-logos/google-g-logo.png") center / 150% auto no-repeat;
-}
 
 .lead-network {
   --stroke: #405263;
@@ -119,8 +116,8 @@
 .lead-network .route-form { --accent: #adcbdf; }
 .lead-network .route-sms { --accent: #7dc5ff; }
 .lead-network .route-wa,.lead-network .success { --accent: #61e4ae; }
-.lead-network .route-meta { --accent: #6aa9ff; }
-.lead-network .route-google { --accent: #ffca69; }
+.lead-network .route-instagram { --accent: #f08bbd; }
+.lead-network .route-messenger { --accent: #6aa9ff; }
 .lead-network .auxline .wire { stroke-dasharray: 2 6; stroke-width: 2; stroke-linecap: round; }
 .lead-network .auxline .stream { stroke-width: 1.8; stroke-dasharray: 2 6; }
 .lead-network .entry,.lead-network .unit,.lead-network .satellite {

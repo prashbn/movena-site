@@ -19,7 +19,7 @@ export default function GymCrmPage() {
         photo="/assets/photos/front-desk-1000.jpg"
         alt="A gym team member at the front desk speaking with someone about joining"
       />
-      <FeatureFacts items={["Website forms + lead ads", "Reminders + escalation", "You approve the email", "Funnel by location"]} />
+      <FeatureFacts items={["Forms, ads + messages", "Reminders + escalation", "You approve the email", "Funnel by location"]} />
 
       <section aria-labelledby="crm-capture-heading">
         <div className="wrap">
@@ -36,6 +36,11 @@ export default function GymCrmPage() {
               <h3>From your lead ads</h3>
               <p>Bring Facebook and Instagram lead ads, and Google lead forms, into the same place. Your team can work through enquiries together.</p>
               <ul><li>Facebook and Instagram lead capture</li><li>Google lead forms</li></ul>
+            </article>
+            <article className="cap" style={{ gridColumn: "1 / -1" }}>
+              <h3>From your messages</h3>
+              <p>Someone asks about joining by SMS, WhatsApp, Instagram or Facebook Messenger. With the lead workflow, Movena brings the conversation in beside your other enquiries.</p>
+              <ul><li>Answer from approved information, or reply yourself</li><li>Booking requests on Instagram and Messenger go to your team</li></ul>
             </article>
           </div>
         </div>
@@ -78,6 +83,8 @@ export default function GymCrmPage() {
           <div className="caps">
             <article className="cap"><h3>Replies stay with the lead.</h3><p>Replies come back into the lead. Your team can pick up the conversation with the latest context in view.</p><ul><li>Keep the enquiry and replies together</li><li>Convert a lead to a member without retyping their details</li></ul></article>
             <article className="cap"><h3>See the funnel by location.</h3><p>See contacted, trialled, converted and lost for each location. Keep local follow-up and the view across your business connected.</p><ul><li>Follow the lead through each stage</li><li>Compare the funnel across your locations</li></ul></article>
+            <article className="cap"><h3>Follow up after the first visit.</h3><p>With the lead workflow, offer help booking a first class. Check in as a trial winds down, or after someone attends a consultation.</p><ul><li>Choose which messages go out</li><li>Decide whether your team approves them first</li></ul></article>
+            <article className="cap"><h3>See what each location gets back.</h3><p>With the lead workflow, compare visits, trial use and new members by location and enquiry source.</p><ul><li>See attended visits, not only bookings</li><li>See which enquiries become members</li></ul></article>
           </div>
           <p className="feature-related"><Link className="link-arrow" href="/platform/">See the platform behind the CRM <span aria-hidden="true">→</span></Link></p>
         </div>

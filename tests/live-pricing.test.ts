@@ -24,6 +24,8 @@ const payload: PublicPricingPayload = {
   ],
   addOns: [
     { code: "ACCESS_CONTROL", name: "Movena Kisi integration", scopeKind: "LOCATION", unitAmountCents: 4900, currency: "AUD", billingInterval: "MONTH" },
+    { code: "LEAD_WORKFLOW", name: "Lead workflow", scopeKind: "LOCATION", unitAmountCents: 13500, currency: "AUD", billingInterval: "MONTH" },
+    { code: "LEAD_WORKFLOW_BOOSTER", name: "Lead workflow messaging booster", scopeKind: "LOCATION", unitAmountCents: 4900, currency: "AUD", billingInterval: "ONE_OFF" },
   ],
   platformFee: { bps: 30 },
 };
@@ -47,7 +49,9 @@ test("the live catalogue at today's prices prints exactly the committed strings"
     movenaPackages.map(({ name, price }) => [name, price]),
   );
   assert.deepEqual(live.comparisonRows, packageComparisonRows);
-  assert.equal(live.addOns[0].price, "+A$49 / location / month + GST");
+  assert.deepEqual(live.addOns.map(({ price }) => price), [
+    "+A$49 / location / month + GST", "+A$135 / location / month + GST", "+A$49 / 100 credits + GST",
+  ]);
   assert.equal(live.platformFeeLabel, "0.30%");
   assert.equal(
     live.platformAdministrationFee,

@@ -30,7 +30,9 @@ test("platform copy separates connections, exports and gym-enabled automation", 
 
 test("AI help agrees with Claude availability and preserves sharing safeguards", () => {
   const help = readLegacyMainMarkup("help/ai-assistants/index.html");
-  assert.match(help, /Last updated: 12 December 2026/);
+  assert.match(help, /Last updated: 25 December 2026/);
+  assert.match(help, /You stay connected until you disconnect/);
+  assert.doesNotMatch(help, /lasts one hour/);
   assert.match(help, /id="claude">Connect Claude/);
   assert.match(help, /Customize.*Connectors.*Discover/);
   assert.match(help, /Search Claude’s connector directory for <strong>Movena/);

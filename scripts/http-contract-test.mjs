@@ -34,11 +34,12 @@ const routes = [
   "/blog/notice-member-drift-before-cancellation/",
   "/blog/questions-before-choosing-gym-software/",
   "/blog/from-dashboards-to-conversations/",
+  "/blog/why-gyms-should-prioritise-a-sales-agent/",
 ];
 
 const frozenDocumentMarkers = new Map([
   ["/help/", ["Help &amp; Support", "Last updated: 2 August 2026"]],
-  ["/help/ai-assistants/", ["Connect Movena to an AI assistant", "Last updated: 12 December 2026", 'id="claude">Connect Claude', "Claude needs separate approval", "totals without names"]],
+  ["/help/ai-assistants/", ["Connect Movena to an AI assistant", "Last updated: 25 December 2026", 'id="claude">Connect Claude', "Claude needs separate approval", "totals without names"]],
   ["/integrations/kisi/", ["Movena + Kisi", "Ending the integration"]],
   ["/legal/privacy/", ["Privacy Policy", "Last updated: 19 October 2026"]],
   ["/legal/terms/", ["Terms of Service", "Last updated: 19 September 2026"]],
@@ -148,14 +149,14 @@ async function runContract() {
   const enquiryStory = homepageMain.match(/<section id="enquiries"[\s\S]*?<\/section>/)?.[0];
   assert.ok(enquiryStory, "Homepage enquiry story is server rendered");
   for (const marker of [
-    'data-port="prospect"', 'data-from="prospect" data-to="route"', "Choose WhatsApp to see a team handover.",
+    'data-port="prospect"', 'data-from="prospect" data-to="route"', "Choose WhatsApp, Instagram or Messenger to see a team handover.",
     "Agentic workflows for leads", "From first message to booked consultation.", "Example gym, people and messages.",
     "Movena Intelligence", "Your gym’s knowledge", "Drafting a reply", "Approved by Coach Alex",
     "How long is a first visit?", "Thu at 4:00 pm", "Reply YES to book.", "Consultation booked",
     'class="visually-hidden"', 'aria-controls="lead-flow"', 'aria-label="Journey timeline"', 'href="/gym-crm/"',
   ]) assert.ok(enquiryStory.includes(marker), marker);
   assert.deepEqual([...enquiryStory.matchAll(/class="entry route-(\w+)"/g)].map(match => match[1]),
-    ["sms", "wa", "meta", "google", "form"]);
+    ["sms", "wa", "instagram", "messenger", "form"]);
   assert.equal(enquiryStory.match(/class="lit-cell"/g)?.length, 7);
   assert.equal(enquiryStory.match(/class="unit lit /g)?.length, 5);
   assert.doesNotMatch(enquiryStory, /<video|<canvas|<img|\b(?:AI|agent|bot|assistant|artificial intelligence)\b/i);
@@ -373,7 +374,7 @@ async function runContract() {
     assert.match(html, /href="\/gym-crm\/"/);
     assert.match(html, /href="\/multi-location-gym-management\/"/);
     assert.match(main, /Illustrative workflow · Not a product screenshot/);
-    const questionCount = path === "/gym-crm/" ? 5 : 4;
+    const questionCount = path === "/gym-crm/" ? 6 : 4;
     assert.equal(main.match(/<details\b/g)?.length, questionCount);
     const data = structuredDataFromHtml(html);
     const graph = data.find(entity => entity["@graph"])?.["@graph"];
@@ -482,6 +483,7 @@ async function runContract() {
     "Unlimited members",
     "Unlimited owners, managers, staff &amp; coaches",
     "Access Control Integration",
+    "Lead workflow credit pack",
     "+A$49 / location / month + GST",
     "Movena integration fee only. Hardware, installation and access-control provider subscriptions are purchased separately.",
     "Plus a 0.30% platform administration fee on applicable Movena-processed payments.",

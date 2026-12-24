@@ -103,6 +103,18 @@ test("public add-ons contain only capabilities available to order", () => {
       detail:
         "Movena integration fee only. Hardware, installation and access-control provider subscriptions are purchased separately.",
     },
+    {
+      name: "Lead workflow",
+      price: "+A$135 / location / month + GST",
+      detail:
+        "Answers enquiries using information your gym approves, offers consultations and follows up after trials. Includes 200 messaging credits a month for SMS, WhatsApp, Instagram and Messenger. Email uses no credits.",
+    },
+    {
+      name: "Lead workflow credit pack",
+      price: "+A$49 / 100 credits + GST",
+      detail:
+        "A one-off top-up for a location with the lead workflow. Monthly credits are used first, and pack credits don’t expire. A long SMS can use more than one credit.",
+    },
   ]);
   assert.doesNotMatch(JSON.stringify(optionalAddOns), /Branded App|\bAI\b/);
   assert.equal(

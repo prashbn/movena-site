@@ -3,7 +3,11 @@ export type FeatureQuestion = { question: string; answer: string };
 export const crmQuestions: readonly FeatureQuestion[] = [
   {
     question: "Where can enquiries come from?",
-    answer: "Your website form, Facebook and Instagram lead ads, and Google lead forms. Enquiries arrive in Movena for your team to follow up.",
+    answer: "Your website form, Facebook and Instagram lead ads, and Google lead forms. With the lead workflow, people can also message you by SMS, WhatsApp, Instagram or Facebook Messenger. Enquiries arrive in Movena for your team to follow up.",
+  },
+  {
+    question: "Does the lead workflow cost extra?",
+    answer: "Yes. It’s an optional add-on for each location. Lead capture, reminders and your lead list are included in every plan.",
   },
   {
     question: "What is an agentic workflow for leads?",

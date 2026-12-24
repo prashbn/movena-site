@@ -734,6 +734,109 @@ export const blogPosts = [
       },
     ],
   },
+  {
+    slug: "why-gyms-should-prioritise-a-sales-agent",
+    category: "Operations",
+    title: "Why gyms should prioritise a sales agent",
+    description:
+      "Before you spend more on ads, make sure every enquiry gets an answer. What a sales agent does for a gym, where your team still matters and how to start.",
+    excerpt:
+      "More enquiries won’t help if nobody has time to answer them. Fix the reply first, then turn up the ads.",
+    published: "2026-12-25",
+    publishedLabel: "25 December 2026",
+    readingTime: "5 minute read",
+    image: "/assets/photos/front-desk-1000.jpg",
+    imageAlt:
+      "A gym team member at the front desk speaking with someone about joining",
+    introduction: [
+      "It’s 6:10 pm. Your coaches are on the floor and the front desk is checking in a full class. Someone messages to ask what a membership costs and whether beginners are welcome. By the time anyone sees it, they may have booked a visit somewhere else.",
+      "A sales agent closes that gap. Here, that means software that answers new enquiries using information your gym has approved, helps people arrange a visit and brings in your team when a person is needed. It works beside your team. It doesn’t replace them.",
+    ],
+    sections: [
+      {
+        heading: "You’ve already paid for the enquiry",
+        paragraphs: [
+          "An ad, your website, a referral or years of good coaching brought that person to you. When the message goes unanswered, all of that work stops there.",
+          "Slow replies aren’t only a gym problem. Research published in Harvard Business Review looked at how companies handle online enquiries and found that most weren’t responding nearly fast enough. A gym can have it harder than most, because the people who could reply are busy coaching.",
+        ],
+      },
+      {
+        heading: "Your busiest hours are the hardest time to reply",
+        paragraphs: [
+          "People often ask about joining before work, at lunch or in the evening. Those can be the same hours your team is running classes. You can ask a coach to check messages between sets, but the members in front of them deserve their attention.",
+          "A sales agent can answer the simple questions straight away: opening hours, prices, what to bring, what happens on a first visit. Your team picks up the conversations that need a person.",
+        ],
+      },
+      {
+        heading: "What a good sales agent does",
+        paragraphs: [
+          "The best one is not the one that talks the most. Look for one that knows what your gym has approved, and knows when to stop.",
+        ],
+        bullets: [
+          "It answers from information your gym has approved and never makes up a price or a promise.",
+          "It replies where the person asked, such as text message, WhatsApp, Instagram or email.",
+          "It offers a real time from your timetable and waits for a clear yes before booking.",
+          "It hands over to a named person when it doesn’t have an answer.",
+          "It stops when someone asks it to, or when your team takes over.",
+        ],
+      },
+      {
+        heading: "Why it comes before more advertising",
+        paragraphs: [
+          "If some of your enquiries wait a day for a reply, a bigger ad budget buys more people waiting. Answer the enquiries you already have, then see how many visits and memberships they become.",
+          "You’ll also learn something from the questions. If ten people ask about parking or beginner classes in a month, put the answer on your website and in your ads.",
+        ],
+      },
+      {
+        heading: "Where your team still matters",
+        paragraphs: [
+          "Joining a gym can be a big step. Someone who is nervous, coming back after an injury or unhappy about a bill should speak with a person. So should anyone who asks for one.",
+          "Decide those handovers before you start. Give each location someone who owns them, and agree how quickly they’ll reply. A fast first answer followed by two days of silence is still a slow reply.",
+        ],
+      },
+      {
+        heading: "Start small",
+        paragraphs: [
+          "You don’t need to automate everything on day one. Begin with your own approval on every reply. Loosen it when you trust the answers.",
+          "Follow-up messages that promote your gym have rules. In Australia, check that you have consent, say who you are and make it easy to opt out. Make sure your privacy policy explains how you handle enquiries too.",
+        ],
+        bullets: [
+          "Write down the ten questions people ask most, with answers your team agrees on.",
+          "Choose one goal for a new enquiry, such as a consultation or a first class.",
+          "Name the person at each location who takes over.",
+          "Test it with your own questions, including awkward ones.",
+          "After a month, compare enquiries, visits attended and new members by location.",
+        ],
+      },
+      {
+        heading: "How it works in Movena",
+        paragraphs: [
+          "Movena’s lead workflow answers enquiries by email, SMS, WhatsApp, Instagram and Facebook Messenger, using information your gym approves. You choose whether replies go out automatically or wait for your team.",
+          "It can offer a consultation by email or SMS and book it when the person replies YES to that time. Booking requests on Instagram and Messenger go to your team. So do questions without an approved answer.",
+          "The lead workflow is an optional add-on for each location. Lead capture, reminders and your lead list are included in every plan.",
+        ],
+      },
+    ],
+    safetyNote:
+      "General information only. This article isn’t legal advice. Check your privacy and marketing obligations before you send automated messages.",
+    sources: [
+      {
+        label: "The Short Life of Online Sales Leads",
+        publisher: "Harvard Business Review",
+        url: "https://hbr.org/2011/03/the-short-life-of-online-sales-leads",
+      },
+      {
+        label: "Avoid sending spam",
+        publisher: "Australian Communications and Media Authority",
+        url: "https://www.acma.gov.au/avoid-sending-spam",
+      },
+      {
+        label: "Movena gym CRM and lead management",
+        publisher: "Movena",
+        url: "https://movena.com.au/gym-crm/",
+      },
+    ],
+  },
 ] as const satisfies readonly BlogPost[];
 
 export type BlogSlug = (typeof blogPosts)[number]["slug"];
