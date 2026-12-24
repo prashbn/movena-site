@@ -384,37 +384,53 @@
   padding-top: clamp(4rem, 7vw, 6rem);
 }
 
-.addons-grid {
+.addons-lede {
+  max-width: 40rem;
+  margin: 1rem 0 0;
+  color: var(--site-ink-soft);
+  line-height: 1.55;
+}
+
+.addon-card__icon {
+  width: 3rem;
+  height: 3rem;
   display: grid;
-  grid-template-columns: minmax(0, 42rem);
-  gap: 1rem;
+  place-items: center;
+  margin-bottom: 1.4rem;
+  border-radius: var(--radius-control-premium);
+  background: var(--site-blue-soft);
+  color: var(--site-blue);
 }
 
-.addon-card {
-  min-width: 0;
-  padding: 1.6rem;
-  border-top: 1px solid var(--site-line);
+.addon-card__icon svg {
+  width: 1.5rem;
+  height: 1.5rem;
 }
 
-.addon-card__name {
-  margin: 0;
+.addon-card__headline {
+  margin: 0.8rem 0 0;
   color: var(--site-ink);
-  font-size: 1rem;
+  font-size: clamp(1.4rem, 1.9vw, 1.75rem);
   font-weight: 620;
-}
-
-.addon-card__price {
-  margin: 0.6rem 0 0;
-  color: var(--site-blue-deep);
-  font-size: 1.05rem;
-  font-weight: 580;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
 }
 
 .addon-card__detail {
-  margin: 1rem 0 0;
+  margin: 0.9rem 0 0;
   color: var(--site-ink-soft);
-  font-size: 0.88rem;
-  line-height: 1.55;
+  line-height: 1.5;
+}
+
+.addon-card__link {
+  margin-top: auto;
+  color: var(--site-blue);
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.addon-card__link:hover {
+  color: var(--site-blue-deep);
 }
 
 .comparison-section {
@@ -484,9 +500,6 @@
     min-height: 0;
   }
 
-  .addons-grid {
-    grid-template-columns: 1fr;
-  }
 }
 
 @media (max-width: 760px) {

@@ -68,22 +68,46 @@ export const packageComparisonRows = [
 
 export const optionalAddOns = [
   {
-    name: "Access Control Integration",
-    price: "+A$49 / location / month + GST",
-    detail:
-      "Movena integration fee only. Hardware, installation and access-control provider subscriptions are purchased separately.",
-  },
-  {
+    id: "lead-workflow",
     name: "Lead workflow",
-    price: "+A$135 / location / month + GST",
+    icon: "enquiry",
+    headline: "Reply while you’re coaching.",
     detail:
-      "Answers enquiries using information your gym approves, offers consultations and follows up after trials. Includes 200 messaging credits a month for SMS, WhatsApp, Instagram and Messenger. Email uses no credits.",
+      "Answers enquiries using information your gym approves, offers consultations and follows up after trials.",
+    highlights: [
+      "SMS, WhatsApp, Instagram, Messenger and email",
+      "200 messaging credits a month for each location",
+      "Credit packs when you need more",
+    ],
+    link: { href: "/gym-crm/", label: "See the lead workflow" },
   },
   {
-    name: "Lead workflow credit pack",
-    price: "+A$49 / 100 credits + GST",
+    id: "branded-app",
+    name: "Branded member app",
+    icon: "member",
+    headline: "Your gym. Your own app.",
     detail:
-      "A one-off top-up for a location with the lead workflow. Monthly credits are used first, and pack credits don’t expire. A long SMS can use more than one credit.",
+      "Give members an app under your gym’s name. They book, train and follow their progress, just as they do in the Movena app.",
+    highlights: [
+      "For iPhone and Android",
+      "Shows only your gym and its locations",
+      "Members keep the same sign-in",
+    ],
+    link: { href: "/contact/", label: "Talk to us about your app" },
+  },
+  {
+    id: "access-control",
+    name: "Access control integration",
+    icon: "door",
+    headline: "Doors that know who’s paid.",
+    detail:
+      "Connect Kisi door access to memberships and bookings, so your team doesn’t keep a separate door list.",
+    highlights: [
+      "Access follows memberships and bookings",
+      "Set up for each location",
+      "Hardware, installation and Kisi subscriptions are purchased separately",
+    ],
+    link: { href: "/integrations/kisi/", label: "See Movena + Kisi" },
   },
 ] as const;
 

@@ -192,7 +192,7 @@ test("the homepage carries verified commercial proof without roadmap claims", ()
     assert.match(homepage, new RegExp(marker.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
   }
 
-  assert.doesNotMatch(homepage, /Branded App|\bAI-powered\b/i);
+  assert.doesNotMatch(homepage, /\bAI-powered\b/i);
   assert.match(homeCss, /\.home-page \.home-access/);
   assert.match(homeCss, /\.home-page \.home-access__inner[\s\S]*max-width: var\(--home-content-width\)/);
   assert.match(homeCss, /\.home-page \.home-access__brand[\s\S]*justify-self: center/);

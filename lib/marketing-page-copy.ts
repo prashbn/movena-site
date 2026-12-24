@@ -51,7 +51,7 @@ const platformCopy: readonly CopyPair[] = [
   ["What your coaches write, delivered to the people doing it.", "Swap an exercise for one member today without changing the rest of their program. Tick each set to save the reps and weight they lifted."],
   ["<b>Exercise catalogue</b> — thousands of movements, ready to use", "<b>Workouts on TV</b> — show the class workout and control the timer from the session or the TV remote"],
   ["<b>Member programs</b> — assigned, with a start date that waits", "<b>Assessments</b> — compare results and see when a re-test is due. Only owners, managers and coaches can see assessments"],
-  ["<b>Straight to the app</b> — no PDFs, no printouts", "<b>Member app</b> — members follow their program and see their logged sets</li>\n          <li><b>Previous programs</b> — see what a member has finished, with dates"],
+  ["<b>Straight to the app</b> — no PDFs, no printouts", "<b>Member app</b> — members follow their program and see their logged sets</li>\n          <li><b>Your own branded app</b> — an optional add-on, under your gym’s name</li>\n          <li><b>Previous programs</b> — see what a member has finished, with dates"],
   ["Your gym shop. In their pocket.", "Your shop, part of the same gym."],
   ["Let members browse and pay in the Movena app, then collect their purchase at the gym. Included on every plan.", "Let members browse and pay in the Movena app, then collect their purchase at the gym. Keep retail alongside the rest of your business. Included on every plan."],
   ["Multiple sites, without multiple systems.", "We dreamt big.<br>So you can build bigger."],

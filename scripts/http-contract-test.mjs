@@ -482,10 +482,10 @@ async function runContract() {
     "Connect Xero directly. Export for Xero, QuickBooks or MYOB—QuickBooks and MYOB are export-only.",
     "Unlimited members",
     "Unlimited owners, managers, staff &amp; coaches",
-    "Access Control Integration",
-    "Lead workflow credit pack",
-    "+A$49 / location / month + GST",
-    "Movena integration fee only. Hardware, installation and access-control provider subscriptions are purchased separately.",
+    "Access control integration",
+    "Branded member app",
+    "Credit packs when you need more",
+    "Hardware, installation and Kisi subscriptions are purchased separately",
     "Plus a 0.30% platform administration fee on applicable Movena-processed payments.",
     'id="compare"',
     "Package comparison",
@@ -496,7 +496,7 @@ async function runContract() {
     assert.match(pricingHtml, new RegExp(marker.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
   }
   assert.doesNotMatch(pricingHtml, /Up to 150|Up to 500|per (?:user|seat)/i);
-  assert.doesNotMatch(pricingHtml, /Branded App|Optional usage-based/);
+  assert.doesNotMatch(pricingHtml, /Optional usage-based|A\$(?:49|135)\b/);
 
   const integrationsHtml = await (await fetch(`${origin}/integrations/`)).text();
   for (const marker of [

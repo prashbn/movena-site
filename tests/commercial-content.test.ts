@@ -96,27 +96,14 @@ test("pricing is explicitly free of member and team-user caps", () => {
 });
 
 test("public add-ons contain only capabilities available to order", () => {
-  assert.deepEqual(optionalAddOns, [
-    {
-      name: "Access Control Integration",
-      price: "+A$49 / location / month + GST",
-      detail:
-        "Movena integration fee only. Hardware, installation and access-control provider subscriptions are purchased separately.",
-    },
-    {
-      name: "Lead workflow",
-      price: "+A$135 / location / month + GST",
-      detail:
-        "Answers enquiries using information your gym approves, offers consultations and follows up after trials. Includes 200 messaging credits a month for SMS, WhatsApp, Instagram and Messenger. Email uses no credits.",
-    },
-    {
-      name: "Lead workflow credit pack",
-      price: "+A$49 / 100 credits + GST",
-      detail:
-        "A one-off top-up for a location with the lead workflow. Monthly credits are used first, and pack credits don’t expire. A long SMS can use more than one credit.",
-    },
+  assert.deepEqual(optionalAddOns.map(({ name }) => name), [
+    "Lead workflow", "Branded member app", "Access control integration",
   ]);
-  assert.doesNotMatch(JSON.stringify(optionalAddOns), /Branded App|\bAI\b/);
+  const addOns = JSON.stringify(optionalAddOns);
+  assert.match(addOns, /Credit packs when you need more/);
+  assert.match(addOns, /purchased separately/);
+  // Add-on prices are quoted, not published. Plan prices stay on the page.
+  assert.doesNotMatch(addOns, /A\$|\bAI\b/);
   assert.equal(
     platformAdministrationFee,
     "Plus a 0.30% platform administration fee on applicable Movena-processed payments.",
@@ -360,7 +347,7 @@ test("the public integrations surface remains exact and conservative", () => {
 
   const paidAddOns = optionalAddOns.map((addOn) => addOn.name);
   assert.doesNotMatch(paidAddOns.join(" "), /Apple Health|Health Connect/);
-  assert.match(paidAddOns.join(" "), /Access Control Integration/);
+  assert.match(paidAddOns.join(" "), /Access control integration/);
   assert.doesNotMatch(paidAddOns.join(" "), /Kisi/);
   assert.match(integrationCss, /@media \(max-width: 860px\)/);
   assert.match(integrationCss, /@media \(max-width: 560px\)/);

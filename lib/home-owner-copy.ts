@@ -7,7 +7,7 @@ export function rewriteHomepageForOwners(original: string, showTrialPromotion = 
     ["Available now for Australian gyms.", "Gym CRM and management software. Built in Australia."],
     ["<span class=\"kicker\">Movena member app</span>", "<span class=\"kicker\">For your members</span>"],
     ["An app worth opening.", "Your gym. In their pocket."],
-    ["One Movena identity. Book the next session, follow the workout and see personal progress build. Each gym’s memberships and training records stay in the right place.", "Bookings, your coaches’ programs and a record of their progress. Give members one place to stay connected to your gym."],
+    ["One Movena identity. Book the next session, follow the workout and see personal progress build. Each gym’s memberships and training records stay in the right place.", "Bookings, your coaches’ programs and a record of their progress. Give members one place to stay connected to your gym. Use the Movena app, or add a branded app under your gym’s name."],
     ["A place to train.<br>A place to belong.", "Your community.<br>Beyond the gym floor."],
     ["Keep your members connected between sessions. Share what’s on, useful advice and stories from your gym—all in Hangout, inside the Movena app.", "A class update. A member milestone. Something worth sharing. Keep the conversation going in Hangout, inside the Movena app."],
     ["<span class=\"kicker\">24/7 access</span>", "<span class=\"kicker\">Optional add-on</span>"],

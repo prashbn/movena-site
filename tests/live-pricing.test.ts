@@ -3,7 +3,6 @@ import test from "node:test";
 
 import {
   applyLivePricing,
-  formatAddOnPrice,
   formatCompactPrice,
   formatMonthlyPrice,
   formatPercent,
@@ -34,7 +33,6 @@ test("formats money the way the page has always printed it", () => {
   assert.equal(formatMonthlyPrice(12900, "AUD"), "A$129 / month + GST");
   assert.equal(formatMonthlyPrice(12950, "AUD"), "A$129.50 / month + GST");
   assert.equal(formatCompactPrice(34900, "AUD"), "A$349/mo + GST");
-  assert.equal(formatAddOnPrice(4900, "AUD", "LOCATION"), "+A$49 / location / month + GST");
   assert.equal(formatPercent(30), "0.30%");
   assert.equal(formatTrial(30), "30-day free trial");
   assert.equal(formatTrial(0), null);
@@ -49,9 +47,6 @@ test("the live catalogue at today's prices prints exactly the committed strings"
     movenaPackages.map(({ name, price }) => [name, price]),
   );
   assert.deepEqual(live.comparisonRows, packageComparisonRows);
-  assert.deepEqual(live.addOns.map(({ price }) => price), [
-    "+A$49 / location / month + GST", "+A$135 / location / month + GST", "+A$49 / 100 credits + GST",
-  ]);
   assert.equal(live.platformFeeLabel, "0.30%");
   assert.equal(
     live.platformAdministrationFee,

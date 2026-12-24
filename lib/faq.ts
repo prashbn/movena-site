@@ -68,6 +68,10 @@ export const faqItems = [
         type: "paragraph",
         text: "Yes. Movena has a native app on the App Store and Google Play. Members can book classes, follow their training and buy merchandise from their phone for collection at the gym. Check-in is on the gym’s kiosk, not in the phone app.",
       },
+      {
+        type: "paragraph",
+        text: "Want an app under your gym’s name? A branded member app is an optional add-on. Members keep the same sign-in.",
+      },
     ],
   },
   {

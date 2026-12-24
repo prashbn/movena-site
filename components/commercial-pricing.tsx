@@ -1,7 +1,10 @@
+import Link from "next/link";
 import { cache } from "react";
 
+import { optionalAddOns } from "@/lib/commercial";
 import { resolveCommercialPricing } from "@/lib/live-pricing";
 import { siteConfig } from "@/lib/site-config";
+import { HomeDiscoveryIcon } from "./home-discovery-icon";
 
 // Money and trial days come from the Movena catalogue, read once per build
 // (lib/live-pricing.ts); the committed strings in lib/commercial.ts are the
@@ -108,8 +111,7 @@ export async function PlatformFee() {
   );
 }
 
-export async function OptionalAddOns() {
-  const { addOns } = await getPricing();
+export function OptionalAddOns() {
   return (
     <section
       className="commercial-section commercial-section--addons"
@@ -118,16 +120,29 @@ export async function OptionalAddOns() {
       <div className="commercial-wrap">
         <div className="commercial-section__heading">
           <p className="commercial-kicker">Optional add-ons</p>
-          <h2 id="addons-heading">Optional add-ons</h2>
+          <h2 id="addons-heading">Add what your gym needs.</h2>
+          <p className="addons-lede">
+            Every plan works on its own. Talk to us about an add-on and we’ll
+            give you a price for your locations.
+          </p>
         </div>
-        <div className="addons-grid">
-          {addOns.map((addOn) => (
-            <article className="addon-card" key={addOn.name}>
-              <p className="addon-card__name">{addOn.name}</p>
-              <p className="addon-card__price">{addOn.price}</p>
-              {"detail" in addOn ? (
-                <p className="addon-card__detail">{addOn.detail}</p>
-              ) : null}
+        <div className="pricing-grid addons-grid">
+          {optionalAddOns.map((addOn) => (
+            <article className="pricing-card addon-card" key={addOn.id}>
+              <span className="addon-card__icon">
+                <HomeDiscoveryIcon name={addOn.icon} />
+              </span>
+              <p className="pricing-card__name">{addOn.name}</p>
+              <h3 className="addon-card__headline">{addOn.headline}</h3>
+              <p className="addon-card__detail">{addOn.detail}</p>
+              <ul className="pricing-card__features">
+                {addOn.highlights.map((highlight) => (
+                  <li key={highlight}>{highlight}</li>
+                ))}
+              </ul>
+              <Link className="addon-card__link" href={addOn.link.href}>
+                {addOn.link.label} <span aria-hidden="true">→</span>
+              </Link>
             </article>
           ))}
         </div>
