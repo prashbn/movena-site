@@ -485,7 +485,7 @@ async function runContract() {
     "Unlimited owners, managers, staff &amp; coaches",
     "Access control integration",
     "Branded member app",
-    "Credit packs when you need more",
+    "Hands over to your team when a person is needed",
     "Hardware, installation and Kisi subscriptions are purchased separately",
     "Plus a 0.30% platform administration fee on applicable Movena-processed payments.",
     'id="compare"',

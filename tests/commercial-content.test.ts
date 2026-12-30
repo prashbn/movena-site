@@ -100,7 +100,9 @@ test("public add-ons contain only capabilities available to order", () => {
     "Lead workflow", "Branded member app", "Access control integration",
   ]);
   const addOns = JSON.stringify(optionalAddOns);
-  assert.match(addOns, /Credit packs when you need more/);
+  assert.match(addOns, /Hands over to your team when a person is needed/);
+  // How Movena credits are used is not told on public pages.
+  assert.doesNotMatch(addOns, /credits?\b/i);
   assert.match(addOns, /purchased separately/);
   // Add-on prices are quoted, not published. Plan prices stay on the page.
   assert.doesNotMatch(addOns, /A\$|\bAI\b/);

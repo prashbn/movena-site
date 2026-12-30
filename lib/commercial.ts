@@ -76,8 +76,8 @@ export const optionalAddOns = [
       "Answers enquiries using information your gym approves, offers consultations and free trials, and follows up afterwards.",
     highlights: [
       "SMS, WhatsApp, Instagram, Messenger and email",
-      "200 messaging credits a month for each location",
-      "Credit packs when you need more",
+      "Books into sessions already on your timetable",
+      "Hands over to your team when a person is needed",
     ],
     link: { href: "/gym-crm/", label: "See the lead workflow" },
   },
