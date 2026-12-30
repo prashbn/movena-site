@@ -39,8 +39,8 @@ export default function GymCrmPage() {
             </article>
             <article className="cap" style={{ gridColumn: "1 / -1" }}>
               <h3>From your messages</h3>
-              <p>Someone asks about joining by SMS, WhatsApp, Instagram or Facebook Messenger. With the lead workflow, Movena brings the conversation in beside your other enquiries.</p>
-              <ul><li>Answer from approved information, or reply yourself</li><li>Hand a conversation back to Movena once your team has replied</li><li>Consultations requested on Instagram and Messenger go to your team</li></ul>
+              <p>Someone asks about joining by SMS or WhatsApp. With the lead workflow, Movena brings the conversation in beside your other enquiries. Instagram and Facebook Messenger are coming soon.</p>
+              <ul><li>Answer from approved information, or reply yourself</li><li>Hand a conversation back to Movena once your team has replied</li></ul>
             </article>
           </div>
         </div>
@@ -85,8 +85,8 @@ export default function GymCrmPage() {
             <article className="cap"><h3>Replies stay with the lead.</h3><p>Replies come back into the lead. Your team can pick up the conversation with the latest context in view.</p><ul><li>Keep the enquiry and replies together</li><li>Convert a lead to a member without retyping their details</li></ul></article>
             <article className="cap"><h3>See the funnel by location.</h3><p>See contacted, trialled, converted and lost for each location. Keep local follow-up and the view across your business connected.</p><ul><li>Follow the lead through each stage</li><li>Compare the funnel across your locations</li></ul></article>
             <article className="cap"><h3>Follow up after the first visit.</h3><p>With the lead workflow, offer help booking a first class. Check in as a trial winds down, or after someone attends a consultation.</p><ul><li>Choose which messages go out</li><li>Decide whether your team approves them first</li></ul></article>
-            <article className="cap"><h3>See what each location gets back.</h3><p>With the lead workflow, compare visits, trial use and new members by location and enquiry source.</p><ul><li>See attended visits, not only bookings</li><li>See which enquiries become members</li></ul></article>
-            <article className="cap" style={{ gridColumn: "1 / -1" }}><h3>Start a free trial from the chat.</h3><p>Someone asks to try a class. When you allow it, Movena sends a link to choose a session and start your free trial.</p><ul><li>You choose the free trial Movena can start</li><li>They choose a session, sign in and accept the trial</li></ul></article>
+            <article className="cap"><h3>See what each location gets back.</h3><p>With the lead workflow, compare visits, trial use and new members by location and enquiry source.</p><ul><li>See attended visits, not only bookings</li><li>See which enquiries become members</li><li>See trials issued, booked, used and expired, and how many became memberships</li></ul></article>
+            <article className="cap" style={{ gridColumn: "1 / -1" }}><h3>Start a free trial from the chat.</h3><p>Someone asks to try a class. You choose what happens next: Movena books them into a session, sends a link to start the trial, or asks your team to call.</p><ul><li>You choose the free trial Movena can start</li><li>They sign in and accept the trial before it starts</li><li>Choose what happens when no sessions are available</li></ul></article>
           </div>
           <p className="feature-related"><Link className="link-arrow" href="/platform/">See the platform behind the CRM <span aria-hidden="true">→</span></Link></p>
         </div>

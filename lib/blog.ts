@@ -743,6 +743,7 @@ export const blogPosts = [
     excerpt:
       "More enquiries won’t help if nobody has time to answer them. Fix the reply first, then turn up the ads.",
     published: "2026-12-25",
+    modified: "2026-12-30",
     publishedLabel: "25 December 2026",
     readingTime: "5 minute read",
     image: "/assets/photos/front-desk-1000.jpg",
@@ -811,8 +812,8 @@ export const blogPosts = [
       {
         heading: "How it works in Movena",
         paragraphs: [
-          "Movena’s lead workflow answers enquiries by email, SMS, WhatsApp, Instagram and Facebook Messenger, using information your gym approves. You choose whether replies go out automatically or wait for your team.",
-          "It can offer a consultation by email or SMS and book it when the person replies YES to that time. Consultations requested on Instagram and Messenger go to your team. So do questions without an approved answer.",
+          "Movena’s lead workflow answers enquiries by email, SMS and WhatsApp, using information your gym approves. You choose whether replies go out automatically or wait for your team. Instagram and Facebook Messenger are coming soon.",
+          "It can offer a consultation by email or SMS and book it when the person replies YES to that time. Questions without an approved answer go to your team.",
           "The lead workflow is an optional add-on for each location. Lead capture, reminders and your lead list are included in every plan.",
         ],
       },

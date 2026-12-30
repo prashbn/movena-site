@@ -75,7 +75,7 @@ export const optionalAddOns = [
     detail:
       "Answers enquiries using information your gym approves, offers consultations and free trials, and follows up afterwards.",
     highlights: [
-      "SMS, WhatsApp, Instagram, Messenger and email",
+      "SMS, WhatsApp and email. Instagram and Messenger coming soon",
       "Books into sessions already on your timetable",
       "Hands over to your team when a person is needed",
     ],

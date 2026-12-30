@@ -3,7 +3,7 @@ export type FeatureQuestion = { question: string; answer: string };
 export const crmQuestions: readonly FeatureQuestion[] = [
   {
     question: "Where can enquiries come from?",
-    answer: "Your website form, Facebook and Instagram lead ads, and Google lead forms. With the lead workflow, people can also message you by SMS, WhatsApp, Instagram or Facebook Messenger. Enquiries arrive in Movena for your team to follow up.",
+    answer: "Your website form, Facebook and Instagram lead ads, and Google lead forms. With the lead workflow, people can also message you by SMS or WhatsApp. Instagram and Facebook Messenger are coming soon. Enquiries arrive in Movena for your team to follow up.",
   },
   {
     question: "Does the lead workflow cost extra?",
@@ -15,11 +15,11 @@ export const crmQuestions: readonly FeatureQuestion[] = [
   },
   {
     question: "Can Movena reply when the gym is closed?",
-    answer: "With the lead workflow, you choose once when Movena can reply to enquiries: any time, or only in the hours you set. The choice covers SMS, WhatsApp, email, Instagram and Messenger.",
+    answer: "With the lead workflow, you choose once when Movena can reply to enquiries: any time, or only in the hours you set. The choice covers SMS, WhatsApp and email.",
   },
   {
     question: "Can someone start a free trial without waiting for us?",
-    answer: "Yes, when you allow it. Choose the free trial Movena can start. Someone who asks can then choose a session from a link in the chat, sign in and accept the trial. Your team issues every other trial.",
+    answer: "Yes, when you allow it. Choose the free trial Movena can start. Movena can then book the person into a session, or send a link to start the trial. They sign in and accept the trial first. Prefer to speak with them? Choose to have your team call instead. Your team issues every other trial.",
   },
   {
     question: "Who approves a follow-up email?",

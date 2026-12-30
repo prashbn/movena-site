@@ -279,7 +279,7 @@ export function HomeEnquiryStory() {
           </div>
         </div>
         <div className="lead-note">
-          <span>Choose WhatsApp, Instagram or Messenger to see a team handover. Example gym, people and messages.</span>
+          <span>Instagram and Messenger are coming soon.</span>
           <a className="link-arrow" href="/gym-crm/">Explore gym CRM <span aria-hidden="true">→</span></a>
           <a href="/legal/privacy/">How we use your information</a>
         </div>
