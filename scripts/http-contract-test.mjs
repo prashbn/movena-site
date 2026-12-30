@@ -374,7 +374,7 @@ async function runContract() {
     assert.match(html, /href="\/gym-crm\/"/);
     assert.match(html, /href="\/multi-location-gym-management\/"/);
     assert.match(main, /Illustrative workflow · Not a product screenshot/);
-    const questionCount = path === "/gym-crm/" ? 6 : 4;
+    const questionCount = path === "/gym-crm/" ? 8 : 6;
     assert.equal(main.match(/<details\b/g)?.length, questionCount);
     const data = structuredDataFromHtml(html);
     const graph = data.find(entity => entity["@graph"])?.["@graph"];

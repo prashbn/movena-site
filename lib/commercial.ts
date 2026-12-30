@@ -73,7 +73,7 @@ export const optionalAddOns = [
     icon: "enquiry",
     headline: "Reply while you’re coaching.",
     detail:
-      "Answers enquiries using information your gym approves, offers consultations and follows up after trials.",
+      "Answers enquiries using information your gym approves, offers consultations and free trials, and follows up afterwards.",
     highlights: [
       "SMS, WhatsApp, Instagram, Messenger and email",
       "200 messaging credits a month for each location",
