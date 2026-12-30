@@ -837,6 +837,107 @@ export const blogPosts = [
       },
     ],
   },
+  {
+    slug: "late-cancellation-and-no-show-fees",
+    category: "Operations",
+    title: "How late cancellation and no-show fees help your gym",
+    description:
+      "A full class with empty spots costs more than one visit. How a late cancellation or no-show fee gets spots back to members who want them, how to keep it fair and how to start.",
+    excerpt:
+      "A fee isn’t there to make money. It’s there so the spot goes to someone who’ll use it.",
+    published: "2026-12-30",
+    publishedLabel: "30 December 2026",
+    readingTime: "4 minute read",
+    image: "/assets/photos/yoga-class-1600.jpg",
+    imageAlt:
+      "A yoga class in session, with members holding a standing pose on their mats",
+    introduction: [
+      "It’s 5:55 am. The 6 am class is full, with three people on the waitlist. Nine people walk in. Three spots stay empty, and the three who wanted them are still at home.",
+      "A late cancellation fee or a no-show fee gives members a reason to cancel while someone else can still take the spot. It works best when you rarely have to charge it.",
+    ],
+    sections: [
+      {
+        heading: "An empty spot costs more than one visit",
+        paragraphs: [
+          "The member on the waitlist missed a class they wanted. Your coach planned the session for twelve and ran it for nine. If it keeps happening, members stop trusting the word “full” and stop joining the waitlist.",
+          "None of that appears as a line in your accounts. It can show up later, as members who book less often and classes that are harder to plan.",
+        ],
+      },
+      {
+        heading: "The fee is about the spot, not the money",
+        paragraphs: [
+          "A booking is a promise to turn up. Without a deadline, cancelling ten minutes before class costs the member nothing and costs someone else their place. A fee after the deadline changes when people cancel, and an early cancellation gives the waitlist time to move.",
+          "Judge it by attendance, not by what it collects. When the fee is working, the number of people booked and the number in the room move closer together, and you charge it less often.",
+        ],
+      },
+      {
+        heading: "Make it feel fair",
+        paragraphs: [
+          "Members accept a rule they understood before they booked. They resent one they first see on a bank statement.",
+        ],
+        bullets: [
+          "Set a clear deadline that gives people time to change their plans.",
+          "Keep the amount modest. It should make someone think, not punish them.",
+          "Apply it the same way to everyone on the plans it covers.",
+          "Decide what happens to the visit as well as the fee, so a member isn’t surprised twice.",
+          "Don’t charge someone you moved in from the waitlist at short notice.",
+        ],
+      },
+      {
+        heading: "Tell members before you switch it on",
+        paragraphs: [
+          "A fee belongs in the terms a member agrees to, along with their permission to charge the payment method you hold. Tell your current members in writing before it starts. Say when it applies and how much it is.",
+          "In Australia, consumer law looks at whether a term in a standard contract is fair. A fee far beyond what the missed spot costs your gym is harder to defend than a modest one. Read the ACCC’s guidance and get advice on your own terms.",
+        ],
+      },
+      {
+        heading: "Where your team still matters",
+        paragraphs: [
+          "A member is unwell. The trains stopped. Your gym cancelled the class, or a coach marked the wrong person absent. A fee that ignores those moments does more harm than the empty spot did.",
+          "Give someone the authority to waive a fee, and ask them to note why. If your coaches mark attendance in a hurry, check no-shows before anything is charged. When you get one wrong, put it right quickly.",
+        ],
+      },
+      {
+        heading: "Start small",
+        paragraphs: [
+          "You don’t need a fee on every session. Begin where an empty spot costs someone else a place.",
+        ],
+        bullets: [
+          "Start with the classes that fill and have a waitlist.",
+          "Choose one fee first. A late cancellation fee is the easier one to explain.",
+          "Review each fee yourself for the first month before you charge automatically.",
+          "After a month, compare booked places with attendance for those classes.",
+        ],
+      },
+      {
+        heading: "How it works in Movena",
+        paragraphs: [
+          "An owner sets a late cancellation fee, a no-show fee or both for each location. Choose the plans and packages they apply to, and whether a late cancellation uses the member’s visit or gives it back.",
+          "Choose whether Movena charges the fee automatically after 24 hours or your team reviews each one first. The member gets your gym’s fee notice by email. In an up-to-date Movena app, a member who cancels after the deadline sees the amount before they confirm.",
+          "Members moved in from the waitlist aren’t charged, and one booking never has both fees. Staff with permission can waive a fee, and changing a no-show to Present cancels an unpaid one. Every fee is listed in Billing. An unpaid fee doesn’t stop a member booking or coming in.",
+        ],
+      },
+    ],
+    safetyNote:
+      "General information only. This article isn’t legal advice. Check your membership terms, payment authorisations and consumer law obligations before you charge a fee.",
+    sources: [
+      {
+        label: "Contracts",
+        publisher: "Australian Competition and Consumer Commission",
+        url: "https://www.accc.gov.au/consumers/buying-products-and-services/contracts",
+      },
+      {
+        label: "Unfair contract terms",
+        publisher: "Australian Competition and Consumer Commission",
+        url: "https://www.accc.gov.au/publications/advertising-and-selling-guide/advertising-and-selling-guide/other-prohibited-sales-practices/unfair-contract-terms",
+      },
+      {
+        label: "The Movena platform",
+        publisher: "Movena",
+        url: "https://movena.com.au/platform/",
+      },
+    ],
+  },
 ] as const satisfies readonly BlogPost[];
 
 export type BlogSlug = (typeof blogPosts)[number]["slug"];
