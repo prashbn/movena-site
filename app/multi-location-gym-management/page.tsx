@@ -61,7 +61,7 @@ export default function MultiLocationPage() {
         <div className="wrap split">
           <div className="feature-copy">
             <FeatureIntro id="locations-access-heading" number="03" label="Your team" title={<>Local responsibility.<br />A wider view for you.</>} />
-            <p>Your managers see the locations they run, including Billing for their own members. Staff work with the access their role allows. You keep the view across the business, and Financials stays with you.</p>
+            <p>Your managers see the locations they run. Staff work with the access their role allows. You keep the view across the business.</p>
             <p>Roles and location access live in the same account, so opening another site doesn’t mean starting again with a separate system.</p>
           </div>
           <WorkflowExample label="Location access / Example" steps={[
@@ -82,7 +82,6 @@ export default function MultiLocationPage() {
             <article className="cap"><h3>Team tasks by location</h3><p>Assign work to staff, move it across a Kanban board and keep comments with the task. See what is open and overdue.</p><ul><li>Give each task a person and a location</li><li>Keep the conversation with the work</li></ul></article>
             <article className="cap"><h3>Enquiries and conversions</h3><p>See contacted, trialled, converted and lost by location. Keep local follow-up connected to the view across your business.</p><p><Link className="link-arrow" href="/gym-crm/">Explore gym CRM <span aria-hidden="true">→</span></Link></p></article>
             <article className="cap"><h3>Know what needs you</h3><p>Members past due with the amount owed. Refunds that didn’t reach the member. Leads waiting. Open the issue and go straight to the person.</p><ul><li>Keep follow-up close to the member or lead</li><li>Choose the next step with their record in view</li></ul></article>
-            <article className="cap" style={{ gridColumn: "1 / -1" }}><h3>One program. Every club.</h3><p>Write the program once at head office. When your clubs run as separate gyms in one group, share your published programs, workouts and assessments with the others. Each club gets its own copy as a draft and publishes the ones it wants.</p><ul><li>See which clubs have published it</li><li>A club’s own programs stay as they are</li></ul></article>
           </div>
         </div>
       </section>

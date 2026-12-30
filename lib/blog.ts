@@ -812,7 +812,7 @@ export const blogPosts = [
         heading: "How it works in Movena",
         paragraphs: [
           "Movena’s lead workflow answers enquiries by email, SMS, WhatsApp, Instagram and Facebook Messenger, using information your gym approves. You choose whether replies go out automatically or wait for your team.",
-          "It can offer a consultation by email or SMS and book it when the person replies YES to that time. Consultations requested on Instagram and Messenger go to your team. So do questions without an approved answer.",
+          "It can offer a consultation by email or SMS and book it when the person replies YES to that time. Booking requests on Instagram and Messenger go to your team. So do questions without an approved answer.",
           "The lead workflow is an optional add-on for each location. Lead capture, reminders and your lead list are included in every plan.",
         ],
       },

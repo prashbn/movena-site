@@ -78,7 +78,7 @@ test("the sales agent article keeps the team and channel limits clear", () => {
   const article = JSON.stringify(blogPostBySlug("why-gyms-should-prioritise-a-sales-agent"));
 
   assert.match(article, /It doesn’t replace them/);
-  assert.match(article, /Consultations requested on Instagram and Messenger go to your team/);
+  assert.match(article, /Booking requests on Instagram and Messenger go to your team/);
   assert.match(article, /optional add-on for each location/);
   assert.match(article, /check that you have consent/);
   assert.doesNotMatch(article, /\d+ times more likely|on autopilot|never lose a lead|guarantee/i);

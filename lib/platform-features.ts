@@ -14,14 +14,6 @@ export const crmQuestions: readonly FeatureQuestion[] = [
     answer: "An agentic workflow follows the steps your gym sets and chooses the next step based on the prospect’s reply. For example, Movena can answer a question, offer a consultation and book it when the prospect confirms. If there’s no approved answer, it hands the conversation to your team.",
   },
   {
-    question: "Can Movena reply when the gym is closed?",
-    answer: "With the lead workflow, you choose once when Movena can reply to enquiries: any time, or only in the hours you set. The choice covers SMS, WhatsApp, email, Instagram and Messenger.",
-  },
-  {
-    question: "Can someone start a free trial without waiting for us?",
-    answer: "Yes, when you allow it. Choose the free trial Movena can start. Someone who asks can then choose a session from a link in the chat, sign in and accept the trial. Your team issues every other trial.",
-  },
-  {
     question: "Who approves a follow-up email?",
     answer: "With email review enabled, you or a team member can edit and approve the draft before sending. Optional drafting uses approved gym facts and may include a screened latest email reply. Enquiry form answers are not used for drafting.",
   },
@@ -47,14 +39,6 @@ export const multiLocationQuestions: readonly FeatureQuestion[] = [
   {
     question: "Which numbers can I see by location?",
     answer: "Financials and the lead funnel are available by location. You can also see sessions run, bookings against capacity, attendance and cancellations by location and coach. Reporting capabilities depend on your plan.",
-  },
-  {
-    question: "Can each location set its own cancellation fees?",
-    answer: "Yes. Owners set a late cancellation fee and a no-show fee for each location, and choose whether Movena charges it automatically or your team reviews it first.",
-  },
-  {
-    question: "Can head office share programs with our other clubs?",
-    answer: "Yes. When your clubs run as separate gyms in one group, head office can share its published programs, workouts and assessments with the others. Each club gets its own copy as a draft and publishes the ones it wants.",
   },
   {
     question: "Can each location use Kisi door access?",
