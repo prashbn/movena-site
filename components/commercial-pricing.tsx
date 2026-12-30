@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { cache } from "react";
 
-import { optionalAddOns } from "@/lib/commercial";
+import { leadWorkflowNotIncluded, optionalAddOns } from "@/lib/commercial";
 import { resolveCommercialPricing } from "@/lib/live-pricing";
 import { siteConfig } from "@/lib/site-config";
 import { HomeDiscoveryIcon } from "./home-discovery-icon";
@@ -92,6 +92,7 @@ export async function PackageCards() {
             </article>
           ))}
         </div>
+        <p className="pricing-plan-note">{leadWorkflowNotIncluded}</p>
         {packages.some((plan) => plan.trial) ? (
           <p className="pricing-trial-note">
             For eligible new gyms, the trial shown above is applied automatically

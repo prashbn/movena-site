@@ -3,6 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 import test from "node:test";
 
 import {
+  leadWorkflowNotIncluded,
   movenaPackages,
   optionalAddOns,
   packageComparisonRows,
@@ -21,6 +22,7 @@ const expectedComparisonRows = [
   ["Member app", "Included", "Included", "Included"],
   ["Programming", "Included", "Included", "Included"],
   ["Messaging", "Included", "Included", "Included"],
+  ["Lead workflow (sales agent)", "Optional add-on", "Optional add-on", "Optional add-on"],
   ["Check-in & waivers", "Included", "Included", "Included"],
   ["Core reporting", "Included", "Included", "Included"],
   ["Native Retail / Shop", "Included", "Included", "Included"],
@@ -104,6 +106,9 @@ test("public add-ons contain only capabilities available to order", () => {
   // How Movena credits are used is not told on public pages.
   assert.doesNotMatch(addOns, /credits?\b/i);
   assert.match(addOns, /purchased separately/);
+  // The page says plainly that the sales agent is not in a plan.
+  assert.match(leadWorkflowNotIncluded, /isn’t included in a plan/);
+  assert.doesNotMatch(leadWorkflowNotIncluded, /A\$|credits?\b|\bAI\b/i);
   // Add-on prices are quoted, not published. Plan prices stay on the page.
   assert.doesNotMatch(addOns, /A\$|\bAI\b/);
   assert.equal(

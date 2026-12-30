@@ -215,6 +215,14 @@
   font-weight: 600;
 }
 
+.pricing-plan-note {
+  max-width: 68rem;
+  margin: 1.5rem 0 0;
+  color: var(--site-ink);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
 .pricing-trial-note {
   max-width: 68rem;
   margin: 1rem 0 0;

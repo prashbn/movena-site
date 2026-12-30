@@ -56,6 +56,7 @@ export const packageComparisonRows = [
   ["Member app", "Included", "Included", "Included"],
   ["Programming", "Included", "Included", "Included"],
   ["Messaging", "Included", "Included", "Included"],
+  ["Lead workflow (sales agent)", "Optional add-on", "Optional add-on", "Optional add-on"],
   ["Check-in & waivers", "Included", "Included", "Included"],
   ["Core reporting", "Included", "Included", "Included"],
   ["Native Retail / Shop", "Included", "Included", "Included"],
@@ -110,6 +111,11 @@ export const optionalAddOns = [
     link: { href: "/integrations/kisi/", label: "See Movena + Kisi" },
   },
 ] as const;
+
+// Prashan, 30 Dec 2026: say clearly that the sales agent is not in a plan.
+// Add-on prices stay quoted, not published.
+export const leadWorkflowNotIncluded =
+  "Every plan includes lead capture, reminders and your lead list. The lead workflow, the sales agent that replies to enquiries for you, isn’t included in a plan. It’s an optional add-on for each location.";
 
 export const platformAdministrationFee =
   "Plus a 0.30% platform administration fee, including GST, on applicable Movena-processed payments.";
