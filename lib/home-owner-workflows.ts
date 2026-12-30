@@ -20,7 +20,7 @@ export const ownerHomeWorkflows = [
     id: "money", label: "The money", title: "Know what needs you.",
     description: "An overdue payment. A refund that didn’t arrive. A lead waiting for a reply. See what needs your attention, then go straight to the person.",
     features: [
-      ["See what is owed", "See who is past due and how much they owe. Open a failed refund to go straight to the member."],
+      ["See what is owed", "Overdue memberships, unpaid cancellation and no-show fees, and refunds you owe members. See them together in Billing, then go straight to the member."],
       ["Keep accounting connected", "Connect directly to Xero for your accounting."],
     ],
     example: "From the issue to the person",

@@ -40,7 +40,7 @@ export default function GymCrmPage() {
             <article className="cap" style={{ gridColumn: "1 / -1" }}>
               <h3>From your messages</h3>
               <p>Someone asks about joining by SMS, WhatsApp, Instagram or Facebook Messenger. With the lead workflow, Movena brings the conversation in beside your other enquiries.</p>
-              <ul><li>Answer from approved information, or reply yourself</li><li>Booking requests on Instagram and Messenger go to your team</li></ul>
+              <ul><li>Answer from approved information, or reply yourself</li><li>Hand a conversation back to Movena once your team has replied</li><li>Consultations requested on Instagram and Messenger go to your team</li></ul>
             </article>
           </div>
         </div>
@@ -50,7 +50,8 @@ export default function GymCrmPage() {
         <div className="wrap split">
           <div className="feature-copy">
             <FeatureIntro id="crm-follow-up-heading" number="02" label="Follow up" title="Agentic workflows for gym leads." />
-            <p>In Workflow Studio, choose when Movena can reply automatically and when your team reviews a draft. Run a test with a fictional lead. The test never sends a message or makes a booking.</p>
+            <p>Set up your lead workflow in four steps: channels, replies, offers and review. Choose when Movena replies automatically and when your team reviews a draft. Pick a warm, friendly or professional tone, then preview a reply before you publish.</p>
+            <p>Where to park. What a first visit includes. Movena reads your website and suggests the facts your leads ask about. Nothing is used until you approve it.</p>
             <p>If your gym hasn’t approved an answer, Movena passes the conversation to your team. Assign a person and a due time. Movena reminds them and escalates to you if the follow-up is overdue.</p>
           </div>
           <WorkflowExample label="Lead follow-up / Example" steps={[
@@ -85,6 +86,7 @@ export default function GymCrmPage() {
             <article className="cap"><h3>See the funnel by location.</h3><p>See contacted, trialled, converted and lost for each location. Keep local follow-up and the view across your business connected.</p><ul><li>Follow the lead through each stage</li><li>Compare the funnel across your locations</li></ul></article>
             <article className="cap"><h3>Follow up after the first visit.</h3><p>With the lead workflow, offer help booking a first class. Check in as a trial winds down, or after someone attends a consultation.</p><ul><li>Choose which messages go out</li><li>Decide whether your team approves them first</li></ul></article>
             <article className="cap"><h3>See what each location gets back.</h3><p>With the lead workflow, compare visits, trial use and new members by location and enquiry source.</p><ul><li>See attended visits, not only bookings</li><li>See which enquiries become members</li></ul></article>
+            <article className="cap" style={{ gridColumn: "1 / -1" }}><h3>Start a free trial from the chat.</h3><p>Someone asks to try a class. When you allow it, Movena sends a link to choose a session and start your free trial.</p><ul><li>You choose the free trial Movena can start</li><li>They choose a session, sign in and accept the trial</li></ul></article>
           </div>
           <p className="feature-related"><Link className="link-arrow" href="/platform/">See the platform behind the CRM <span aria-hidden="true">→</span></Link></p>
         </div>
