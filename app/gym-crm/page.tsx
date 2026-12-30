@@ -39,8 +39,8 @@ export default function GymCrmPage() {
             </article>
             <article className="cap" style={{ gridColumn: "1 / -1" }}>
               <h3>From your messages</h3>
-              <p>Someone asks about joining by SMS, WhatsApp, Instagram or Facebook Messenger. With the lead workflow, Movena brings the conversation in beside your other enquiries.</p>
-              <ul><li>Answer from approved information, or reply yourself</li><li>Hand a conversation back to Movena once your team has replied</li><li>Consultations requested on Instagram and Messenger go to your team</li></ul>
+              <p>Someone asks about joining by SMS or WhatsApp. With the lead workflow, Movena brings the conversation in beside your other enquiries. Instagram and Facebook Messenger are coming soon.</p>
+              <ul><li>Answer from approved information, or reply yourself</li><li>Hand a conversation back to Movena once your team has replied</li></ul>
             </article>
           </div>
         </div>

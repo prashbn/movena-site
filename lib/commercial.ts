@@ -75,7 +75,7 @@ export const optionalAddOns = [
     detail:
       "Answers enquiries using information your gym approves, offers consultations and free trials, and follows up afterwards.",
     highlights: [
-      "SMS, WhatsApp, Instagram, Messenger and email",
+      "SMS, WhatsApp and email. Instagram and Messenger coming soon",
       "200 messaging credits a month for each location",
       "Credit packs when you need more",
     ],
