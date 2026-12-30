@@ -12,7 +12,7 @@ import { publicIntegrations } from "../lib/integrations.ts";
 import { siteConfig } from "../lib/site-config.ts";
 
 const expectedComparisonRows = [
-  ["Price", "A$129/mo + GST", "A$349/mo + GST", "Custom"],
+  ["Price", "A$141.90/mo incl. GST", "A$383.90/mo incl. GST", "Custom"],
   ["Locations", "1", "Up to 3", "Custom"],
   ["Members", "Unlimited", "Unlimited", "Unlimited"],
   ["Owners, managers, staff & coaches", "Unlimited", "Unlimited", "Unlimited"],
@@ -35,8 +35,8 @@ test("locked package prices and comparison allocation remain exact", () => {
   assert.deepEqual(
     movenaPackages.map(({ name, price }) => [name, price]),
     [
-      ["Movena One", "A$129 / month + GST"],
-      ["Movena Collective", "A$349 / month + GST"],
+      ["Movena One", "A$141.90 / month incl. GST"],
+      ["Movena Collective", "A$383.90 / month incl. GST"],
       ["Movena Enterprise", "Custom"],
     ],
   );
@@ -108,7 +108,7 @@ test("public add-ons contain only capabilities available to order", () => {
   assert.doesNotMatch(addOns, /A\$|\bAI\b/);
   assert.equal(
     platformAdministrationFee,
-    "Plus a 0.30% platform administration fee on applicable Movena-processed payments.",
+    "Plus a 0.30% platform administration fee, including GST, on applicable Movena-processed payments.",
   );
 });
 

@@ -29,10 +29,11 @@ const payload: PublicPricingPayload = {
   platformFee: { bps: 30 },
 };
 
-test("formats money the way the page has always printed it", () => {
-  assert.equal(formatMonthlyPrice(12900, "AUD"), "A$129 / month + GST");
-  assert.equal(formatMonthlyPrice(12950, "AUD"), "A$129.50 / month + GST");
-  assert.equal(formatCompactPrice(34900, "AUD"), "A$349/mo + GST");
+test("prints every price with GST included", () => {
+  assert.equal(formatMonthlyPrice(12900, "AUD"), "A$141.90 / month incl. GST");
+  assert.equal(formatMonthlyPrice(12950, "AUD"), "A$142.45 / month incl. GST");
+  assert.equal(formatMonthlyPrice(10000, "AUD"), "A$110 / month incl. GST");
+  assert.equal(formatCompactPrice(34900, "AUD"), "A$383.90/mo incl. GST");
   assert.equal(formatPercent(30), "0.30%");
   assert.equal(formatTrial(30), "30-day free trial");
   assert.equal(formatTrial(0), null);
@@ -50,7 +51,7 @@ test("the live catalogue at today's prices prints exactly the committed strings"
   assert.equal(live.platformFeeLabel, "0.30%");
   assert.equal(
     live.platformAdministrationFee,
-    "Plus a 0.30% platform administration fee on applicable Movena-processed payments.",
+    "Plus a 0.30% platform administration fee, including GST, on applicable Movena-processed payments.",
   );
 });
 
@@ -59,8 +60,8 @@ test("a price change in the catalogue reaches every place the page prints it", (
   changed.plans[0].unitAmountCents = 13900;
   changed.platformFee.bps = 25;
   const live = applyLivePricing(changed);
-  assert.equal(live.packages[0].price, "A$139 / month + GST");
-  assert.deepEqual(live.comparisonRows[0], ["Price", "A$139/mo + GST", "A$349/mo + GST", "Custom"]);
+  assert.equal(live.packages[0].price, "A$152.90 / month incl. GST");
+  assert.deepEqual(live.comparisonRows[0], ["Price", "A$152.90/mo incl. GST", "A$383.90/mo incl. GST", "Custom"]);
   assert.equal(live.platformFeeLabel, "0.25%");
   // Copy never comes from the app.
   assert.deepEqual(live.packages[0].highlights, movenaPackages[0].highlights);
@@ -80,6 +81,8 @@ test("a plan the site sells with no sellable price is refused, so the caller fal
   broken.plans[1].unitAmountCents = null;
   assert.throws(() => applyLivePricing(broken), /no sellable price/);
   assert.throws(() => applyLivePricing({ nope: true }), /unexpected shape/);
+  // A catalogue that already includes GST is refused: the page never adds it twice.
+  assert.throws(() => applyLivePricing({ ...payload, gst: "included" }), /without-GST basis/);
 });
 
 async function withFetch<T>(stub: (url: string) => Promise<Response>, run: () => Promise<T>): Promise<T> {

@@ -475,8 +475,11 @@ async function runContract() {
 
   const pricingHtml = await (await fetch(`${origin}/pricing/`)).text();
   for (const marker of [
-    "A$129 / month + GST",
-    "A$349 / month + GST",
+    'pricing-card__amount">A$141.90<',
+    'pricing-card__amount">A$383.90<',
+    'pricing-card__term">/ month incl. GST<',
+    "A$141.90/mo incl. GST",
+    "A$383.90/mo incl. GST",
     "Unlimited members. Unlimited team. Choose by locations and capabilities—not by member count or seats.",
     "Card, BECS direct debit and PayTo",
     "Your own Stripe account",
@@ -487,7 +490,7 @@ async function runContract() {
     "Branded member app",
     "Hands over to your team when a person is needed",
     "Hardware, installation and Kisi subscriptions are purchased separately",
-    "Plus a 0.30% platform administration fee on applicable Movena-processed payments.",
+    "Plus a 0.30% platform administration fee, including GST, on applicable Movena-processed payments.",
     'id="compare"',
     "Package comparison",
     "Native Retail / Shop",
@@ -497,7 +500,7 @@ async function runContract() {
     assert.match(pricingHtml, new RegExp(marker.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
   }
   assert.doesNotMatch(pricingHtml, /Up to 150|Up to 500|per (?:user|seat)/i);
-  assert.doesNotMatch(pricingHtml, /Optional usage-based|A\$(?:49|135)\b/);
+  assert.doesNotMatch(pricingHtml, /Optional usage-based|A\$(?:49|135)\b|\+ GST|plus GST/i);
 
   const integrationsHtml = await (await fetch(`${origin}/integrations/`)).text();
   for (const marker of [

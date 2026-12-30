@@ -43,6 +43,19 @@ export function PaymentOperations() {
   );
 }
 
+// "A$141.90 / month incl. GST" → the amount, with the term on its own smaller
+// line. A price with no term ("Custom") prints as it is.
+function PackagePrice({ price }: { price: string }) {
+  const at = price.indexOf(" / ");
+  if (at === -1) return <p className="pricing-card__price">{price}</p>;
+  return (
+    <p className="pricing-card__price">
+      <span className="pricing-card__amount">{price.slice(0, at)}</span>
+      <span className="pricing-card__term">{price.slice(at + 1)}</span>
+    </p>
+  );
+}
+
 export async function PackageCards() {
   const { packages } = await getPricing();
   return (
@@ -60,7 +73,7 @@ export async function PackageCards() {
             >
               <div>
                 <p className="pricing-card__name">{movenaPackage.name}</p>
-                <p className="pricing-card__price">{movenaPackage.price}</p>
+                <PackagePrice price={movenaPackage.price} />
                 {movenaPackage.trial ? (
                   <p className="pricing-card__trial">{movenaPackage.trial} for new gyms</p>
                 ) : null}

@@ -2,7 +2,7 @@ export const movenaPackages = [
   {
     id: "one",
     name: "Movena One",
-    price: "A$129 / month + GST",
+    price: "A$141.90 / month incl. GST",
     positioning: "Everything you need to run one great gym.",
     highlights: [
       "1 location",
@@ -18,7 +18,7 @@ export const movenaPackages = [
   {
     id: "collective",
     name: "Movena Collective",
-    price: "A$349 / month + GST",
+    price: "A$383.90 / month incl. GST",
     positioning: "Built for growing fitness businesses.",
     highlights: [
       "Everything in Movena One",
@@ -47,7 +47,7 @@ export const movenaPackages = [
 ] as const;
 
 export const packageComparisonRows = [
-  ["Price", "A$129/mo + GST", "A$349/mo + GST", "Custom"],
+  ["Price", "A$141.90/mo incl. GST", "A$383.90/mo incl. GST", "Custom"],
   ["Locations", "1", "Up to 3", "Custom"],
   ["Members", "Unlimited", "Unlimited", "Unlimited"],
   ["Owners, managers, staff & coaches", "Unlimited", "Unlimited", "Unlimited"],
@@ -112,4 +112,4 @@ export const optionalAddOns = [
 ] as const;
 
 export const platformAdministrationFee =
-  "Plus a 0.30% platform administration fee on applicable Movena-processed payments.";
+  "Plus a 0.30% platform administration fee, including GST, on applicable Movena-processed payments.";

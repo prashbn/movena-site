@@ -7,6 +7,11 @@
  * (and as the copy: positioning, highlights, add-ons and comparison rows never come
  * from the app — only money and trial days do).
  *
+ * GST (Prashan, 2026-12-30): every price the site prints includes GST. The
+ * catalogue sends amounts without GST (`gst: "excluded"`), so the site adds
+ * 10% before printing. A payload on any other basis is refused, so the page
+ * falls back to the committed strings and never adds GST twice.
+ *
  * Build time, not request time, on purpose: this site's architecture guard
  * (tests/assets-and-architecture.test.ts) keeps the runtime backend surface to
  * the contact endpoint — no `revalidate`, no request-time data. So a price
@@ -77,19 +82,24 @@ function currencySymbol(currency: string): string {
   return currency === "AUD" ? "A$" : `${currency} `;
 }
 
+/** Catalogue cents (without GST) → cents including 10% GST. */
+export function withGst(cents: number): number {
+  return Math.round((cents * 11) / 10);
+}
+
 function amount(cents: number): string {
   const whole = cents / 100;
   return Number.isInteger(whole) ? String(whole) : whole.toFixed(2);
 }
 
-/** "A$129 / month + GST" — the card string. */
+/** Catalogue cents (without GST) → "A$141.90 / month incl. GST", the card string. */
 export function formatMonthlyPrice(cents: number, currency: string): string {
-  return `${currencySymbol(currency)}${amount(cents)} / month + GST`;
+  return `${currencySymbol(currency)}${amount(withGst(cents))} / month incl. GST`;
 }
 
-/** "A$129/mo + GST" — the comparison-table string. */
+/** Catalogue cents (without GST) → "A$141.90/mo incl. GST", the comparison-table string. */
 export function formatCompactPrice(cents: number, currency: string): string {
-  return `${currencySymbol(currency)}${amount(cents)}/mo + GST`;
+  return `${currencySymbol(currency)}${amount(withGst(cents))}/mo incl. GST`;
 }
 
 /** 30 bps → "0.30%". Shown as a percentage only, never a dollar figure. */
@@ -125,6 +135,7 @@ function isPayload(value: unknown): value is PublicPricingPayload {
  */
 export function applyLivePricing(payload: unknown): CommercialPricing {
   if (!isPayload(payload)) throw new Error("pricing payload has an unexpected shape");
+  if (payload.gst !== "excluded") throw new Error("pricing payload is not on the without-GST basis");
   const fallback = staticCommercialPricing();
 
   const packages: CommercialPackage[] = fallback.packages.map((pkg) => {
@@ -160,7 +171,7 @@ export function applyLivePricing(payload: unknown): CommercialPricing {
     packages,
     comparisonRows,
     platformFeeLabel,
-    platformAdministrationFee: `Plus a ${platformFeeLabel} platform administration fee on applicable Movena-processed payments.`,
+    platformAdministrationFee: `Plus a ${platformFeeLabel} platform administration fee, including GST, on applicable Movena-processed payments.`,
   };
 }
 
