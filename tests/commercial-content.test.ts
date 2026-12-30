@@ -96,15 +96,16 @@ test("pricing is explicitly free of member and team-user caps", () => {
 });
 
 test("public add-ons contain only capabilities available to order", () => {
-  assert.deepEqual(optionalAddOns, [
-    {
-      name: "Access Control Integration",
-      price: "+A$49 / location / month + GST",
-      detail:
-        "Movena integration fee only. Hardware, installation and access-control provider subscriptions are purchased separately.",
-    },
+  assert.deepEqual(optionalAddOns.map(({ name }) => name), [
+    "Lead workflow", "Branded member app", "Access control integration",
   ]);
-  assert.doesNotMatch(JSON.stringify(optionalAddOns), /Branded App|\bAI\b/);
+  const addOns = JSON.stringify(optionalAddOns);
+  assert.match(addOns, /Hands over to your team when a person is needed/);
+  // How Movena credits are used is not told on public pages.
+  assert.doesNotMatch(addOns, /credits?\b/i);
+  assert.match(addOns, /purchased separately/);
+  // Add-on prices are quoted, not published. Plan prices stay on the page.
+  assert.doesNotMatch(addOns, /A\$|\bAI\b/);
   assert.equal(
     platformAdministrationFee,
     "Plus a 0.30% platform administration fee on applicable Movena-processed payments.",
@@ -303,8 +304,10 @@ test("the public integrations surface remains exact and conservative", () => {
     },
     {
       name: "Claude by Anthropic",
-      status: "Directory listing in review",
-      description: "Connect Claude with approved Movena information. Connector enabled in production; directory listing in review.",
+      status: "Listed in Claude’s connector directory",
+      href: "/help/ai-assistants/#claude",
+      linkLabel: "How to connect Claude",
+      description: "Ask about bookings, lead stages and overdue member check-ins at approved locations.",
       mark: {
         kind: "image",
         src: "/integration-logos/anthropic-symbol.svg",
@@ -340,14 +343,13 @@ test("the public integrations surface remains exact and conservative", () => {
   ));
   const claude = publicIntegrations.find(({ name }) => name === "Claude by Anthropic");
   assert.ok(claude && claude.name === "Claude by Anthropic");
-  assert.equal(claude.status, "Directory listing in review");
-  assert.ok(!("href" in claude));
-  assert.match(claude.description, /Connector enabled in production/);
-  assert.match(claude.description, /directory listing in review/);
+  assert.equal(claude.status, "Listed in Claude’s connector directory");
+  assert.equal(claude.href, "/help/ai-assistants/#claude");
+  assert.match(claude.description, /approved locations/);
 
   const paidAddOns = optionalAddOns.map((addOn) => addOn.name);
   assert.doesNotMatch(paidAddOns.join(" "), /Apple Health|Health Connect/);
-  assert.match(paidAddOns.join(" "), /Access Control Integration/);
+  assert.match(paidAddOns.join(" "), /Access control integration/);
   assert.doesNotMatch(paidAddOns.join(" "), /Kisi/);
   assert.match(integrationCss, /@media \(max-width: 860px\)/);
   assert.match(integrationCss, /@media \(max-width: 560px\)/);

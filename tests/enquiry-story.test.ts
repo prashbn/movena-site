@@ -1,24 +1,43 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { enquiryStoryReducer as reduce, initialEnquiryStory } from "../lib/enquiry-story.ts";
+import { consultation, enquiries } from "../lib/enquiry-story.ts";
 
-test("playback reaches the draft and stops without approving or replaying it", () => {
-  let state = reduce(initialEnquiryStory, { type: "play" });
-  for (let index = 0; index < 8; index++) state = reduce(state, { type: "advance" });
-  assert.deepEqual(state, { step: 3, playing: false, approved: false });
-  assert.deepEqual(reduce(state, { type: "approve" }), { step: 3, playing: false, approved: true });
+test("the demo starts with SMS and rotates through five distinct enquiries", () => {
+  assert.deepEqual(enquiries.map(lead => lead.source), ["SMS", "WhatsApp", "Instagram", "Messenger", "Lead form"]);
+  assert.equal(new Set(enquiries.map(lead => lead.question)).size, enquiries.length);
+  assert.equal(new Set(enquiries.map(lead => lead.icon)).size, enquiries.length);
 });
 
-test("pausing or manually selecting a scene prevents a pending timer from advancing", () => {
-  const playing = reduce(initialEnquiryStory, { type: "play" });
-  const paused = reduce(playing, { type: "pause" });
-  assert.deepEqual(reduce(paused, { type: "advance" }), paused);
-  const selected = reduce(playing, { type: "select", step: 2 });
-  assert.deepEqual(reduce(selected, { type: "advance" }), selected);
-  assert.equal(reduce(selected, { type: "approve" }).approved, false);
+test("the examples distinguish coach review and automatic replies", () => {
+  for (const lead of enquiries) {
+    assert.ok(lead.answer.includes(lead.name));
+    if (!("followUp" in lead)) {
+      assert.deepEqual([lead.reply, lead.automatic, lead.offer], ["SMS", false, "SMS"]);
+    }
+  }
 });
 
-test("replay resets example approval and resumes from the enquiry", () => {
-  const approved = reduce({ step: 3, playing: false, approved: false }, { type: "approve" });
-  assert.deepEqual(reduce(approved, { type: "play" }), { step: 0, playing: true, approved: false });
+test("the offer and confirmation agree on the coach and time", () => {
+  for (const lead of enquiries) {
+    if ("followUp" in lead) continue;
+    const { invitation, confirmation } = consultation(lead);
+    const slot = "Coach Alex on Thu at 4:00 pm";
+    assert.ok(invitation.includes(slot));
+    assert.ok(confirmation.includes(slot));
+    assert.match(invitation, /Reply YES/);
+    assert.match(invitation, /30-minute consultation/);
+    assert.match(confirmation, /30 min/);
+  }
+});
+
+test("handovers go to the gym without an offer or appointment", () => {
+  const handovers = enquiries.filter(lead => "followUp" in lead);
+  assert.deepEqual(handovers.map(lead => [lead.source, lead.handover.reason]), [
+    ["WhatsApp", "No approved answer"], ["Instagram", "Booking request"], ["Messenger", "Visit request"],
+  ]);
+  for (const lead of handovers) {
+    assert.equal(lead.reply, lead.source);
+    assert.equal("offer" in lead, false);
+    assert.equal("time" in lead, false);
+  }
 });

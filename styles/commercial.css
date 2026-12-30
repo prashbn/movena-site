@@ -192,13 +192,58 @@
   letter-spacing: -0.04em;
 }
 
-/* The offer, from the catalogue: "30-day free trial for new gyms". Absent when
+/* The offer comes from the catalogue. Absent when
    the app is unreachable or the plan has no trial. */
 .pricing-card__trial {
   margin: 0.45rem 0 0;
   color: var(--site-blue);
   font-size: 0.82rem;
   font-weight: 600;
+}
+
+.pricing-trial-note {
+  max-width: 68rem;
+  margin: 1rem 0 0;
+  color: var(--site-ink-soft);
+  font-size: 0.87rem;
+  line-height: 1.55;
+}
+
+.pricing-membership-options {
+  border-top: 1px solid var(--site-line);
+  background: var(--site-surface-tint);
+}
+
+.pricing-membership-options__list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0;
+}
+
+.pricing-membership-options__list > div {
+  min-width: 0;
+  padding: clamp(1.25rem, 2vw, 1.75rem);
+  border: 1px solid var(--site-line);
+  border-radius: var(--radius-panel-premium);
+  background: var(--site-surface);
+}
+
+.pricing-membership-options__list dt {
+  color: var(--site-ink);
+  font-size: 1.15rem;
+  font-weight: 650;
+}
+
+.pricing-membership-options__list dd {
+  margin: 0.75rem 0 0;
+  color: var(--site-ink-soft);
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+@media (max-width: 860px) {
+  .pricing-membership-options__list { grid-template-columns: 1fr; }
 }
 
 .pricing-card--enterprise .pricing-card__price,
@@ -331,41 +376,61 @@
   line-height: 1.5;
 }
 
+.platform-fee__copy p + p {
+  margin-top: 0.45rem;
+}
+
 .commercial-section--addons {
   padding-top: clamp(4rem, 7vw, 6rem);
 }
 
-.addons-grid {
+.addons-lede {
+  max-width: 40rem;
+  margin: 1rem 0 0;
+  color: var(--site-ink-soft);
+  line-height: 1.55;
+}
+
+.addon-card__icon {
+  width: 3rem;
+  height: 3rem;
   display: grid;
-  grid-template-columns: minmax(0, 42rem);
-  gap: 1rem;
+  place-items: center;
+  margin-bottom: 1.4rem;
+  border-radius: var(--radius-control-premium);
+  background: var(--site-blue-soft);
+  color: var(--site-blue);
 }
 
-.addon-card {
-  min-width: 0;
-  padding: 1.6rem;
-  border-top: 1px solid var(--site-line);
+.addon-card__icon svg {
+  width: 1.5rem;
+  height: 1.5rem;
 }
 
-.addon-card__name {
-  margin: 0;
+.addon-card__headline {
+  margin: 0.8rem 0 0;
   color: var(--site-ink);
-  font-size: 1rem;
+  font-size: clamp(1.4rem, 1.9vw, 1.75rem);
   font-weight: 620;
-}
-
-.addon-card__price {
-  margin: 0.6rem 0 0;
-  color: var(--site-blue-deep);
-  font-size: 1.05rem;
-  font-weight: 580;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
 }
 
 .addon-card__detail {
-  margin: 1rem 0 0;
+  margin: 0.9rem 0 0;
   color: var(--site-ink-soft);
-  font-size: 0.88rem;
-  line-height: 1.55;
+  line-height: 1.5;
+}
+
+.addon-card__link {
+  margin-top: auto;
+  color: var(--site-blue);
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.addon-card__link:hover {
+  color: var(--site-blue-deep);
 }
 
 .comparison-section {
@@ -435,9 +500,6 @@
     min-height: 0;
   }
 
-  .addons-grid {
-    grid-template-columns: 1fr;
-  }
 }
 
 @media (max-width: 760px) {

@@ -34,11 +34,13 @@ const routes = [
   "/blog/notice-member-drift-before-cancellation/",
   "/blog/questions-before-choosing-gym-software/",
   "/blog/from-dashboards-to-conversations/",
+  "/blog/why-gyms-should-prioritise-a-sales-agent/",
+  "/blog/late-cancellation-and-no-show-fees/",
 ];
 
 const frozenDocumentMarkers = new Map([
   ["/help/", ["Help &amp; Support", "Last updated: 2 August 2026"]],
-  ["/help/ai-assistants/", ["Connect Movena to an AI assistant", "Last updated: 11 October 2026", "Claude — directory listing in review"]],
+  ["/help/ai-assistants/", ["Connect Movena to an AI assistant", "Last updated: 25 December 2026", 'id="claude">Connect Claude', "Claude needs separate approval", "totals without names"]],
   ["/integrations/kisi/", ["Movena + Kisi", "Ending the integration"]],
   ["/legal/privacy/", ["Privacy Policy", "Last updated: 19 October 2026"]],
   ["/legal/terms/", ["Terms of Service", "Last updated: 19 September 2026"]],
@@ -117,7 +119,7 @@ async function runContract() {
   const sectionMarkers = [
     'class="hero"', 'id="connected-business"', 'id="members"', 'id="loop"', 'class="home-community"',
     'id="platform"', 'id="ai-connections"', 'class="home-access"',
-    'id="disciplines"', 'id="retention"', 'id="boundaries"', 'class="home-closing"',
+    'id="disciplines"', 'id="exercise-demos"', 'id="retention"', 'id="kiosk-leaderboard"', 'id="boundaries"', 'class="home-closing"',
   ];
   let previousSection = -1;
   for (const marker of sectionMarkers) {
@@ -136,6 +138,8 @@ async function runContract() {
     "Your gym.", "A conversation away.", "ChatGPT", "Claude",
     'href="/help/ai-assistants/#chatgpt"', 'href="/help/ai-assistants/#claude"',
     "Access respects your role, permissions and member consent",
+    "Listed in Claude’s connector directory", "How many member check-ins are overdue",
+    "make-good credit or pack", "Show the workout on a paired TV",
   ]) assert.ok(homepageMain.includes(marker), marker);
   assert.doesNotMatch(homepageMain, /AI-powered|enterprise-grade|payroll|commissions|on autopilot|never lose a lead|staff performance scores|readiness score/i);
   const connectedBusiness = homepageMain.match(/<section id="connected-business"[\s\S]*?<\/section>/)?.[0];
@@ -145,11 +149,20 @@ async function runContract() {
   assert.match(connectedBusiness, /ChatGPT (?:&amp;|&) Claude/);
   const enquiryStory = homepageMain.match(/<section id="enquiries"[\s\S]*?<\/section>/)?.[0];
   assert.ok(enquiryStory, "Homepage enquiry story is server rendered");
-  for (const marker of ["Enquiry arrives", "Team follows up", "You see what needs you", "You approve", "Edit the example follow-up draft", "Approve example draft", "No email is sent.", 'href="/gym-crm/"']) assert.ok(enquiryStory.includes(marker), marker);
-  assert.equal(enquiryStory.match(/aria-current="step"/g)?.length, 1);
-  assert.equal(enquiryStory.match(/hidden="" inert=""/g)?.length, 3);
-  for (const marker of ["Action center", "2 leads awaiting follow-up", "No reply in over 24 hours", "1 membership past due", "1 refund didn’t reach the member", "configured business hours and business-day escalation timers", "Approved gym fact:", "Screened latest email reply:", "Drafting is optional."]) assert.ok(enquiryStory.includes(marker), marker);
-  assert.doesNotMatch(enquiryStory, /30 min overdue|From Sarah’s enquiry|Alex Morgan|Jamie Lee|Open Sarah’s lead/);
+  for (const marker of [
+    'data-port="prospect"', 'data-from="prospect" data-to="route"', "Instagram and Messenger are coming soon.",
+    "Agentic workflows for leads", "From first message to booked consultation.",
+    "Movena Intelligence", "Your gym’s knowledge", "Drafting a reply", "Approved by Coach Alex",
+    "How long is a first visit?", "Thu at 4:00 pm", "Reply YES to book.", "Consultation booked",
+    'class="visually-hidden"', 'aria-controls="lead-flow"', 'aria-label="Journey timeline"', 'href="/gym-crm/"',
+  ]) assert.ok(enquiryStory.includes(marker), marker);
+  assert.deepEqual([...enquiryStory.matchAll(/class="entry route-(\w+)"/g)].map(match => match[1]),
+    ["sms", "wa", "instagram", "messenger", "form"]);
+  assert.equal(enquiryStory.match(/class="lit-cell"/g)?.length, 7);
+  assert.equal(enquiryStory.match(/class="unit lit /g)?.length, 5);
+  assert.doesNotMatch(enquiryStory, /<video|<canvas|<img|\b(?:AI|agent|bot|assistant|artificial intelligence)\b/i);
+  assert.equal(homepageMain.match(/id="enquiries"/g)?.length, 1);
+  assert.doesNotMatch(homepageMain, /id="workflow-studio"|class="lead-window"/);
   assert.ok(homepageMain.indexOf('id="enquiries"') > homepageMain.indexOf('id="platform"'));
   assert.ok(homepageMain.indexOf('id="enquiries"') < homepageMain.indexOf('id="ai-connections"'));
   const discovery = homepageMain.match(/<section id="platform"[\s\S]*?<\/section>/)?.[0];
@@ -349,11 +362,14 @@ async function runContract() {
     assert.equal(software["@id"], "https://movena.com.au/#software");
     assert.equal(software.publisher["@id"], organization["@id"]);
     assert.equal(software.applicationCategory, "BusinessApplication");
+    assert.match(software.featureList.join(" "), /Agentic workflows for leads/);
     assert.match(software.featureList.join(" "), /reviewed and approved before sending/);
+    assert.match(software.featureList.join(" "), /Read-only.*ChatGPT and Claude/);
     assert.ok(!("aggregateRating" in software || "review" in software || "offers" in software));
   }
   assert.ok(structuredDataFromHtml(homepageHtml).some((entity) => entity["@type"] === "WebSite"));
   assert.match(platformHtml, /<h3>Gym CRM and lead management<\/h3>/);
+  assert.match(platformHtml, /Movena’s agentic workflows for gym leads/);
   for (const path of ["/gym-crm/", "/multi-location-gym-management/"]) {
     const html = await (await fetch(`${origin}${path}`)).text();
     const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1];
@@ -363,12 +379,13 @@ async function runContract() {
     assert.match(html, /href="\/gym-crm\/"/);
     assert.match(html, /href="\/multi-location-gym-management\/"/);
     assert.match(main, /Illustrative workflow · Not a product screenshot/);
-    assert.equal(main.match(/<details\b/g)?.length, 4);
+    const questionCount = path === "/gym-crm/" ? 8 : 6;
+    assert.equal(main.match(/<details\b/g)?.length, questionCount);
     const data = structuredDataFromHtml(html);
     const graph = data.find(entity => entity["@graph"])?.["@graph"];
     assert.ok(graph, `${path} structured data`);
     const faq = graph.find(entity => entity["@type"] === "FAQPage");
-    assert.equal(faq.mainEntity.length, 4);
+    assert.equal(faq.mainEntity.length, questionCount);
     for (const question of faq.mainEntity) {
       assert.ok(main.includes(question.name), `${path} FAQ question is in the document`);
       assert.ok(main.includes(question.acceptedAnswer.text), `${path} FAQ answer is in the document`);
@@ -378,6 +395,8 @@ async function runContract() {
     assert.ok(data.some(entity => entity["@id"] === "https://movena.com.au/#software"));
     assert.doesNotMatch(main, /payroll|commissions|performance scores|emails sent automatically|on autopilot|never lose a lead|enterprise-grade|white-label|SSO|legally binding/i);
     if (path === "/gym-crm/") {
+      assert.match(main, /<h2 id="crm-follow-up-heading">Agentic workflows for gym leads[.]<\/h2>/);
+      assert.ok(faq.mainEntity.some(item => item.name === "What is an agentic workflow for leads?"));
       assert.match(main, /approve it before anything is sent/);
       assert.match(main, /Facebook and Instagram lead ads/);
       assert.match(main, /Google lead forms/);
@@ -394,7 +413,9 @@ async function runContract() {
   for (const marker of [
     "Offer card, BECS direct debit or PayTo",
     "Accounting exports",
-    "Member status",
+    "Member status", "Recurring bookings", "day or week calendar", "Make-goods",
+    "The import skips plans and balances", "when a re-test is due",
+    "Tick each set", "control the timer from the session or the TV remote", "extra permission is off by default",
     "Let members browse and pay in the Movena app, then collect their purchase at the gym",
     "The numbers behind your next decision.",
     "/product-screenshots/movena-financials.png",
@@ -408,9 +429,35 @@ async function runContract() {
       new RegExp(marker.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")),
     );
   }
-  assert.doesNotMatch(platformHtml, /Closed beta/);
+  assert.doesNotMatch(platformHtml, /Closed beta|available exercise videos|play silently beside the timer/i);
+  const demos = platformHtml.match(/<section class="platform-proof__demos"[\s\S]*?<\/section>/)?.[0];
+  assert.ok(demos);
+  assert.equal(homepageMain.match(/id="exercise-demos"/g)?.length, 1);
+  assert.ok(homepageMain.includes(demos), "Home and Platform share the exercise gallery");
+  assert.doesNotMatch(preserved, /id="(?:exercise-demos|kiosk-leaderboard)"/);
+  const kiosk = homepageMain.match(/<aside class="kiosk-board"[\s\S]*?<\/aside>/)?.[0];
+  assert.ok(kiosk);
+  assert.match(kiosk, /This month · Sample data/);
+  assert.match(kiosk, /Pause leaderboard scrolling/);
+  assert.equal(kiosk.match(/<li>/g)?.length, 11);
+  assert.doesNotMatch(kiosk, /<img|<picture/);
+  assert.doesNotMatch(demos, /\b[0-9][0-9,]*\s+(?:exercises|(?:short )?(?:demo )?videos)\b/i);
+  assert.match(demos, /Exercise demos<\/span>/);
+  assert.match(demos, /See it before you lift it\./);
+  assert.ok(demos.includes("Our curated library includes hundreds of short demo videos for gym training, yoga and Pilates. Members see the demo and a clear start picture right inside their workout in the Movena app. We’re adding new videos as we refresh the exercise catalogue."));
+  assert.match(demos, /width="2400" height="1200" loading="lazy" decoding="async"/);
+  assert.match(demos, /alt="A grid of 32 exercise demo start pictures from the Movena app, including rowing, a sled push, reformer Pilates, mat Pilates and yoga poses\."/);
+  for (const suffix of [".webp", "-1200x600.webp", ".jpg"]) {
+    const path = `/product-screenshots/movena-exercise-demo-library${suffix}`;
+    assert.ok(demos.includes(path));
+    const image = await fetch(origin + path);
+    assert.equal(image.status, 200);
+    assert.equal(image.headers.get("content-type"), suffix === ".jpg" ? "image/jpeg" : "image/webp");
+    await image.arrayBuffer();
+  }
 
   const businessesHtml = await (await fetch(`${origin}/businesses/`)).text();
+  assert.doesNotMatch(businessesHtml, /show exercise demos where available/);
   for (const marker of [
     "Built for how your business trains.",
     "Functional fitness",
@@ -420,6 +467,7 @@ async function runContract() {
     "Personal training",
     "24/7 and unstaffed gyms",
     "Multi-discipline gyms",
+    "class workout on a paired TV", "preview four weeks of PT", "due for a re-test",
     "Eighteen disciplines. Already set up.",
     "Show us how your business runs.",
   ]) {
@@ -439,9 +487,10 @@ async function runContract() {
     "Connect Xero directly. Export for Xero, QuickBooks or MYOB—QuickBooks and MYOB are export-only.",
     "Unlimited members",
     "Unlimited owners, managers, staff &amp; coaches",
-    "Access Control Integration",
-    "+A$49 / location / month + GST",
-    "Movena integration fee only. Hardware, installation and access-control provider subscriptions are purchased separately.",
+    "Access control integration",
+    "Branded member app",
+    "Hands over to your team when a person is needed",
+    "Hardware, installation and Kisi subscriptions are purchased separately",
     "Plus a 0.30% platform administration fee on applicable Movena-processed payments.",
     'id="compare"',
     "Package comparison",
@@ -452,13 +501,14 @@ async function runContract() {
     assert.match(pricingHtml, new RegExp(marker.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
   }
   assert.doesNotMatch(pricingHtml, /Up to 150|Up to 500|per (?:user|seat)/i);
-  assert.doesNotMatch(pricingHtml, /Branded App|Optional usage-based/);
+  assert.doesNotMatch(pricingHtml, /Optional usage-based|A\$(?:49|135)\b/);
 
   const integrationsHtml = await (await fetch(`${origin}/integrations/`)).text();
   for (const marker of [
     "From the first enquiry to the gym floor.",
     "A conversation away.",
-    "AI connections provide read-only answers.",
+    "Both assistants give read-only answers.",
+    "Lead and check-in reports leave out names.",
     "Xero",
     "Connect directly to Xero, with exports also available.",
     "QuickBooks®",
@@ -480,8 +530,9 @@ async function runContract() {
     "Stripe",
     "Take payments for memberships, bookings and gym purchases.",
     "Claude by Anthropic",
-    "Directory listing in review",
-    "Connect Claude with approved Movena information. Connector enabled in production; directory listing in review.",
+    "Listed in Claude’s connector directory",
+    "Ask about bookings, lead stages and overdue member check-ins at approved locations.",
+    'href="/help/ai-assistants/#claude"',
     "https://www.facebook.com/profile.php?id=61594035146486",
     "https://www.instagram.com/movena_au/",
     "https://www.linkedin.com/company/movena-au/",
@@ -513,6 +564,8 @@ async function runContract() {
   const faqHtml = await (await fetch(`${origin}/faq/`)).text();
   for (const marker of [
     "Questions, answered.",
+    "Plans and balances aren’t imported", "send welcome emails when you’re ready",
+    "Assessment results stay out of the member app and connected assistants",
     "Do we have to sign a lock-in contract?",
     "30 days’ notice",
     "Payments settle into your own Stripe account",
@@ -615,6 +668,9 @@ async function runContract() {
       `${route} canonical`,
     );
 
+    if (["/", "/integrations/", "/help/ai-assistants/"].includes(route)) {
+      assert.doesNotMatch(html, /listing (?:is )?in review|enabled in production|Add custom connector|api\/mcp/i);
+    }
     for (const marker of frozenDocumentMarkers.get(route) ?? []) {
       assert.match(
         html,

@@ -1,7 +1,10 @@
+import Link from "next/link";
 import { cache } from "react";
 
+import { optionalAddOns } from "@/lib/commercial";
 import { resolveCommercialPricing } from "@/lib/live-pricing";
 import { siteConfig } from "@/lib/site-config";
+import { HomeDiscoveryIcon } from "./home-discovery-icon";
 
 // Money and trial days come from the Movena catalogue, read once per build
 // (lib/live-pricing.ts); the committed strings in lib/commercial.ts are the
@@ -76,6 +79,14 @@ export async function PackageCards() {
             </article>
           ))}
         </div>
+        {packages.some((plan) => plan.trial) ? (
+          <p className="pricing-trial-note">
+            For eligible new gyms, the trial shown above is applied automatically
+            at checkout. No code needed. It waives Movena subscription fees.
+            Stripe processing and Stripe Billing fees, plus Movena’s platform
+            administration fee, still apply where relevant.
+          </p>
+        ) : null}
       </div>
     </section>
   );
@@ -87,14 +98,20 @@ export async function PlatformFee() {
     <div className="commercial-wrap">
       <aside className="platform-fee" aria-label="Platform administration fee">
         <span>{platformFeeLabel}</span>
-        <p>{platformAdministrationFee}</p>
+        <div className="platform-fee__copy">
+          <p>{platformAdministrationFee}</p>
+          <p>
+            Stripe charges your connected account separately for payment
+            processing and Stripe Billing on recurring memberships. Stripe sets
+            those fees under your Stripe agreement.
+          </p>
+        </div>
       </aside>
     </div>
   );
 }
 
-export async function OptionalAddOns() {
-  const { addOns } = await getPricing();
+export function OptionalAddOns() {
   return (
     <section
       className="commercial-section commercial-section--addons"
@@ -103,16 +120,29 @@ export async function OptionalAddOns() {
       <div className="commercial-wrap">
         <div className="commercial-section__heading">
           <p className="commercial-kicker">Optional add-ons</p>
-          <h2 id="addons-heading">Optional add-ons</h2>
+          <h2 id="addons-heading">Add what your gym needs.</h2>
+          <p className="addons-lede">
+            Every plan works on its own. Talk to us about an add-on and we’ll
+            give you a price for your locations.
+          </p>
         </div>
-        <div className="addons-grid">
-          {addOns.map((addOn) => (
-            <article className="addon-card" key={addOn.name}>
-              <p className="addon-card__name">{addOn.name}</p>
-              <p className="addon-card__price">{addOn.price}</p>
-              {"detail" in addOn ? (
-                <p className="addon-card__detail">{addOn.detail}</p>
-              ) : null}
+        <div className="pricing-grid addons-grid">
+          {optionalAddOns.map((addOn) => (
+            <article className="pricing-card addon-card" key={addOn.id}>
+              <span className="addon-card__icon">
+                <HomeDiscoveryIcon name={addOn.icon} />
+              </span>
+              <p className="pricing-card__name">{addOn.name}</p>
+              <h3 className="addon-card__headline">{addOn.headline}</h3>
+              <p className="addon-card__detail">{addOn.detail}</p>
+              <ul className="pricing-card__features">
+                {addOn.highlights.map((highlight) => (
+                  <li key={highlight}>{highlight}</li>
+                ))}
+              </ul>
+              <Link className="addon-card__link" href={addOn.link.href}>
+                {addOn.link.label} <span aria-hidden="true">→</span>
+              </Link>
             </article>
           ))}
         </div>
@@ -165,6 +195,33 @@ export async function PackageComparison() {
             </tbody>
           </table>
         </div>
+      </div>
+    </section>
+  );
+}
+
+export function MembershipOptions() {
+  return (
+    <section className="commercial-section pricing-membership-options" aria-labelledby="pricing-membership-options-heading">
+      <div className="commercial-wrap">
+        <div className="commercial-section__heading">
+          <p className="commercial-kicker">Membership options</p>
+          <h2 id="pricing-membership-options-heading">Set the rules that fit your gym.</h2>
+        </div>
+        <dl className="pricing-membership-options__list">
+          <div>
+            <dt>Joining fees</dt>
+            <dd>Set a one-off joining fee on a membership plan. Your team can change or waive it when signing up a member through the staff checkout.</dd>
+          </div>
+          <div>
+            <dt>Promotion codes</dt>
+            <dd>Offer a discount on eligible memberships or packs paid through Stripe. Codes do not discount joining fees.</dd>
+          </div>
+          <div>
+            <dt>Unused sessions</dt>
+            <dd>Choose whether unused sessions from a limited recurring membership carry forward, and how long they last. Carry starts switched off.</dd>
+          </div>
+        </dl>
       </div>
     </section>
   );

@@ -16,6 +16,9 @@ const allowedSourceHosts = new Set([
   "hyrox.com",
   "developer.apple.com",
   "learn.chatgpt.com",
+  "hbr.org",
+  "www.acma.gov.au",
+  "www.accc.gov.au",
 ]);
 
 test("the blog publishes distinct, static member and owner articles", () => {
@@ -31,10 +34,12 @@ test("the blog publishes distinct, static member and owner articles", () => {
       "notice-member-drift-before-cancellation",
       "questions-before-choosing-gym-software",
       "from-dashboards-to-conversations",
+      "why-gyms-should-prioritise-a-sales-agent",
+      "late-cancellation-and-no-show-fees",
     ],
   );
 
-  assert.equal(new Set(blogPosts.map((post) => post.slug)).size, 9);
+  assert.equal(new Set(blogPosts.map((post) => post.slug)).size, 11);
   assert.equal(blogPostBySlug("missing-article"), undefined);
 
   for (const post of blogPosts) {
@@ -69,6 +74,26 @@ test("the ChatGPT and Siri announcement stays precise about access and availabil
     JSON.stringify(announcement),
     /world['’]?s first|OpenAI (?:approved|endorsed)|official OpenAI partner/i,
   );
+});
+
+test("the sales agent article keeps the team and channel limits clear", () => {
+  const article = JSON.stringify(blogPostBySlug("why-gyms-should-prioritise-a-sales-agent"));
+
+  assert.match(article, /It doesn’t replace them/);
+  assert.match(article, /Instagram and Facebook Messenger are coming soon/);
+  assert.match(article, /optional add-on for each location/);
+  assert.match(article, /check that you have consent/);
+  assert.doesNotMatch(article, /\d+ times more likely|on autopilot|never lose a lead|guarantee/i);
+});
+
+test("the attendance fees article stays fair and makes no promises", () => {
+  const article = JSON.stringify(blogPostBySlug("late-cancellation-and-no-show-fees"));
+
+  assert.match(article, /rarely have to charge it/);
+  assert.match(article, /Tell your current members in writing before it starts/);
+  assert.match(article, /isn’t legal advice/);
+  assert.match(article, /doesn’t stop a member booking or coming in/);
+  assert.doesNotMatch(article, /guarantee|extra revenue|new revenue|\d+%|credits?\b/i);
 });
 
 test("owner articles keep product and supplier boundaries explicit", () => {

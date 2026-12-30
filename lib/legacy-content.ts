@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
+import { exerciseDemosMarkup } from "./exercise-demos.ts";
 import type { LegacySource } from "./routes.ts";
 import { siteConfig } from "./site-config.ts";
 import { rewriteWebsiteContactEmails } from "./website-contact-emails.ts";
@@ -357,6 +358,8 @@ function rewritePlatformProductProof(
         </div>
       </article>
     </div>
+
+    ${exerciseDemosMarkup}
 
     <p class="platform-proof__note">Product screens shown with demonstration data.</p>
   </div>

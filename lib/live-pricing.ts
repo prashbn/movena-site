@@ -4,7 +4,7 @@
  * The prices on /pricing/ come from the Movena catalogue, read from the app's
  * public endpoint `GET /api/public/pricing` AT BUILD TIME, instead of the
  * hand-typed strings in `./commercial.ts`. Those strings stay as the FALLBACK
- * (and as the copy: positioning, highlights and comparison rows never come
+ * (and as the copy: positioning, highlights, add-ons and comparison rows never come
  * from the app — only money and trial days do).
  *
  * Build time, not request time, on purpose: this site's architecture guard
@@ -16,11 +16,12 @@
  */
 import {
   movenaPackages,
-  optionalAddOns,
   packageComparisonRows,
   platformAdministrationFee,
 } from "./commercial.ts";
 import { siteConfig } from "./site-config.ts";
+
+const localBuildKey = Date.now().toString(36);
 
 /** Shape served by gym-os `src/lib/services/public-pricing.ts`. */
 export interface PublicPricingPayload {
@@ -52,23 +53,16 @@ export interface CommercialPackage {
   id: (typeof movenaPackages)[number]["id"];
   name: string;
   price: string;
-  /** "30-day free trial" for a new gym, or null when unknown or none. */
+  /** Trial label for a new gym, or null when unknown or none. */
   trial: string | null;
   positioning: string;
   highlights: readonly string[];
-}
-
-export interface CommercialAddOn {
-  name: string;
-  price: string;
-  detail: string;
 }
 
 export interface CommercialPricing {
   source: "live" | "static";
   packages: readonly CommercialPackage[];
   comparisonRows: ReadonlyArray<readonly string[]>;
-  addOns: readonly CommercialAddOn[];
   platformFeeLabel: string;
   platformAdministrationFee: string;
 }
@@ -77,10 +71,6 @@ const PLAN_BY_PACKAGE: Record<CommercialPackage["id"], string> = {
   one: "ONE",
   collective: "COLLECTIVE",
   enterprise: "ENTERPRISE",
-};
-
-const ADD_ON_CODE_BY_NAME: Record<string, string> = {
-  "Access Control Integration": "ACCESS_CONTROL",
 };
 
 function currencySymbol(currency: string): string {
@@ -102,12 +92,6 @@ export function formatCompactPrice(cents: number, currency: string): string {
   return `${currencySymbol(currency)}${amount(cents)}/mo + GST`;
 }
 
-/** "+A$49 / location / month + GST" — the add-on string. */
-export function formatAddOnPrice(cents: number, currency: string, scopeKind: string): string {
-  const unit = scopeKind === "LOCATION" ? "location" : scopeKind.toLowerCase();
-  return `+${currencySymbol(currency)}${amount(cents)} / ${unit} / month + GST`;
-}
-
 /** 30 bps → "0.30%". Shown as a percentage only, never a dollar figure. */
 export function formatPercent(bps: number): string {
   return `${(bps / 100).toFixed(2)}%`;
@@ -123,7 +107,6 @@ export function staticCommercialPricing(): CommercialPricing {
     source: "static",
     packages: movenaPackages.map((p) => ({ ...p, trial: null })),
     comparisonRows: packageComparisonRows,
-    addOns: optionalAddOns.map((a) => ({ ...a })),
     platformFeeLabel: "0.30%",
     platformAdministrationFee,
   };
@@ -169,12 +152,6 @@ export function applyLivePricing(payload: unknown): CommercialPricing {
     row[0] === "Price" ? ["Price", compact("one"), compact("collective"), compact("enterprise")] : row,
   );
 
-  const addOns: CommercialAddOn[] = fallback.addOns.map((addOn) => {
-    const code = ADD_ON_CODE_BY_NAME[addOn.name];
-    const live = code ? payload.addOns.find((a) => a.code === code) : undefined;
-    return live ? { ...addOn, price: formatAddOnPrice(live.unitAmountCents, live.currency, live.scopeKind) } : addOn;
-  });
-
   const bps = payload.platformFee.bps;
   const platformFeeLabel = bps === null ? fallback.platformFeeLabel : formatPercent(bps);
 
@@ -182,7 +159,6 @@ export function applyLivePricing(payload: unknown): CommercialPricing {
     source: "live",
     packages,
     comparisonRows,
-    addOns,
     platformFeeLabel,
     platformAdministrationFee: `Plus a ${platformFeeLabel} platform administration fee on applicable Movena-processed payments.`,
   };
@@ -198,10 +174,15 @@ export async function resolveCommercialPricing(
 ): Promise<CommercialPricing> {
   if (env.MOVENA_LIVE_PRICING?.trim().toLowerCase() === "off") return staticCommercialPricing();
   const origin = (env.MOVENA_APP_ORIGIN?.trim() || siteConfig.appOrigin).replace(/\/+$/, "");
+  // Next's force-cache can survive between deployments. A new commit must read
+  // the current trial policy instead of reusing the previous build's answer.
+  const commitSha = env.VERCEL_GIT_COMMIT_SHA?.trim();
+  const buildKey = commitSha && /^[0-9a-f]{40}$/i.test(commitSha)
+    ? commitSha.slice(0, 12) : localBuildKey;
   try {
     // A literal `fetch(` on purpose: the architecture guard counts fetch call
     // sites by that token, and this module is on its allowlist.
-    const res = await fetch(`${origin}/api/public/pricing`, {
+    const res = await fetch(`${origin}/api/public/pricing?siteBuild=${buildKey}`, {
       headers: { accept: "application/json" },
       cache: "force-cache",
     });

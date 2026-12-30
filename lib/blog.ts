@@ -734,6 +734,211 @@ export const blogPosts = [
       },
     ],
   },
+  {
+    slug: "why-gyms-should-prioritise-a-sales-agent",
+    category: "Operations",
+    title: "Why gyms should prioritise a sales agent",
+    description:
+      "Before you spend more on ads, make sure every enquiry gets an answer. What a sales agent does for a gym, where your team still matters and how to start.",
+    excerpt:
+      "More enquiries won’t help if nobody has time to answer them. Fix the reply first, then turn up the ads.",
+    published: "2026-12-25",
+    modified: "2026-12-30",
+    publishedLabel: "25 December 2026",
+    readingTime: "5 minute read",
+    image: "/assets/photos/front-desk-1000.jpg",
+    imageAlt:
+      "A gym team member at the front desk speaking with someone about joining",
+    introduction: [
+      "It’s 6:10 pm. Your coaches are on the floor and the front desk is checking in a full class. Someone messages to ask what a membership costs and whether beginners are welcome. By the time anyone sees it, they may have booked a visit somewhere else.",
+      "A sales agent closes that gap. Here, that means software that answers new enquiries using information your gym has approved, helps people arrange a visit and brings in your team when a person is needed. It works beside your team. It doesn’t replace them.",
+    ],
+    sections: [
+      {
+        heading: "You’ve already paid for the enquiry",
+        paragraphs: [
+          "An ad, your website, a referral or years of good coaching brought that person to you. When the message goes unanswered, all of that work stops there.",
+          "Slow replies aren’t only a gym problem. Research published in Harvard Business Review looked at how companies handle online enquiries and found that most weren’t responding nearly fast enough. A gym can have it harder than most, because the people who could reply are busy coaching.",
+        ],
+      },
+      {
+        heading: "Your busiest hours are the hardest time to reply",
+        paragraphs: [
+          "People often ask about joining before work, at lunch or in the evening. Those can be the same hours your team is running classes. You can ask a coach to check messages between sets, but the members in front of them deserve their attention.",
+          "A sales agent can answer the simple questions straight away: opening hours, prices, what to bring, what happens on a first visit. Your team picks up the conversations that need a person.",
+        ],
+      },
+      {
+        heading: "What a good sales agent does",
+        paragraphs: [
+          "The best one is not the one that talks the most. Look for one that knows what your gym has approved, and knows when to stop.",
+        ],
+        bullets: [
+          "It answers from information your gym has approved and never makes up a price or a promise.",
+          "It replies where the person asked, such as text message, WhatsApp, Instagram or email.",
+          "It offers a real time from your timetable and waits for a clear yes before booking.",
+          "It hands over to a named person when it doesn’t have an answer.",
+          "It stops when someone asks it to, or when your team takes over.",
+        ],
+      },
+      {
+        heading: "Why it comes before more advertising",
+        paragraphs: [
+          "If some of your enquiries wait a day for a reply, a bigger ad budget buys more people waiting. Answer the enquiries you already have, then see how many visits and memberships they become.",
+          "You’ll also learn something from the questions. If ten people ask about parking or beginner classes in a month, put the answer on your website and in your ads.",
+        ],
+      },
+      {
+        heading: "Where your team still matters",
+        paragraphs: [
+          "Joining a gym can be a big step. Someone who is nervous, coming back after an injury or unhappy about a bill should speak with a person. So should anyone who asks for one.",
+          "Decide those handovers before you start. Give each location someone who owns them, and agree how quickly they’ll reply. A fast first answer followed by two days of silence is still a slow reply.",
+        ],
+      },
+      {
+        heading: "Start small",
+        paragraphs: [
+          "You don’t need to automate everything on day one. Begin with your own approval on every reply. Loosen it when you trust the answers.",
+          "Follow-up messages that promote your gym have rules. In Australia, check that you have consent, say who you are and make it easy to opt out. Make sure your privacy policy explains how you handle enquiries too.",
+        ],
+        bullets: [
+          "Write down the ten questions people ask most, with answers your team agrees on.",
+          "Choose one goal for a new enquiry, such as a consultation or a first class.",
+          "Name the person at each location who takes over.",
+          "Test it with your own questions, including awkward ones.",
+          "After a month, compare enquiries, visits attended and new members by location.",
+        ],
+      },
+      {
+        heading: "How it works in Movena",
+        paragraphs: [
+          "Movena’s lead workflow answers enquiries by email, SMS and WhatsApp, using information your gym approves. You choose whether replies go out automatically or wait for your team. Instagram and Facebook Messenger are coming soon.",
+          "It can offer a consultation by email or SMS and book it when the person replies YES to that time. Questions without an approved answer go to your team.",
+          "The lead workflow is an optional add-on for each location. Lead capture, reminders and your lead list are included in every plan.",
+        ],
+      },
+    ],
+    safetyNote:
+      "General information only. This article isn’t legal advice. Check your privacy and marketing obligations before you send automated messages.",
+    sources: [
+      {
+        label: "The Short Life of Online Sales Leads",
+        publisher: "Harvard Business Review",
+        url: "https://hbr.org/2011/03/the-short-life-of-online-sales-leads",
+      },
+      {
+        label: "Avoid sending spam",
+        publisher: "Australian Communications and Media Authority",
+        url: "https://www.acma.gov.au/avoid-sending-spam",
+      },
+      {
+        label: "Movena gym CRM and lead management",
+        publisher: "Movena",
+        url: "https://movena.com.au/gym-crm/",
+      },
+    ],
+  },
+  {
+    slug: "late-cancellation-and-no-show-fees",
+    category: "Operations",
+    title: "How late cancellation and no-show fees help your gym",
+    description:
+      "A full class with empty spots costs more than one visit. How a late cancellation or no-show fee gets spots back to members who want them, how to keep it fair and how to start.",
+    excerpt:
+      "A fee isn’t there to make money. It’s there so the spot goes to someone who’ll use it.",
+    published: "2026-12-30",
+    publishedLabel: "30 December 2026",
+    readingTime: "4 minute read",
+    image: "/assets/photos/yoga-class-1600.jpg",
+    imageAlt:
+      "A yoga class in session, with members holding a standing pose on their mats",
+    introduction: [
+      "It’s 5:55 am. The 6 am class is full, with three people on the waitlist. Nine people walk in. Three spots stay empty, and the three who wanted them are still at home.",
+      "A late cancellation fee or a no-show fee gives members a reason to cancel while someone else can still take the spot. It works best when you rarely have to charge it.",
+    ],
+    sections: [
+      {
+        heading: "An empty spot costs more than one visit",
+        paragraphs: [
+          "The member on the waitlist missed a class they wanted. Your coach planned the session for twelve and ran it for nine. If it keeps happening, members stop trusting the word “full” and stop joining the waitlist.",
+          "None of that appears as a line in your accounts. It can show up later, as members who book less often and classes that are harder to plan.",
+        ],
+      },
+      {
+        heading: "The fee is about the spot, not the money",
+        paragraphs: [
+          "A booking is a promise to turn up. Without a deadline, cancelling ten minutes before class costs the member nothing and costs someone else their place. A fee after the deadline changes when people cancel, and an early cancellation gives the waitlist time to move.",
+          "Judge it by attendance, not by what it collects. When the fee is working, the number of people booked and the number in the room move closer together, and you charge it less often.",
+        ],
+      },
+      {
+        heading: "Make it feel fair",
+        paragraphs: [
+          "Members accept a rule they understood before they booked. They resent one they first see on a bank statement.",
+        ],
+        bullets: [
+          "Set a clear deadline that gives people time to change their plans.",
+          "Keep the amount modest. It should make someone think, not punish them.",
+          "Apply it the same way to everyone on the plans it covers.",
+          "Decide what happens to the visit as well as the fee, so a member isn’t surprised twice.",
+          "Don’t charge someone you moved in from the waitlist at short notice.",
+        ],
+      },
+      {
+        heading: "Tell members before you switch it on",
+        paragraphs: [
+          "A fee belongs in the terms a member agrees to, along with their permission to charge the payment method you hold. Tell your current members in writing before it starts. Say when it applies and how much it is.",
+          "In Australia, consumer law looks at whether a term in a standard contract is fair. A fee far beyond what the missed spot costs your gym is harder to defend than a modest one. Read the ACCC’s guidance and get advice on your own terms.",
+        ],
+      },
+      {
+        heading: "Where your team still matters",
+        paragraphs: [
+          "A member is unwell. The trains stopped. Your gym cancelled the class, or a coach marked the wrong person absent. A fee that ignores those moments does more harm than the empty spot did.",
+          "Give someone the authority to waive a fee, and ask them to note why. If your coaches mark attendance in a hurry, check no-shows before anything is charged. When you get one wrong, put it right quickly.",
+        ],
+      },
+      {
+        heading: "Start small",
+        paragraphs: [
+          "You don’t need a fee on every session. Begin where an empty spot costs someone else a place.",
+        ],
+        bullets: [
+          "Start with the classes that fill and have a waitlist.",
+          "Choose one fee first. A late cancellation fee is the easier one to explain.",
+          "Review each fee yourself for the first month before you charge automatically.",
+          "After a month, compare booked places with attendance for those classes.",
+        ],
+      },
+      {
+        heading: "How it works in Movena",
+        paragraphs: [
+          "An owner sets a late cancellation fee, a no-show fee or both for each location. Choose the plans and packages they apply to, and whether a late cancellation uses the member’s visit or gives it back.",
+          "Choose whether Movena charges the fee automatically after 24 hours or your team reviews each one first. The member gets your gym’s fee notice by email. In an up-to-date Movena app, a member who cancels after the deadline sees the amount before they confirm.",
+          "Members moved in from the waitlist aren’t charged, and one booking never has both fees. Staff with permission can waive a fee, and changing a no-show to Present cancels an unpaid one. Every fee is listed in Billing. An unpaid fee doesn’t stop a member booking or coming in.",
+        ],
+      },
+    ],
+    safetyNote:
+      "General information only. This article isn’t legal advice. Check your membership terms, payment authorisations and consumer law obligations before you charge a fee.",
+    sources: [
+      {
+        label: "Contracts",
+        publisher: "Australian Competition and Consumer Commission",
+        url: "https://www.accc.gov.au/consumers/buying-products-and-services/contracts",
+      },
+      {
+        label: "Unfair contract terms",
+        publisher: "Australian Competition and Consumer Commission",
+        url: "https://www.accc.gov.au/publications/advertising-and-selling-guide/advertising-and-selling-guide/other-prohibited-sales-practices/unfair-contract-terms",
+      },
+      {
+        label: "The Movena platform",
+        publisher: "Movena",
+        url: "https://movena.com.au/platform/",
+      },
+    ],
+  },
 ] as const satisfies readonly BlogPost[];
 
 export type BlogSlug = (typeof blogPosts)[number]["slug"];

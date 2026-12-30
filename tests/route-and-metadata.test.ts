@@ -133,6 +133,8 @@ test("the live marketing pages use the approved public-facing payments copy", ()
   assert.match(platform, /\/product-screenshots\/movena-financials\.png/);
   assert.match(platform, /\/product-screenshots\/movena-program-builder\.png/);
   assert.match(platform, /\/product-screenshots\/movena-exercise-library\.png/);
+  assert.match(platform, /movena-exercise-library\.png[\s\S]*?<\/article>\s*<\/div>\s*<section class="platform-proof__demos"/);
+  assert.match(platform, /movena-exercise-demo-library\.webp 2400w[\s\S]*?<\/picture>\s*<\/section>\s*<p class="platform-proof__note">/);
 });
 
 test("the retired product comparison route permanently redirects into pricing", () => {
@@ -141,4 +143,17 @@ test("the retired product comparison route permanently redirects into pricing", 
   assert.match(nextConfig, /source: "\/product-comparison\/"/);
   assert.match(nextConfig, /destination: "\/pricing\/#compare"/);
   assert.match(nextConfig, /permanent: true/);
+});
+
+test("lead workflows appear in search descriptions and shared previews", () => {
+  for (const path of ["/", "/gym-crm/", "/platform/"]) {
+    const route = publicRoutes.find(item => item.path === path);
+    assert.ok(route);
+    const metadata = createRouteMetadata(route);
+    assert.match(metadata.description ?? "", /agentic workflows for (gym )?lead/i);
+    if (path === "/platform/") continue;
+    assert.match(metadata.openGraph?.description ?? "", /agentic workflows/i);
+    assert.match(metadata.twitter?.description ?? "", /agentic workflows/i);
+    if (path === "/gym-crm/") assert.match(route.title, /agentic workflows for leads/i);
+  }
 });

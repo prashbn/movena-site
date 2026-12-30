@@ -2,17 +2,17 @@
 // workflow layout; new owner wording only. These remain illustrative workflows.
 export const ownerHomeWorkflows = [
   {
-    id: "day", label: "The day", title: "See every coach’s classes.",
-    description: "See how your timetable is working. Compare sessions run, class fill, attendance and cancellations by location and coach.",
+    id: "day", label: "The day", title: "From the timetable to the gym floor.",
+    description: "See the day or week by coach and location. Filter for drafts, publish the sessions that are ready and see how many places are left.",
     features: [
-      ["Booked is only part of the story", "See attendance and cancellations alongside bookings and capacity."],
+      ["Member out of credits?", "When you add a member to a session, choose an eligible make-good credit or pack right there."],
       ["Sign-up without the paperwork", "Digital waivers and intake questions, signed on a phone or your front-desk kiosk. Stored against the member."],
     ],
-    example: "From the timetable to the numbers",
+    example: "The 6 am class",
     steps: [
-      { title: "Build the session", detail: "Your coaches create programs and session types.", mode: "Your coaches" },
-      { title: "Run the class", detail: "Record the training and who attended.", mode: "Your team" },
-      { title: "See how it went", detail: "Review bookings, attendance and cancellations.", mode: "You" },
+      { title: "Choose the workout", detail: "Preview the exercises and add the workout to the class.", mode: "Your coaches" },
+      { title: "Start the timer", detail: "Show the workout on a paired TV and run the intervals from the session.", mode: "Your coaches" },
+      { title: "Check attendance", detail: "Compare bookings, attendance and cancellations by coach and location.", mode: "You" },
     ],
     note: "Your managers see their own locations. You keep the view across them all.",
   },
@@ -20,7 +20,7 @@ export const ownerHomeWorkflows = [
     id: "money", label: "The money", title: "Know what needs you.",
     description: "An overdue payment. A refund that didn’t arrive. A lead waiting for a reply. See what needs your attention, then go straight to the person.",
     features: [
-      ["See what is owed", "See who is past due and how much they owe. Open a failed refund to go straight to the member."],
+      ["See what is owed", "Overdue memberships, unpaid cancellation and no-show fees, and refunds you owe members. See them together in Billing, then go straight to the member."],
       ["Keep accounting connected", "Connect directly to Xero for your accounting."],
     ],
     example: "From the issue to the person",
@@ -52,7 +52,7 @@ export const ownerHomeWorkflows = [
     description: "The group chat moves on. The work still needs doing. Give every task a person, a location and a place on the board.",
     features: [
       ["See what is open. And overdue.", "Move tasks across your Kanban board as work progresses. Keep comments with the work."],
-      ["Give the right access", "Choose roles for managers and staff, with access to the locations they work in."],
+      ["Give the right access", "Choose which coaches and front desk staff can manage memberships and payments at their locations."],
     ],
     example: "From assignment to done",
     steps: [

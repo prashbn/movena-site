@@ -3,7 +3,6 @@ import test from "node:test";
 
 import {
   applyLivePricing,
-  formatAddOnPrice,
   formatCompactPrice,
   formatMonthlyPrice,
   formatPercent,
@@ -24,6 +23,8 @@ const payload: PublicPricingPayload = {
   ],
   addOns: [
     { code: "ACCESS_CONTROL", name: "Movena Kisi integration", scopeKind: "LOCATION", unitAmountCents: 4900, currency: "AUD", billingInterval: "MONTH" },
+    { code: "LEAD_WORKFLOW", name: "Lead workflow", scopeKind: "LOCATION", unitAmountCents: 13500, currency: "AUD", billingInterval: "MONTH" },
+    { code: "LEAD_WORKFLOW_BOOSTER", name: "Lead workflow messaging booster", scopeKind: "LOCATION", unitAmountCents: 4900, currency: "AUD", billingInterval: "ONE_OFF" },
   ],
   platformFee: { bps: 30 },
 };
@@ -32,7 +33,6 @@ test("formats money the way the page has always printed it", () => {
   assert.equal(formatMonthlyPrice(12900, "AUD"), "A$129 / month + GST");
   assert.equal(formatMonthlyPrice(12950, "AUD"), "A$129.50 / month + GST");
   assert.equal(formatCompactPrice(34900, "AUD"), "A$349/mo + GST");
-  assert.equal(formatAddOnPrice(4900, "AUD", "LOCATION"), "+A$49 / location / month + GST");
   assert.equal(formatPercent(30), "0.30%");
   assert.equal(formatTrial(30), "30-day free trial");
   assert.equal(formatTrial(0), null);
@@ -47,7 +47,6 @@ test("the live catalogue at today's prices prints exactly the committed strings"
     movenaPackages.map(({ name, price }) => [name, price]),
   );
   assert.deepEqual(live.comparisonRows, packageComparisonRows);
-  assert.equal(live.addOns[0].price, "+A$49 / location / month + GST");
   assert.equal(live.platformFeeLabel, "0.30%");
   assert.equal(
     live.platformAdministrationFee,
@@ -103,7 +102,20 @@ test("resolveCommercialPricing: live when the app answers, committed strings on 
     () => resolveCommercialPricing({ MOVENA_APP_ORIGIN: "https://app.example.test/" }),
   );
   assert.equal(live.source, "live");
-  assert.deepEqual(seen, ["https://app.example.test/api/public/pricing"]);
+  assert.match(seen[0], /^https:\/\/app\.example\.test\/api\/public\/pricing\?siteBuild=[0-9a-z]+$/);
+
+  const buildSpecific = await withFetch(
+    async (url) => {
+      seen.push(url);
+      return new Response(JSON.stringify(payload), { status: 200 });
+    },
+    () => resolveCommercialPricing({
+      MOVENA_APP_ORIGIN: "https://app.example.test",
+      VERCEL_GIT_COMMIT_SHA: "a".repeat(40),
+    }),
+  );
+  assert.equal(buildSpecific.source, "live");
+  assert.equal(seen.at(-1), "https://app.example.test/api/public/pricing?siteBuild=aaaaaaaaaaaa");
 
   const badStatus = await withFetch(
     async () => new Response("nope", { status: 503 }),

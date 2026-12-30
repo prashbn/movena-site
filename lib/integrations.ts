@@ -104,8 +104,10 @@ export const publicIntegrations = [
   },
   {
     name: "Claude by Anthropic",
-    status: "Directory listing in review",
-    description: "Connect Claude with approved Movena information. Connector enabled in production; directory listing in review.",
+    status: "Listed in Claude’s connector directory",
+    href: "/help/ai-assistants/#claude",
+    linkLabel: "How to connect Claude",
+    description: "Ask about bookings, lead stages and overdue member check-ins at approved locations.",
     mark: {
       kind: "image",
       src: "/integration-logos/anthropic-symbol.svg",

@@ -15,14 +15,15 @@ type MarketingPageShellProps = {
 export function HomePageShell({
   source,
   preserved = false,
-}: Pick<MarketingPageShellProps, "source"> & { preserved?: boolean }) {
+  showTrialPromotion = false,
+}: Pick<MarketingPageShellProps, "source"> & { preserved?: boolean; showTrialPromotion?: boolean }) {
   return (
     <div className="site-shell home-page">
       <a className="visually-hidden" href="#main">
         Skip to content
       </a>
       <SiteHeader />
-      <LegacyMain source={source} ownerHomepage={!preserved} />
+      <LegacyMain source={source} ownerHomepage={!preserved} showTrialPromotion={!preserved && showTrialPromotion} />
       <SiteMotion />
       <SiteFooter marketing />
     </div>

@@ -62,11 +62,11 @@ test("Shop is on every plan and fulfilment is gym collection with Stripe", () =>
   assert.match(platform, /online payments through Stripe/);
 });
 
-test("accounting and Claude status distinguish shipped functionality from directory review", () => {
+test("accounting exports and Claude directory availability are explicit", () => {
   const copy = JSON.stringify(publicIntegrations);
   assert.doesNotMatch(copy, /Brevo|Connect QuickBooks directly|not yet available/);
   assert.match(copy, /CSV statements for QuickBooks/);
   assert.match(copy, /OFX statements for MYOB/);
-  assert.match(copy, /Connector enabled in production/);
-  assert.match(copy, /directory listing in review/);
+  assert.match(copy, /Listed in Claude’s connector directory/);
+  assert.doesNotMatch(copy, /in review|enabled in production/i);
 });
