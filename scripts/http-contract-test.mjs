@@ -35,6 +35,7 @@ const routes = [
   "/blog/questions-before-choosing-gym-software/",
   "/blog/from-dashboards-to-conversations/",
   "/blog/why-gyms-should-prioritise-a-sales-agent/",
+  "/blog/late-cancellation-and-no-show-fees/",
 ];
 
 const frozenDocumentMarkers = new Map([
