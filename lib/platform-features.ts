@@ -19,7 +19,7 @@ export const crmQuestions: readonly FeatureQuestion[] = [
   },
   {
     question: "Can someone start a free trial without waiting for us?",
-    answer: "Yes, when you allow it. Choose the free trial Movena can start. Someone who asks can then choose a session from a link in the chat, sign in and accept the trial. Your team issues every other trial.",
+    answer: "Yes, when you allow it. Choose the free trial Movena can start. Movena can then book the person into a session, or send a link to start the trial. They sign in and accept the trial first. Prefer to speak with them? Choose to have your team call instead. Your team issues every other trial.",
   },
   {
     question: "Who approves a follow-up email?",
