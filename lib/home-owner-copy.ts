@@ -1,5 +1,12 @@
 // Owner wording applied to the preserved homepage markup. The seasonal trial
 // block is inserted only when the catalogue confirms the offer at build time.
+// The small line above "90 days on us." changes with the season; between
+// seasons it is "For new gyms" (Prashan, 31 December 2026).
+/** The homepage has no section numbers; the small headings stay. */
+export function withoutSectionNumbers(markup: string): string {
+  return markup.replace(/<span class="sec-num mono">\d+<\/span>/g, "");
+}
+
 export function rewriteHomepageForOwners(original: string, showTrialPromotion = false): string {
   const replacements = [
     ["<h1>The gym platform that remembers the training.</h1>", "<p class=\"owner-eyebrow\">One location or many. Five spreadsheets. No idea what's working.</p>\n        <h1>Run every location from one place.</h1>"],
@@ -35,21 +42,11 @@ export function rewriteHomepageForOwners(original: string, showTrialPromotion = 
   const facts = '<div class="facts">';
   if (!rewritten.includes(facts)) throw new Error("Homepage facts section not found for trial promotion");
   return rewritten.replace(facts, `<section class="home-trial-promo" aria-labelledby="home-trial-promo-heading">
-  <div class="home-trial-promo__main">
-    <div class="home-trial-promo__copy">
-      <div class="home-trial-promo__intro">
-        <span class="home-trial-promo__hat" aria-hidden="true"><span></span></span>
-        <p class="home-trial-promo__eyebrow">Your Christmas gift came early.</p>
-      </div>
-      <h2 id="home-trial-promo-heading">90 days on us.</h2>
-      <p class="home-trial-promo__support">Your first 90 days of Movena subscription fees are on us.</p>
-      <a class="home-trial-promo__link" href="/pricing/">See the plans <span aria-hidden="true">↗</span></a>
-      <p class="home-trial-promo__checkout">For eligible new gyms, the 90-day subscription trial is applied automatically at checkout. No code needed.</p>
-    </div>
-    <div class="home-trial-promo__art" aria-hidden="true">
-      <img src="/christmas-gift.webp" width="960" height="640" loading="lazy" alt="">
-    </div>
-  </div>
+  <p class="home-trial-promo__eyebrow">Start the new year with Movena.</p>
+  <h2 id="home-trial-promo-heading">90 days on us.</h2>
+  <p class="home-trial-promo__support">Your first 90 days of Movena subscription fees are on us.</p>
+  <a class="home-trial-promo__link" href="/pricing/">See the plans <span aria-hidden="true">↗</span></a>
+  <p class="home-trial-promo__checkout">For eligible new gyms, the 90-day subscription trial is applied automatically at checkout. No code needed.</p>
   <p class="home-trial-promo__terms">For new gyms on Movena One or Collective. Stripe processing and Stripe Billing fees, plus Movena’s platform administration fee, still apply where relevant.</p>
 </section>
 ${facts}`);

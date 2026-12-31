@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
 import { exerciseDemosMarkup } from "./exercise-demos.ts";
+import { financialsPiecesMarkup, programPiecesWithPhoneMarkup } from "./product-pieces.ts";
 import type { LegacySource } from "./routes.ts";
 import { siteConfig } from "./site-config.ts";
 import { rewriteWebsiteContactEmails } from "./website-contact-emails.ts";
@@ -311,57 +312,23 @@ function rewritePlatformProductProof(
           <li>Failed payments and aged receivables</li>
         </ul>
       </div>
-      <figure class="platform-product-window">
-        <div class="platform-product-window__bar" aria-hidden="true">
-          <span></span><span></span><span></span>
-          <b>Movena Financials</b>
-        </div>
-        <img src="/product-screenshots/movena-financials.png"
-             width="3350" height="1776" loading="lazy" decoding="async"
-             alt="Movena Financials showing collected revenue, fees, the next payout and a six-month revenue chart">
-        <figcaption>Collections, payouts and operating indicators in one workspace.</figcaption>
-      </figure>
+      ${financialsPiecesMarkup}
     </article>
 
-    <div class="platform-proof__grid">
-      <article class="platform-proof__card">
-        <figure class="platform-product-window">
-          <div class="platform-product-window__bar" aria-hidden="true">
-            <span></span><span></span><span></span>
-            <b>Program Library</b>
-          </div>
-          <img src="/product-screenshots/movena-program-builder.png"
-               width="3352" height="1922" loading="lazy" decoding="async"
-               alt="Movena Program Library showing a versioned twelve-week strength program with four training days">
-        </figure>
-        <div>
-          <span class="platform-proof__label mono">Programming</span>
-          <h3>Build it once. Coach it through the app.</h3>
-          <p>Create reusable, versioned programs and enrol members without sending another PDF.</p>
-        </div>
-      </article>
-
-      <article class="platform-proof__card">
-        <figure class="platform-product-window">
-          <div class="platform-product-window__bar" aria-hidden="true">
-            <span></span><span></span><span></span>
-            <b>Exercise Library</b>
-          </div>
-          <img src="/product-screenshots/movena-exercise-library.png"
-               width="3348" height="1902" loading="lazy" decoding="async"
-               alt="Movena Exercise Library showing movement filters and a searchable exercise catalogue">
-        </figure>
-        <div>
-          <span class="platform-proof__label mono">Training catalogue</span>
-          <h3>Thousands of movements, ready to use.</h3>
-          <p>Start with a deep exercise library, then keep your own coaching detail alongside it.</p>
-        </div>
-      </article>
-    </div>
+    <article class="platform-proof__feature">
+      <div class="platform-proof__copy">
+        <span class="platform-proof__label mono">Programming</span>
+        <h3>Build it once. Coach it through the app.</h3>
+        <p>Create reusable, versioned programs and enrol members without sending another PDF.</p>
+        <span class="platform-proof__label mono platform-proof__label--next">Training catalogue</span>
+        <h3>Thousands of movements, ready to use.</h3>
+        <p>Start with a deep exercise library, then keep your own coaching detail alongside it.</p>
+      </div>
+      ${programPiecesWithPhoneMarkup}
+    </article>
 
     ${exerciseDemosMarkup}
 
-    <p class="platform-proof__note">Product screens shown with demonstration data.</p>
   </div>
 </section>`;
 

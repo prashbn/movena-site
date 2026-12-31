@@ -5,25 +5,15 @@ import test from "node:test";
 import { blogPostBySlug } from "../lib/blog.ts";
 import { packageComparisonRows } from "../lib/commercial.ts";
 import { faqItems } from "../lib/faq.ts";
-import { homeWorkflows } from "../lib/home-workflows.ts";
+import { ownerHomeWorkflows } from "../lib/home-owner-workflows.ts";
 import { publicIntegrations } from "../lib/integrations.ts";
 import { readLegacyMainMarkup } from "../lib/legacy-content.ts";
 
-test("11 October verification replaces the erroneous retention threshold and permissions", () => {
+test("the member drift article leaves out the rules Movena uses", () => {
   const retention = JSON.stringify(blogPostBySlug("notice-member-drift-before-cancellation"));
-  const workflow = JSON.stringify(homeWorkflows.find(({ id }) => id === "member"));
-  for (const copy of [retention, workflow]) {
-    assert.doesNotMatch(copy, /40%|AI-powered|predicts churn/i);
-  }
-  assert.match(retention, /four classes.*six weeks/);
-  assert.match(retention, /Absent/);
-  assert.match(retention, /Recompute/);
-  assert.match(retention, /only owners and coaches/i);
+  assert.doesNotMatch(retention, /40%|AI-powered|predicts churn|Recompute|four classes|six weeks|fourteen days|only owners and coaches/i);
+  assert.match(retention, /not predictions that someone will cancel/);
   assert.match(retention, /email or SMS/);
-  assert.match(workflow, /Your team stays in control/);
-  assert.doesNotMatch(workflow, /four classes|Recompute|Absent/);
-  assert.match(retention, /New active members with no attendance records/);
-  assert.match(retention, /Flags never clear automatically/);
 });
 
 test("public member check-in is kiosk-only and waitlist promotion is conditional", () => {
@@ -31,7 +21,7 @@ test("public member check-in is kiosk-only and waitlist promotion is conditional
   assert.match(members, /30 minutes by default/);
   assert.match(members, /next person in the queue/);
   assert.match(members, /before booking closes and class starts/);
-  assert.doesNotMatch(JSON.stringify(homeWorkflows), /check in from their account/);
+  assert.doesNotMatch(JSON.stringify(ownerHomeWorkflows), /check in from their account/);
   assert.doesNotMatch(readFileSync("app/app/page.tsx", "utf8"), /Book classes, check in/);
 });
 

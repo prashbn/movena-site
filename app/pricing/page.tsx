@@ -26,8 +26,7 @@ export default function PricingPage() {
             <p className="commercial-kicker">Movena</p>
             <h1>Pricing</h1>
             <p className="commercial-hero__lede">
-              Unlimited members. Unlimited team. Choose by locations and
-              capabilities—not by member count or seats.
+              Unlimited members. Unlimited team. Choose by locations, not by member count or seats.
             </p>
           </div>
         </div>

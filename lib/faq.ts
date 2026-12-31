@@ -172,6 +172,20 @@ export const faqItems = [
     ],
   },
   {
+    question: "Is the sales agent included in our plan?",
+    content: [
+      {
+        type: "paragraph",
+        text: "No. Every plan includes lead capture, reminders and your lead list. The lead workflow, the sales agent that replies to enquiries for you, is an optional add-on for each location.",
+      },
+      {
+        type: "paragraph",
+        text: "Plan prices on our pricing page include GST.",
+        href: "/pricing/",
+      },
+    ],
+  },
+  {
     question: "Where is our data, and who owns it?",
     content: [
       {

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { FeatureClosing, FeatureFacts, FeatureHero, FeatureIntro, FeatureQuestions, PlatformFeaturePage, WorkflowExample } from "@/components/platform-feature-page";
 import { createRouteMetadata } from "@/lib/metadata";
 import { multiLocationQuestions } from "@/lib/platform-features";
+import { financialsPiecesMarkup } from "@/lib/product-pieces";
 import { routeByPath } from "@/lib/routes";
 
 const route = routeByPath("/multi-location-gym-management/");
@@ -31,7 +32,7 @@ export default function MultiLocationPage() {
             <article className="cap"><h3>The members and the money</h3><p>See members and billing for the location you need. Keep the detail with the person, and the financials with the site.</p><ul><li>Switch the location in members and billing</li><li>See financials by location</li></ul></article>
             <article className="cap"><h3>The whole business in view</h3><p>Move between local detail and the view across your locations. Give each manager a view of the locations they run.</p><ul><li>Location selection in your dashboard and analytics</li><li>Roles and location access for your team</li></ul></article>
           </div>
-          <p className="hero-note">Location allowances and reporting capabilities depend on your plan. <Link href="/pricing/">See pricing and inclusions.</Link></p>
+          <p className="hero-note">Location allowances depend on your plan. <Link href="/pricing/">See pricing and inclusions.</Link></p>
         </div>
       </section>
 
@@ -48,11 +49,7 @@ export default function MultiLocationPage() {
               <p>Review collected payments, fees and your next payout. Compare financials by location without rebuilding the numbers in a spreadsheet.</p>
               <ul><li>Collected payments and payouts</li><li>Financials by location</li><li>Past-due members and amounts owed</li></ul>
             </div>
-            <figure className="platform-product-window">
-              <div className="platform-product-window__bar"><span /><span /><span /><b>Movena / Financials</b></div>
-              <Image src="/product-screenshots/movena-financials.png" width={3350} height={1776} sizes="(max-width: 900px) 100vw, 800px" alt="Movena Financials showing collected payments, fees, next payout and revenue by product and location" />
-              <figcaption>Actual product screen · Demonstration data</figcaption>
-            </figure>
+            <div dangerouslySetInnerHTML={{ __html: financialsPiecesMarkup }} />
           </div>
         </div>
       </section>

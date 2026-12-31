@@ -346,6 +346,7 @@ export const blogPosts = [
     excerpt:
       "A clean migration starts with knowing what you have, what must move and who will verify it before the old system is switched off.",
     published: "2026-09-02",
+    modified: "2026-12-31",
     publishedLabel: "2 September 2026",
     readingTime: "7 minute read",
     image: "/assets/photos/front-desk-1000.jpg",
@@ -367,7 +368,7 @@ export const blogPosts = [
         heading: "Export early and inspect the real file",
         paragraphs: [
           "Request an export before the final week. Check whether dates, phone numbers, plan names and active or cancelled states are consistent. Look for duplicated people and values that only make sense inside the old platform.",
-          "Movena asks for the export from your current software and helps bring members, memberships and contact details across. The shape of that help depends on the source data rather than a promise that every field maps automatically.",
+          "Import member contact details into Movena from a CSV file. Before you save, you can see who will be added and which rows need fixing. Plans and balances aren’t imported, so assign each member’s plan from your own records. If you need help with the move, we can work through your export with you.",
         ],
       },
       {
@@ -418,11 +419,11 @@ export const blogPosts = [
     excerpt:
       "The useful question is not which payment method wins. It is which mix suits your members, cash flow and follow-up process.",
     published: "2026-09-02",
+    modified: "2026-12-31",
     publishedLabel: "2 September 2026",
     readingTime: "6 minute read",
-    image: "/product-screenshots/movena-financials.png",
-    imageAlt:
-      "Movena Financials showing collected revenue, fees, payouts and revenue movement",
+    image: "/assets/photos/pilates-class-1600.jpg",
+    imageAlt: "A Pilates class training together on reformers",
     introduction: [
       "Australian gyms can offer members card, BECS direct debit or PayTo through Movena. Each method can support recurring payments, but confirmation, member authorisation and failure handling are not identical.",
       "Payments settle into the gym’s own Stripe account. Stripe sets and discloses its processing fees; Movena’s published pricing separately states its platform administration fee on applicable Movena-processed payments.",
@@ -458,7 +459,7 @@ export const blogPosts = [
           "Check current processing fees and settlement behaviour in Stripe.",
           "Keep mandate and member-notification requirements in the operating checklist.",
           "Make failed payments visible to the team responsible for follow-up.",
-          "Reconcile with exports that are ready for Xero, QuickBooks or MYOB.",
+          "Connect Xero directly, or reconcile with exports for QuickBooks or MYOB.",
         ],
       },
     ],
@@ -491,28 +492,21 @@ export const blogPosts = [
     excerpt:
       "A missed fortnight is a signal, not a verdict. Make it visible, add context and let a person decide what happens next.",
     published: "2026-09-02",
+    modified: "2026-12-31",
     publishedLabel: "2 September 2026",
     readingTime: "5 minute read",
     image: "/assets/photos/after-session-1800.jpg",
     imageAlt:
       "Three gym members sitting together and talking after a training session",
     introduction: [
-      "Cancellation is often the first clear administrative event, but it may not be the first sign that a member’s routine has changed. Attendance can make that change visible sooner without claiming to explain why it happened.",
-      "Movena gives your team two distinct ways to review a change in attendance: a live Attendance drop segment and owner-refreshed inactivity flags. Neither predicts cancellation or contacts a member automatically.",
+      "Cancellation is often the first clear administrative event, but it may not be the first sign that a member’s routine has changed.",
+      "Attendance can make that change visible sooner without claiming to explain why it happened.",
     ],
     sections: [
       {
-        heading: "See which regular members have stopped coming",
+        heading: "See whose attendance has changed",
         paragraphs: [
-          "The Attendance drop segment includes active members who attended at least four classes in the six weeks preceding the last fourteen days, then attended none in those fourteen days. It counts classes marked Present, not bookings or workout logs. Members with fewer than four earlier classes do not appear.",
-          "The segment updates when the Members page loads. Owners, managers, front-desk staff and coaches can review it within their location permissions, open a member’s record or choose to message the segment. This is an attendance rule, not an AI assessment.",
-        ],
-      },
-      {
-        heading: "Refresh inactivity flags separately",
-        paragraphs: [
-          "On the Retention page, an owner presses Recompute to flag active members with no attendance record of any kind marked in the last fourteen days. A Present, Absent or Late mark prevents a new flag. New active members with no attendance records can be flagged too, so this is not the same as the Attendance drop segment.",
-          "Owners, managers and coaches can log a follow-up or snooze a flag; only owners and coaches can resolve it. Front-desk staff use Members segments instead. Flags never clear automatically—even when a member returns—so staff review and resolve them.",
+          "In Movena, Retention shows members whose attendance has changed. These are factual prompts for your team to assign, snooze and resolve, not predictions that someone will cancel. Your team decides when to reach out.",
         ],
       },
       {
@@ -571,7 +565,7 @@ export const blogPosts = [
     excerpt:
       "A feature list is easy to scan. The better questions reveal what the software costs, who controls the surrounding services and how you leave.",
     published: "2026-09-02",
-    modified: "2026-10-20",
+    modified: "2026-12-31",
     publishedLabel: "2 September 2026",
     readingTime: "8 minute read",
     image: "/assets/photos/class-floor-1600.jpg",
@@ -594,7 +588,7 @@ export const blogPosts = [
         heading: "How does the price grow?",
         paragraphs: [
           "Ask whether the monthly price changes with active members, staff accounts, locations, messages, transactions or feature tiers. Then ask about payment-processing fees and optional add-ons separately.",
-          "Movena publishes Australian-dollar plan prices, unlimited member and team accounts, the 0.30% platform administration fee on applicable Movena-processed payments, and a separate per-location Access Control integration fee.",
+          "Movena publishes Australian-dollar plan prices including GST, unlimited member and team accounts, and the 0.30% platform administration fee on applicable Movena-processed payments. Optional add-ons are priced for your locations when you ask.",
         ],
       },
       {
@@ -654,20 +648,19 @@ export const blogPosts = [
     category: "Product",
     title: "From dashboards to conversations",
     description:
-      "Movena brings gym operations to ChatGPT and gives members native access to sessions and supported booking actions through Siri.",
+      "Movena brings gym operations to ChatGPT and Claude, and gives members native access to sessions and supported booking actions through Siri.",
     excerpt:
       "Ask your gym. Find what matters. Give your team more time for members.",
     published: "2026-10-02",
+    modified: "2026-12-31",
     publishedLabel: "2 October 2026",
     readingTime: "4 minute read",
-    image: "/assets/blog/movena-chatgpt-plugin-published.png",
-    imageAlt:
-      "Movena shown as a published ChatGPT plugin among other app integrations",
-    imageFit: "contain",
+    image: "/assets/photos/hero-group-1000.jpg",
+    imageAlt: "Members talking together on the gym floor after a session",
     introduction: [
       "Running a gym means making decisions all day. What is happening with bookings? Which sessions need attention? What does the team need to know?",
       "Until now, finding the answer usually meant opening a dashboard, choosing a report and working through filters. Movena gives you another way.",
-      "Gym owners and authorised team members can now talk to their gym through ChatGPT. Members can find sessions and begin supported booking actions through Siri.",
+      "Gym owners and authorised team members can now talk to their gym through ChatGPT or Claude. Members can find sessions and begin supported booking actions through Siri.",
       "Less searching. Fewer steps. More time for members.",
     ],
     sections: [
@@ -691,7 +684,7 @@ export const blogPosts = [
       {
         heading: "One platform. Two conversations.",
         paragraphs: [
-          "ChatGPT helps gym teams understand the operation.",
+          "ChatGPT and Claude help gym teams understand the operation.",
           "Siri helps members interact with their sessions.",
           "Both are connected to the same Movena platform, making everyday actions feel more natural for everyone.",
         ],
@@ -710,12 +703,12 @@ export const blogPosts = [
           "Movena keeps the technology in the background. Ask a question, find what matters, and get back to your gym.",
           "Less time searching through reports. Fewer steps to manage the day. More time for your team to coach, connect and help members keep moving.",
           "From dashboards to conversations.",
-          "Movena brings gym operations to ChatGPT and member sessions to Siri—all in one connected platform.",
+          "Movena brings gym operations to ChatGPT and Claude, and member sessions to Siri, all in one connected platform.",
         ],
       },
     ],
     safetyNote:
-      "General information only. ChatGPT availability depends on plugin availability, connection status and account permissions. Siri features require a compatible Apple device and supported settings. Movena permissions continue to apply.",
+      "General information only. ChatGPT and Claude availability depends on plugin or connector availability, connection status and account permissions. Siri features require a compatible Apple device and supported settings. Movena permissions continue to apply.",
     sources: [
       {
         label: "Plugins",

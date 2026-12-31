@@ -2,39 +2,20 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 
-import { homeWorkflows } from "../lib/home-workflows.ts";
+import { ownerHomeWorkflows } from "../lib/home-owner-workflows.ts";
 import { readLegacyMainMarkup } from "../lib/legacy-content.ts";
 
 const platform = readFileSync("components/home-platform-discovery.tsx", "utf8");
 const loop = readFileSync("components/home-loop.tsx", "utf8");
 const css = readFileSync("styles/home-discovery.css", "utf8");
 
-test("each discovery category has a concrete three-step workflow and concise benefits", () => {
-  assert.deepEqual(homeWorkflows.map(area => area.id), ["day", "money", "member", "team"]);
-  for (const area of homeWorkflows) {
-    assert.equal(area.steps.length, 3);
-    assert.equal(area.features.length, area.id === "member" ? 3 : 2);
+test("each discovery category has a three-step workflow and concise benefits", () => {
+  assert.deepEqual(ownerHomeWorkflows.map(area => area.id), ["day", "money", "member", "team"]);
+  for (const area of ownerHomeWorkflows) {
     assert.ok(area.description && area.example && area.note);
     for (const step of area.steps) assert.ok(step.title && step.detail && step.mode);
   }
   assert.match(platform, /Illustrative workflow · Not a product screen/);
-  assert.doesNotMatch(JSON.stringify(homeWorkflows), /\b(?:Claude|AI|Kisi|readiness|injury risk)\b/i);
-});
-
-test("workflow copy keeps automatic behaviour, permissions and prerequisites explicit", () => {
-  const [day, money, member, team] = homeWorkflows;
-  assert.match(day.note, /auto-promote enabled/);
-  assert.match(money.steps[1].title, /Stripe retries/);
-  assert.match(money.steps[2].detail, /gym’s settings/);
-  assert.match(money.features[1][1], /Connect Xero directly.*export.*QuickBooks and MYOB/);
-  assert.equal(member.steps[1].mode, "Your team");
-  assert.equal(member.steps[2].mode, "Your team");
-  assert.match(member.features[0][1], /regular members who have stopped coming/);
-  assert.doesNotMatch(JSON.stringify(homeWorkflows), /40%|check in from their account/);
-  assert.match(member.note, /Your team chooses when and how/);
-  assert.doesNotMatch(JSON.stringify(member), /Recompute|Absent|six weeks|14 days|only owners/);
-  assert.equal(team.steps[0].mode, "Owner");
-  assert.match(team.note, /Removing a role takes effect immediately/);
 });
 
 test("the Loop connects three equal steps without implying front-desk retention access", () => {

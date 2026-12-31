@@ -21,7 +21,7 @@ export function SiteFooter({ marketing = false }: SiteFooterProps) {
           >
             <BrandLockup />
           </Link>
-          <p>The gym platform that remembers the training.</p>
+          <p>Run every location from one place.</p>
           <Link className="site-footer__app" href="/app/">
             Get the app <PlatformMarks />
           </Link>

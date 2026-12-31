@@ -152,6 +152,13 @@ export function buildBrevoNotificationPayload(
   };
 }
 
+// How each add-on reads inside a sentence. Plan names read as they are.
+function enquirySubject(interest: ContactSubmission["interest"]): string {
+  if (interest === "Lead workflow (sales agent)") return "the lead workflow";
+  if (interest === "Branded member app") return "the branded member app";
+  return interest;
+}
+
 export function buildBrevoAcknowledgementPayload(
   submission: ContactSubmission,
   configuration: BrevoConfiguration,
@@ -161,7 +168,7 @@ export function buildBrevoAcknowledgementPayload(
     "",
     "Thanks for getting in touch with Movena.",
     "",
-    `We’ve received your enquiry about ${submission.interest}. Someone from Movena will be in touch soon.`,
+    `We’ve received your enquiry about ${enquirySubject(submission.interest)}. Someone from Movena will be in touch soon.`,
     "",
     "If you’d like to add anything, reply to this email.",
     "",

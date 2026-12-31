@@ -130,11 +130,10 @@ test("the live marketing pages use the approved public-facing payments copy", ()
   );
   assert.match(homepage, /Available now for Australian gyms/);
   assert.match(platform, /Know what changed\. Know what to do next\./);
-  assert.match(platform, /\/product-screenshots\/movena-financials\.png/);
-  assert.match(platform, /\/product-screenshots\/movena-program-builder\.png/);
-  assert.match(platform, /\/product-screenshots\/movena-exercise-library\.png/);
-  assert.match(platform, /movena-exercise-library\.png[\s\S]*?<\/article>\s*<\/div>\s*<section class="platform-proof__demos"/);
-  assert.match(platform, /movena-exercise-demo-library\.webp 2400w[\s\S]*?<\/picture>\s*<\/section>\s*<p class="platform-proof__note">/);
+  assert.match(platform, /\/product-pieces\/money-by-location\.png/);
+  assert.match(platform, /\/product-pieces\/program\.png/);
+  assert.match(platform, /Thousands of movements[\s\S]*?<\/article>\s*<section class="platform-proof__demos"/);
+  assert.match(platform, /movena-exercise-demo-library\.webp 2400w[\s\S]*?<\/picture>\s*<\/section>/);
 });
 
 test("the retired product comparison route permanently redirects into pricing", () => {

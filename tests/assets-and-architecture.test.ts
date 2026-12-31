@@ -9,6 +9,8 @@ import {
 import { join, relative } from "node:path";
 import test from "node:test";
 
+import { financialsPiecesMarkup, overviewPiecesMarkup, programPiecesMarkup, programPiecesWithPhoneMarkup } from "../lib/product-pieces.ts";
+
 function filesUnder(root: string): string[] {
   const results: string[] = [];
 
@@ -42,7 +44,6 @@ test("Next public assets are an exact, non-destructive copy of legacy assets", (
       "app/movena-app-page-qr.png",
       "app/movena-class-booking.jpg",
       "app/movena-training-performance.jpg",
-      "blog/movena-chatgpt-plugin-published.png",
       "integrations/brevo-logo.svg",
       "integrations/facebook-logo.png",
       "integrations/health-connect-logo.png",
@@ -61,17 +62,12 @@ test("Next public assets are an exact, non-destructive copy of legacy assets", (
   }
 });
 
-test("the Platform product proof uses repository-owned product screenshots", () => {
-  for (const screenshot of [
-    "movena-financials.png",
-    "movena-program-builder.png",
-    "movena-exercise-library.png",
-  ]) {
-    assert.equal(
-      existsSync(join("public/product-screenshots", screenshot)),
-      true,
-      screenshot,
-    );
+test("public product pictures are small pieces, never whole screens", () => {
+  const pieces = [overviewPiecesMarkup, financialsPiecesMarkup, programPiecesMarkup, programPiecesWithPhoneMarkup].join("");
+  for (const [, src] of pieces.matchAll(/src="([^"]+)"/g)) assert.ok(existsSync(join("public", src)), src);
+  assert.match(pieces, /From the product · Demonstration data/);
+  for (const screen of ["movena-financials.png", "movena-program-builder.png", "movena-exercise-library.png"]) {
+    assert.equal(existsSync(join("public/product-screenshots", screen)), false, screen);
   }
 });
 

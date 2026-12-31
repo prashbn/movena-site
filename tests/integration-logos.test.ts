@@ -14,12 +14,12 @@ const approvedAssets = {
   "stripe-logo.svg": "4448c4b4f954285d2b2aeb6d92391c85fdc290e008c2679d2c006d6d72ae1ae9",
 };
 
-test("integrations use local artwork except MYOB's plain-text export label", () => {
-  assert.equal(publicIntegrations.length, 11);
+test("integrations use local artwork except the plain-text MYOB, WhatsApp and SMS labels", () => {
+  assert.equal(publicIntegrations.length, 13);
   for (const { name, mark } of publicIntegrations) {
     if (mark.kind === "text") {
-      assert.equal(name, "MYOB");
-      assert.equal(mark.text, "MYOB");
+      assert.ok(["MYOB", "WhatsApp", "SMS"].includes(name));
+      assert.equal(mark.text, name);
       continue;
     }
     assert.ok(mark.width > 0 && mark.height > 0);

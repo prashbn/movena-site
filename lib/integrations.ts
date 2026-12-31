@@ -49,6 +49,16 @@ export const publicIntegrations = [
     },
   },
   {
+    name: "WhatsApp",
+    description: "Reply to enquiries on WhatsApp with the lead workflow.",
+    mark: { kind: "text", text: "WhatsApp" },
+  },
+  {
+    name: "SMS",
+    description: "Reply to enquiries by text with the lead workflow.",
+    mark: { kind: "text", text: "SMS" },
+  },
+  {
     name: "Kisi",
     description: "Access control integration — listed in Kisi’s marketplace.",
     href: "/integrations/kisi/",

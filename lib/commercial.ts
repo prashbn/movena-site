@@ -10,7 +10,7 @@ export const movenaPackages = [
       "Unlimited owners, managers, staff & coaches",
       "Membership, billing, timetable & bookings",
       "Member app, programming & messaging",
-      "Check-in, waivers & core reporting",
+      "Check-in, waivers & reporting",
       "Native Retail / Shop",
       "Physical merchandise collected in person",
     ],
@@ -33,15 +33,13 @@ export const movenaPackages = [
     id: "enterprise",
     name: "Movena Enterprise",
     price: "Custom",
-    positioning:
-      "For fitness organisations that need advanced analytics, deeper control and organisation-wide operations.",
+    positioning: "For groups with more than three locations.",
     highlights: [
       "Everything in Movena Collective",
       "Larger / custom location scale",
       "Unlimited members and team users",
-      "Advanced analytics & organisation insights",
-      "Enterprise permissions and governance",
       "Tailored onboarding, migration and support",
+      "Advanced analytics and cohort analysis, coming soon",
     ],
   },
 ] as const;
@@ -58,13 +56,11 @@ export const packageComparisonRows = [
   ["Messaging", "Included", "Included", "Included"],
   ["Lead workflow (sales agent)", "Optional add-on", "Optional add-on", "Optional add-on"],
   ["Check-in & waivers", "Included", "Included", "Included"],
-  ["Core reporting", "Included", "Included", "Included"],
+  ["Reporting", "Included", "Included", "Included"],
   ["Native Retail / Shop", "Included", "Included", "Included"],
   ["Multi-location management", "—", "Included", "Included"],
-  ["Advanced analytics", "—", "—", "Included"],
-  ["Organisation-wide insights", "—", "—", "Included"],
-  ["Enterprise integrations", "—", "—", "Tailored"],
   ["Enterprise onboarding/support", "—", "—", "Tailored"],
+  ["Advanced analytics and cohort analysis", "—", "—", "Coming soon"],
 ] as const;
 
 export const optionalAddOns = [

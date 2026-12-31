@@ -9,8 +9,9 @@ import { HomeBusinessConstellation } from "./home-business-constellation";
 import { HomeTrainingDisciplines } from "./home-training-connection";
 import { AiConnections } from "./ai-connections";
 import { PlatformWebsiteJourney } from "./platform-website-journey";
-import { rewriteHomepageForOwners } from "@/lib/home-owner-copy";
+import { rewriteHomepageForOwners, withoutSectionNumbers } from "@/lib/home-owner-copy";
 import { rewriteMarketingPageCopy } from "@/lib/marketing-page-copy";
+import { shortenPlatformPage } from "@/lib/platform-page-summary";
 
 type LegacyMainProps = {
   source: LegacySource;
@@ -21,7 +22,8 @@ type LegacyMainProps = {
 export function LegacyMain({ source, ownerHomepage = false, showTrialPromotion = false }: LegacyMainProps) {
   const originalMarkup = readLegacyMainMarkup(source);
   const markup = source === "index.html" && ownerHomepage
-    ? rewriteHomepageForOwners(originalMarkup, showTrialPromotion) : rewriteMarketingPageCopy(originalMarkup, source);
+    ? withoutSectionNumbers(rewriteHomepageForOwners(originalMarkup, showTrialPromotion))
+    : shortenPlatformPage(rewriteMarketingPageCopy(originalMarkup, source), source);
   if (source === "index.html") {
     // Keep the frozen source; render interactive discovery and real product proof natively.
     const sections = markup.split(/(<section id="(?:members|loop|platform|disciplines|retention)"[^>]*>[\s\S]*?<\/section>)/g);
@@ -30,7 +32,7 @@ export function LegacyMain({ source, ownerHomepage = false, showTrialPromotion =
       if (section.startsWith('<section id="loop">')) return <HomeLoop key="loop" ownerFirst={ownerHomepage} />;
       if (section.startsWith('<section id="platform">')) return (
         <div key="platform">
-          <HomePlatformDiscovery ownerFirst={ownerHomepage} />
+          <HomePlatformDiscovery />
           {ownerHomepage && <HomeEnquiryStory />}
           <AiConnections ownerFirst={ownerHomepage} />
         </div>

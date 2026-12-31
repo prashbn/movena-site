@@ -4,6 +4,8 @@ export const contactInterestOptions = [
   "Movena One",
   "Movena Collective",
   "Movena Enterprise",
+  "Lead workflow (sales agent)",
+  "Branded member app",
   "Access Control Integration",
   "General enquiry",
 ] as const;

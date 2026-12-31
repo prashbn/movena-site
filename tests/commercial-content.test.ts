@@ -24,13 +24,11 @@ const expectedComparisonRows = [
   ["Messaging", "Included", "Included", "Included"],
   ["Lead workflow (sales agent)", "Optional add-on", "Optional add-on", "Optional add-on"],
   ["Check-in & waivers", "Included", "Included", "Included"],
-  ["Core reporting", "Included", "Included", "Included"],
+  ["Reporting", "Included", "Included", "Included"],
   ["Native Retail / Shop", "Included", "Included", "Included"],
   ["Multi-location management", "—", "Included", "Included"],
-  ["Advanced analytics", "—", "—", "Included"],
-  ["Organisation-wide insights", "—", "—", "Included"],
-  ["Enterprise integrations", "—", "—", "Tailored"],
   ["Enterprise onboarding/support", "—", "—", "Tailored"],
+  ["Advanced analytics and cohort analysis", "—", "—", "Coming soon"],
 ] as const;
 
 test("locked package prices and comparison allocation remain exact", () => {
@@ -52,7 +50,7 @@ test("locked package prices and comparison allocation remain exact", () => {
   assert.match(collective.highlights.join(" "), /Native Retail \/ Shop/);
   assert.match(
     enterprise.highlights.join(" "),
-    /Advanced analytics & organisation insights/,
+    /Advanced analytics and cohort analysis, coming soon/,
   );
   assert.match(enterprise.highlights.join(" "), /Unlimited members and team users/);
 
@@ -254,6 +252,16 @@ test("the public integrations surface remains exact and conservative", () => {
       },
     },
     {
+      name: "WhatsApp",
+      description: "Reply to enquiries on WhatsApp with the lead workflow.",
+      mark: { kind: "text", text: "WhatsApp" },
+    },
+    {
+      name: "SMS",
+      description: "Reply to enquiries by text with the lead workflow.",
+      mark: { kind: "text", text: "SMS" },
+    },
+    {
       name: "Kisi",
       description: "Access control integration — listed in Kisi’s marketplace.",
       href: "/integrations/kisi/",
@@ -344,7 +352,7 @@ test("the public integrations surface remains exact and conservative", () => {
     /booking health|fill rate|waitlist|MCP|owner|coach|member name|member ID/i,
   );
   assert.ok(publicIntegrations.every(({ name, mark }) =>
-    name === "MYOB" ? mark.kind === "text" : mark.kind === "image",
+    ["MYOB", "WhatsApp", "SMS"].includes(name) ? mark.kind === "text" : mark.kind === "image",
   ));
   const claude = publicIntegrations.find(({ name }) => name === "Claude by Anthropic");
   assert.ok(claude && claude.name === "Claude by Anthropic");

@@ -1,30 +1,26 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { HomeProductWindow } from "./home-product-window";
-import { homeWorkflows as originalAreas } from "@/lib/home-workflows";
-import { ownerHomeWorkflows } from "@/lib/home-owner-workflows";
+import { ownerHomeWorkflows as areas } from "@/lib/home-owner-workflows";
+import { overviewPiecesMarkup } from "@/lib/product-pieces";
 
-export function HomePlatformDiscovery({ ownerFirst = false }: { ownerFirst?: boolean } = {}) {
-  const areas = ownerFirst ? ownerHomeWorkflows : originalAreas;
+export function HomePlatformDiscovery() {
   const [active, setActive] = useState(0);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   return (
     <section id="platform" className="home-discovery-platform" aria-labelledby="home-platform-heading">
       <div className="wrap">
         <span className="kicker">The platform</span>
-        <h2 id="home-platform-heading">{ownerFirst ? "See every location." : "Everything a gym runs on."}</h2>
-        <p className="sec-lede">{ownerFirst ? "One gym or five. Keep the whole business in view." : "One platform. One member record. Every location."}</p>
+        <h2 id="home-platform-heading">See every location.</h2>
+        <p className="sec-lede">One gym or five. Keep the whole business in view.</p>
         <div className="home-financials-proof">
           <div className="home-financials-proof__copy">
-            {ownerFirst ? <h3>Every location.<br />Every dollar.</h3> : <h3>Less switching.<br />More coaching.</h3>}
-            <p>{ownerFirst ? "See each location’s members, billing and financials. Switch between sites in your dashboard and analytics. Your managers see their locations. You see them all." : "Memberships, payments, bookings and your team. Connected in one place, so the business keeps moving while you’re on the floor."}</p>
+            <h3>Every location.<br />Every dollar.</h3>
+            <p>See each location’s members, billing and financials. Switch between sites in your dashboard and analytics. Your managers see their locations. You see them all.</p>
             <a className="link-arrow" href="/platform/">Explore the platform <span aria-hidden="true">→</span></a>
-            <p className="home-financials-proof__detail">{ownerFirst ? "Stripe payments + Direct Debit · Xero · Kiosk check-in · Retail" : "Card · BECS direct debit · PayTo"}</p>
+            <p className="home-financials-proof__detail">Stripe payments + Direct Debit · Xero · Kiosk check-in · Retail</p>
           </div>
-          <HomeProductWindow label="Movena / Financials"
-            src="/product-screenshots/movena-financials.png" width={3350} height={1776}
-            alt="Movena Financials showing collected payments, fees, next payout and revenue by product and location" />
+          <div dangerouslySetInnerHTML={{ __html: overviewPiecesMarkup }} />
         </div>
         <div className="home-discovery-tabs" role="tablist" aria-label="Explore the platform">
           {areas.map((area, index) => (
@@ -61,7 +57,7 @@ export function HomePlatformDiscovery({ ownerFirst = false }: { ownerFirst?: boo
                     <div><span className="home-workflow__mode">{step.mode}</span><strong>{step.title}</strong><p>{step.detail}</p></div>
                   </li>
                 ))}</ol>
-                <p className="home-workflow__note">{area.note}{ownerFirst && area.id === "member" && <> <a href="/legal/privacy/">How we use your information.</a></>}</p>
+                <p className="home-workflow__note">{area.note}{area.id === "member" && <> <a href="/legal/privacy/">How we use your information.</a></>}</p>
               </div>
             </div>
           ))}

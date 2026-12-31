@@ -13,79 +13,16 @@
   max-width: var(--home-content-width);
   margin: 0 auto var(--home-section-gap);
   padding: clamp(1.5rem, 3.5vw, 3.25rem);
-  border: 1px solid #e6d2b9;
+  border: 1px solid #d5def8;
   border-radius: var(--radius-panel-premium);
-  background:
-    radial-gradient(circle at 88% 50%, rgba(222, 188, 141, 0.15), transparent 36%),
-    linear-gradient(125deg, #fffaf3, #fffdf9 65%, #fcf2e9);
-  box-shadow: 0 18px 44px -34px rgba(92, 70, 39, 0.3);
-  color: #083e32;
-}
-
-.home-owner-copy .home-trial-promo__main {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(15rem, 36%);
-  align-items: center;
-  gap: clamp(0.5rem, 2vw, 2rem);
-}
-
-.home-owner-copy .home-trial-promo__copy {
-  min-width: 0;
-}
-
-.home-owner-copy .home-trial-promo__intro {
-  display: flex;
-  align-items: center;
-  gap: 0.8rem;
-  margin-bottom: clamp(1rem, 2.5vw, 1.8rem);
-}
-
-.home-owner-copy .home-trial-promo__hat {
-  position: relative;
-  display: inline-block;
-  flex: none;
-  width: 2.65rem;
-  height: 2.7rem;
-  transform: rotate(-9deg);
-}
-
-.home-owner-copy .home-trial-promo__hat::before {
-  position: absolute;
-  top: 0.1rem;
-  left: 0.4rem;
-  width: 2rem;
-  height: 2.15rem;
-  clip-path: polygon(0 100%, 18% 37%, 65% 0, 96% 58%, 77% 100%);
-  background: #a31f39;
-  content: "";
-}
-
-.home-owner-copy .home-trial-promo__hat::after {
-  position: absolute;
-  bottom: 0.1rem;
-  left: 0.05rem;
-  width: 2.2rem;
-  height: 0.7rem;
-  border-radius: 999px;
-  background: #fffdf7;
-  box-shadow: 0 2px 5px rgba(52, 32, 25, 0.18);
-  content: "";
-}
-
-.home-owner-copy .home-trial-promo__hat span {
-  position: absolute;
-  top: 1.45rem;
-  right: 0;
-  width: 0.7rem;
-  height: 0.7rem;
-  border-radius: 50%;
-  background: #fffdf7;
-  box-shadow: 0 2px 5px rgba(52, 32, 25, 0.18);
+  background: linear-gradient(125deg, #f1f5ff, #fbfcff 60%, #e9efff);
+  box-shadow: 0 18px 44px -34px rgba(12, 28, 44, 0.3);
+  color: #14161b;
 }
 
 .home-owner-copy .home-trial-promo__eyebrow {
-  margin: 0;
-  color: #083e32;
+  margin: 0 0 clamp(1rem, 2.5vw, 1.8rem);
+  color: #2f54d0;
   font-size: clamp(0.67rem, 1.25vw, 0.83rem);
   font-weight: 700;
   letter-spacing: 0.15em;
@@ -95,7 +32,7 @@
 
 .home-owner-copy .home-trial-promo h2 {
   margin: 0;
-  color: #073d30;
+  color: #14161b;
   font-size: clamp(3.15rem, 5.5vw, 5.75rem);
   font-weight: 700;
   letter-spacing: -0.065em;
@@ -105,7 +42,7 @@
 .home-owner-copy .home-trial-promo__support {
   max-width: 38rem;
   margin: clamp(1rem, 2vw, 1.5rem) 0 clamp(1.3rem, 2.5vw, 2rem);
-  color: #183e36;
+  color: #3b424d;
   font-size: clamp(1.05rem, 1.65vw, 1.38rem);
   line-height: 1.45;
 }
@@ -118,7 +55,7 @@
   min-height: 3.25rem;
   padding: 0.75rem 1.5rem;
   border-radius: 999px;
-  background: #a31f39;
+  background: #2f54d0;
   color: #fff;
   font-size: 1rem;
   font-weight: 700;
@@ -126,12 +63,12 @@
 }
 
 .home-owner-copy .home-trial-promo__link:hover {
-  background: #82172e;
+  background: #2343ad;
   color: #fff;
 }
 
 .home-owner-copy .home-trial-promo__link:focus-visible {
-  outline: 3px solid #073d30;
+  outline: 3px solid #14161b;
   outline-offset: 4px;
   color: #fff;
 }
@@ -139,52 +76,28 @@
 .home-owner-copy .home-trial-promo__checkout {
   max-width: 37rem;
   margin: 0.8rem 0 0;
-  color: #3e4c48;
+  color: #59606b;
   font-size: 0.82rem;
   line-height: 1.5;
 }
 
-.home-owner-copy .home-trial-promo__art {
-  min-width: 0;
-  align-self: center;
-}
-
-.home-owner-copy .home-trial-promo__art img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
 .home-owner-copy .home-trial-promo__terms {
   margin: clamp(1rem, 2.5vw, 2rem) 0 0;
-  color: #3e4c48;
+  color: #59606b;
   font-size: clamp(0.82rem, 1.2vw, 0.93rem);
   line-height: 1.6;
 }
 
 @media (max-width: 760px) {
-  .home-owner-copy .home-trial-promo__main {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0;
-  }
-
   .home-owner-copy .home-trial-promo h2 {
     font-size: clamp(2.7rem, 11vw, 4.25rem);
   }
 
-  .home-owner-copy .home-trial-promo__art {
-    width: min(100%, 25rem);
-    margin: 0.4rem auto 0;
-  }
 }
 
 @media (max-width: 420px) {
   .home-owner-copy .home-trial-promo {
     padding: 1.4rem;
-  }
-
-  .home-owner-copy .home-trial-promo__intro {
-    gap: 0.55rem;
   }
 
   .home-owner-copy .home-trial-promo__eyebrow {

@@ -237,7 +237,7 @@ export function HomeEnquiryStory() {
       <div className="wrap">
         <div className="lead-intro">
           <div>
-            <span className="kicker mono">Agentic workflows for leads</span>
+            <span className="kicker mono">Agentic workflows for leads · Optional add-on</span>
             <h2>From first message to booked consultation.</h2>
           </div>
           <p className="sec-lede">Movena answers enquiries using information your gym approves. Review replies or let Movena send them automatically. When a prospect replies YES to a time, Movena books the consultation. Questions without an approved answer, and booking requests on Instagram and Messenger, go to your team.</p>

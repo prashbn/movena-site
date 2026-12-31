@@ -6,7 +6,7 @@ import { faqAnswerText, faqItems } from "../lib/faq.ts";
 import { faqStructuredData } from "../lib/structured-data.ts";
 
 test("the FAQ preserves every supplied commercial and operational fact", () => {
-  assert.equal(faqItems.length, 9);
+  assert.equal(faqItems.length, 10);
 
   const faqText = faqItems
     .map((item) => `${item.question} ${faqAnswerText(item)}`)
@@ -38,6 +38,8 @@ test("the FAQ preserves every supplied commercial and operational fact", () => {
     /workouts and programs/,
     /classes attended, minutes attended or a daily streak/,
     /submissions go straight to your Leads page/,
+    /optional add-on for each location/,
+    /pricing page include GST/,
     /hosted in Sydney, Australia/,
     /subject to the Australian Privacy Act/,
     /privacy policy explains how we handle personal information/,

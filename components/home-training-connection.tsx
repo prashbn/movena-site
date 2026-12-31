@@ -1,5 +1,5 @@
 import { exerciseDemosMarkup } from "@/lib/exercise-demos";
-import { HomeProductWindow } from "./home-product-window";
+import { programPiecesMarkup } from "@/lib/product-pieces";
 
 const disciplines = [
   "CrossFit", "Functional Fitness", "Strength & Conditioning", "Strength & Bodybuilding",
@@ -12,7 +12,7 @@ export function HomeTrainingDisciplines({ ownerFirst = false }: { ownerFirst?: b
   return (
     <section id="disciplines" aria-labelledby="home-disciplines-heading">
       <div className="wrap">
-        <div className="sec-kicker"><span className="sec-num mono">03</span><span className="kicker">Your kind of gym</span></div>
+        <div className="sec-kicker"><span className="kicker">Your kind of gym</span></div>
         {ownerFirst ? <h2 id="home-disciplines-heading">The gym platform that remembers the training.</h2> : <h2 id="home-disciplines-heading">Built for how your gym trains.</h2>}
         <p className="sec-lede">{ownerFirst ? "From Pilates to powerlifting, build programs for the way your gym trains. Eighteen disciplines. One builder." : "Eighteen disciplines, already set up. Programme any of them in the same builder."}</p>
         <div className="chips">{disciplines.map(discipline => <span className="chip-d" key={discipline}>{discipline}</span>)}</div>
@@ -40,9 +40,7 @@ export function HomeTrainingConnection({ ownerFirst = false }: { ownerFirst?: bo
         <p>{ownerFirst ? "Coaches build programs and session types, run the class and record the training. Members follow along in the app and see their progress. Those records give you the class and coach numbers." : "Build the program. Record the movements, loads and results. The day’s training is there for members to follow in the app."}</p>
       </div>
       <div className="home-training-connection__flow">
-        <HomeProductWindow label="For the coach / Program builder"
-          src="/product-screenshots/movena-program-builder.png" width={3352} height={1922}
-          alt="Movena program builder showing a strength program with four training days" />
+        <div dangerouslySetInnerHTML={{ __html: programPiecesMarkup }} />
         <span className="home-training-connection__arrow" aria-hidden="true">→</span>
         <figure className="home-training-connection__member">
           <div className="home-product-phone">
