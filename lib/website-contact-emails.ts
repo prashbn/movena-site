@@ -5,8 +5,8 @@ function emailLink(email: string): string {
   return `<a href="mailto:${email}">${email}</a>`;
 }
 
-// Only update contact details on named public pages. Keep the approved source
-// documents, policy dates and all substantive legal wording intact.
+// Only update contact details on the help pages. The privacy policy and terms
+// carry the right addresses in their approved text, so they are never rewritten.
 export function rewriteWebsiteContactEmails(
   markup: string,
   source: LegacySource,
@@ -16,35 +16,6 @@ export function rewriteWebsiteContactEmails(
   const support = emailLink(siteConfig.supportEmail);
 
   switch (source) {
-    case "legal/privacy/index.html":
-      return markup
-        .replaceAll(general, privacy)
-        .replace(
-          `<li><strong>Privacy and legal enquiries:</strong> ${privacy}</li>`,
-          `<li><strong>Privacy enquiries:</strong> ${privacy}</li>\n      <li><strong>General legal enquiries:</strong> ${general}</li>`,
-        )
-        .replace(
-          `<li>Privacy and legal enquiries: ${privacy}</li>`,
-          `<li>Privacy enquiries: ${privacy}</li>\n      <li>General legal enquiries: ${general}</li>`,
-        );
-    case "legal/terms/index.html":
-      return markup
-        .replace(
-          `<li>Legal and privacy matters: ${general}</li>`,
-          `<li>Legal matters: ${general}</li>\n      <li>Privacy matters: ${privacy}</li>`,
-        )
-        .replace(
-          `To request access to, correction of, or deletion of your personal information, contact ${general}.`,
-          `To request access to, correction of, or deletion of your personal information, contact ${privacy}.`,
-        )
-        .replace(
-          `<li><strong>A legal or privacy issue:</strong> ${general}</li>`,
-          `<li><strong>A legal issue:</strong> ${general}</li>\n      <li><strong>A privacy issue:</strong> ${privacy}</li>`,
-        )
-        .replace(
-          `Australia. Legal and privacy: ${general} Product support:`,
-          `Australia. Legal: ${general} Privacy: ${privacy} Product support:`,
-        );
     case "help/index.html":
       return markup
         .replace(

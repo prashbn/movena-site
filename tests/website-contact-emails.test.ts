@@ -11,36 +11,27 @@ import { rewriteWebsiteContactEmails } from "../lib/website-contact-emails.ts";
 const general = '<a href="mailto:info@movena.com.au">info@movena.com.au</a>';
 const privacy = '<a href="mailto:privacy@movena.com.au">privacy@movena.com.au</a>';
 
-test("the rendered privacy policy has dedicated privacy and general legal contacts", () => {
-  const source = "legal/privacy/index.html";
-  const original = readUnmodifiedLegacyMainMarkup(source);
-  const updated = rewriteWebsiteContactEmails(original, source);
-  assert.equal(updated.match(/mailto:privacy@movena\.com\.au/g)?.length, 6);
-  assert.equal(updated.match(/mailto:info@movena\.com\.au/g)?.length, 2);
-  assert.match(readLegacyMainMarkup(source), /deletion of your personal information[\s\S]*?mailto:privacy@movena\.com\.au/);
-
-  // Reversing only the contact changes must restore every other byte of copy.
-  const restored = updated
-    .replace(`<li><strong>Privacy enquiries:</strong> ${privacy}</li>\n      <li><strong>General legal enquiries:</strong> ${general}</li>`, `<li><strong>Privacy and legal enquiries:</strong> ${privacy}</li>`)
-    .replace(`<li>Privacy enquiries: ${privacy}</li>\n      <li>General legal enquiries: ${general}</li>`, `<li>Privacy and legal enquiries: ${privacy}</li>`)
-    .replaceAll(privacy, general);
-  assert.equal(restored, original);
-  assert.match(updated, /Last updated: 19 October 2026/);
+test("the legal pages show their approved text without contact rewrites", () => {
+  for (const [source, privacyLinks, generalLinks] of [
+    ["legal/privacy/index.html", 7, 2],
+    ["legal/terms/index.html", 4, 3],
+  ] as [LegacySource, number, number][]) {
+    const original = readUnmodifiedLegacyMainMarkup(source);
+    assert.equal(rewriteWebsiteContactEmails(original, source), original);
+    assert.equal(original.split(privacy).length - 1, privacyLinks);
+    assert.equal(original.split(general).length - 1, generalLinks);
+    assert.match(original, /Last updated: 31 December 2026/);
+    assert.doesNotMatch(original, /DRAFT|\[publication date\]/);
+  }
+  assert.match(readLegacyMainMarkup("legal/privacy/index.html"), /Legal enquiries:<\/strong> <a href="mailto:info@movena\.com\.au">/);
 });
 
-test("the rendered terms change only contact details and keep legal correspondence at info", () => {
-  const source = "legal/terms/index.html";
-  const original = readUnmodifiedLegacyMainMarkup(source);
-  const updated = rewriteWebsiteContactEmails(original, source);
-  assert.equal(updated.match(/mailto:privacy@movena\.com\.au/g)?.length, 4);
-  assert.equal(updated.match(/mailto:info@movena\.com\.au/g)?.length, 3);
-  const restored = updated
-    .replace(`<li>Legal matters: ${general}</li>\n      <li>Privacy matters: ${privacy}</li>`, `<li>Legal and privacy matters: ${general}</li>`)
-    .replace(`<li><strong>A legal issue:</strong> ${general}</li>\n      <li><strong>A privacy issue:</strong> ${privacy}</li>`, `<li><strong>A legal or privacy issue:</strong> ${general}</li>`)
-    .replace(`Australia. Legal: ${general} Privacy: ${privacy} Product support:`, `Australia. Legal and privacy: ${general} Product support:`)
-    .replaceAll(privacy, general);
-  assert.equal(restored, original);
-  assert.match(updated, /Last updated: 19 September 2026/);
+test("the website policy keeps its own optional ad measurement disclosure", () => {
+  const policy = readUnmodifiedLegacyMainMarkup("legal/privacy/index.html");
+  assert.match(policy, /Optional ChatGPT ad measurement:/);
+  assert.match(policy, /Ad measurement is a separate choice from Google Analytics/);
+  assert.match(policy, /Where you separately allow ChatGPT ad measurement, OpenAI processes/);
+  assert.doesNotMatch(policy, /share it with advertisers/);
 });
 
 test("help separates privacy requests from unchanged product support", () => {

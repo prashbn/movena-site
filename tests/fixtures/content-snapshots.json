@@ -31,12 +31,12 @@
   },
   {
     "source": "legal/privacy/index.html",
-    "documentSha256": "eb95f18daf2ee1587d5e9c78048f188dae8329e3dbf9bbbab90c7b49454520ca",
-    "mainSha256": "d797b0213e67d8d33394f0d8178dd58f604282da56c4d6d6e3f3421baf472481"
+    "documentSha256": "b4c75d2da0de44f6518a1c9d4f25e8c953c86001290023d9e8e62ba263088619",
+    "mainSha256": "0fa78fbd85dcc7b0d07da9ed776997d73b64a1a028087867bddf26078e4c4ff8"
   },
   {
     "source": "legal/terms/index.html",
-    "documentSha256": "4198c9e7c9a3e90028a032b43cd1ca2b3934bde93443c7921ad6db40722827d3",
-    "mainSha256": "2c3904bd776fc2fd001dc5db502fb4a5b592889cb31327cd68519c4e07f66b33"
+    "documentSha256": "2704d58afd54e185474d9ab4ab2c48b593e7cba2db7902f384919d54a0c8d4e7",
+    "mainSha256": "b43071e69009d40d33ffc5e27e821ddf5ff3f2ff10ccf5645a2669079bcc69e3"
   }
 ]
