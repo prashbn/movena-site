@@ -37,6 +37,7 @@ test("the optional homepage block states what the trial covers and links to pric
   assert.match(visible, /Start the new year with Movena\./);
   assert.doesNotMatch(visible, /Christmas|sale\b|ends soon|limited time/i);
   assert.match(visible, /<h2 id="home-trial-promo-heading">90 days on us\.<\/h2>/);
+  assert.match(visible, /home-trial-promo__art" aria-hidden="true"><svg/);
   assert.match(visible, /Your first 90 days of Movena subscription fees are on us\./);
   assert.match(visible, /For eligible new gyms, the 90-day subscription trial is applied automatically at checkout\. No code needed\./);
   assert.ok(visible.includes("For new gyms on Movena One or Collective. Stripe processing and Stripe Billing fees, plus Movena’s platform administration fee, still apply where relevant."));

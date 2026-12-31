@@ -1,3 +1,5 @@
+import { newYearArtMarkup } from "./new-year-art.ts";
+
 // Owner wording applied to the preserved homepage markup. The seasonal trial
 // block is inserted only when the catalogue confirms the offer at build time.
 // The small line above "90 days on us." changes with the season; between
@@ -42,11 +44,16 @@ export function rewriteHomepageForOwners(original: string, showTrialPromotion = 
   const facts = '<div class="facts">';
   if (!rewritten.includes(facts)) throw new Error("Homepage facts section not found for trial promotion");
   return rewritten.replace(facts, `<section class="home-trial-promo" aria-labelledby="home-trial-promo-heading">
-  <p class="home-trial-promo__eyebrow">Start the new year with Movena.</p>
-  <h2 id="home-trial-promo-heading">90 days on us.</h2>
-  <p class="home-trial-promo__support">Your first 90 days of Movena subscription fees are on us.</p>
-  <a class="home-trial-promo__link" href="/pricing/">See the plans <span aria-hidden="true">↗</span></a>
-  <p class="home-trial-promo__checkout">For eligible new gyms, the 90-day subscription trial is applied automatically at checkout. No code needed.</p>
+  <div class="home-trial-promo__main">
+    <div>
+      <p class="home-trial-promo__eyebrow">Start the new year with Movena.</p>
+      <h2 id="home-trial-promo-heading">90 days on us.</h2>
+      <p class="home-trial-promo__support">Your first 90 days of Movena subscription fees are on us.</p>
+      <a class="home-trial-promo__link" href="/pricing/">See the plans <span aria-hidden="true">↗</span></a>
+      <p class="home-trial-promo__checkout">For eligible new gyms, the 90-day subscription trial is applied automatically at checkout. No code needed.</p>
+    </div>
+    <div class="home-trial-promo__art" aria-hidden="true">${newYearArtMarkup}</div>
+  </div>
   <p class="home-trial-promo__terms">For new gyms on Movena One or Collective. Stripe processing and Stripe Billing fees, plus Movena’s platform administration fee, still apply where relevant.</p>
 </section>
 ${facts}`);
