@@ -844,8 +844,8 @@ export const blogPosts = [
     published: "2026-12-30",
     publishedLabel: "30 December 2026",
     readingTime: "4 minute read",
-    image: "/article-photos/yoga-friends-1600.jpg",
-    imageAlt: "Four friends laughing together in a studio, two holding yoga mats",
+    image: "/article-photos/coach-studio-1600.jpg",
+    imageAlt: "A coach in a dark T-shirt standing with his hands on his hips",
     imageFit: "cover-top",
     introduction: [
       "It’s 5:55 am. The 6 am class is full, with three people on the waitlist. Nine people walk in. Three spots stay empty, and the three who wanted them are still at home.",
@@ -1029,6 +1029,111 @@ export const blogPosts = [
         label: "The Movena platform",
         publisher: "Movena",
         url: "https://movena.com.au/platform/",
+      },
+    ],
+  },
+  {
+    slug: "yoga-stillness-and-flexibility",
+    category: "Wellbeing",
+    title: "Be still, stay flexible: yoga for the years ahead",
+    description:
+      "How yoga makes room for stillness, why flexibility and balance matter as we get older, how to start later in life, and a few ideas for yoga studios.",
+    excerpt:
+      "Most of the day asks us to hurry. A yoga class asks for the opposite, and it can help you keep moving well as you get older.",
+    published: "2027-01-01",
+    publishedLabel: "1 January 2027",
+    readingTime: "3 minute read",
+    image: "/article-photos/yoga-friends-1600.jpg",
+    imageAlt: "Four friends laughing together in a studio, two holding yoga mats",
+    imageFit: "cover-top",
+    introduction: [
+      "Most of the day asks us to hurry. A yoga class asks for the opposite: put the phone away, breathe, and pay attention to one thing at a time.",
+      "That quiet is a good reason to go. Looking after how you move as you get older is another.",
+    ],
+    sections: [
+      {
+        heading: "Stillness is something you practise",
+        paragraphs: [
+          "Mindfulness means paying attention to the present moment without judging it. In yoga, that might be the feel of your feet on the mat or the sound of your breath.",
+          "Your mind will wander. Noticing that and coming back is the practice.",
+          "Research suggests yoga can help with stress and sleep. It isn’t a cure, and it doesn’t replace care from a doctor or psychologist.",
+        ],
+      },
+      {
+        heading: "Try two quiet minutes",
+        paragraphs: [],
+        bullets: [
+          "Sit comfortably, on a chair or the floor.",
+          "Breathe normally and notice each breath.",
+          "When your mind wanders, come back to the next breath.",
+          "Stop if it doesn’t feel good. Mindfulness doesn’t suit everyone.",
+        ],
+      },
+      {
+        heading: "Why flexibility matters as we get older",
+        paragraphs: [
+          "Think about putting on your socks, reaching a high shelf or looking over your shoulder when you reverse the car. Each one needs joints that move comfortably.",
+          "Gentle stretching and bending can help you move more easily. Healthdirect suggests that older adults stretch twice a week, after a light warm-up.",
+        ],
+      },
+      {
+        heading: "Flexibility works best with balance and strength",
+        paragraphs: [
+          "Stretching alone hasn’t been shown to prevent falls. Exercise that trains balance and everyday movements has: in a large review, it cut the rate of falls by about a quarter.",
+          "Yoga can help older adults with balance. Keep some strength work in your week too.",
+        ],
+      },
+      {
+        heading: "Starting later in life",
+        paragraphs: [],
+        bullets: [
+          "Choose a beginner or gentle class, and tell the teacher about injuries or balance problems.",
+          "Use a chair, wall or blocks whenever they help.",
+          "Leave headstands, shoulder stands and forceful breathing out while you’re learning.",
+          "Ease off if something hurts.",
+        ],
+      },
+      {
+        heading: "For yoga studios: make room for stillness",
+        paragraphs: [],
+        bullets: [
+          "Protect the quiet. Ask for phones away, and leave time between classes so nobody is rushed in or out.",
+          "Say who the class is for. “Gentle, chairs available” tells a nervous beginner more than a style name.",
+          "Put props out for everyone. Then nobody has to ask for help.",
+          "Ask about injuries before class, in private.",
+          "Notice who has gone quiet. If a regular stops coming, a friendly message may be all they need.",
+        ],
+      },
+      {
+        heading: "Start small",
+        paragraphs: [
+          "You don’t need to touch your toes to begin. Find a class that feels welcoming, go at your own pace and come back next week.",
+        ],
+      },
+    ],
+    safetyNote:
+      "General information only, not medical advice. If you’re pregnant, have a health condition, have had a fall or are new to exercise, talk to your doctor before you start.",
+    sources: [
+      { label: "Mindfulness", publisher: "Healthdirect Australia", url: "https://www.healthdirect.gov.au/mindfulness" },
+      {
+        label: "Physical activity guidelines for older adults",
+        publisher: "Healthdirect Australia",
+        url: "https://www.healthdirect.gov.au/physical-activity-guidelines-for-older-adults",
+      },
+      {
+        label: "Yoga: effectiveness and safety",
+        publisher: "US National Center for Complementary and Integrative Health",
+        url: "https://www.nccih.nih.gov/health/yoga-effectiveness-and-safety",
+      },
+      {
+        label: "Meditation and mindfulness: effectiveness and safety",
+        publisher: "US National Center for Complementary and Integrative Health",
+        url: "https://www.nccih.nih.gov/health/meditation-and-mindfulness-effectiveness-and-safety",
+      },
+      {
+        label: "Exercise for preventing falls in older people living in the community",
+        publisher: "Cochrane",
+        url: "https://www.cochrane.org/evidence/CD012424_exercise-preventing-falls-older-people-living-community",
       },
     ],
   },

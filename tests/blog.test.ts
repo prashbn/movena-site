@@ -20,6 +20,8 @@ const allowedSourceHosts = new Set([
   "www.acma.gov.au",
   "www.accc.gov.au",
   "www.safeworkaustralia.gov.au",
+  "www.nccih.nih.gov",
+  "www.cochrane.org",
 ]);
 
 test("the blog publishes distinct, static member and owner articles", () => {
@@ -38,10 +40,11 @@ test("the blog publishes distinct, static member and owner articles", () => {
       "why-gyms-should-prioritise-a-sales-agent",
       "late-cancellation-and-no-show-fees",
       "choose-your-spot-reformer-floor-plans",
+      "yoga-stillness-and-flexibility",
     ],
   );
 
-  assert.equal(new Set(blogPosts.map((post) => post.slug)).size, 12);
+  assert.equal(new Set(blogPosts.map((post) => post.slug)).size, 13);
   assert.equal(blogPostBySlug("missing-article"), undefined);
 
   for (const post of blogPosts) {
