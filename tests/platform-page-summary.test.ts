@@ -6,6 +6,7 @@ import { rewriteHomepageForOwners, withoutSectionNumbers } from "../lib/home-own
 import { readLegacyMainMarkup } from "../lib/legacy-content.ts";
 import { rewriteMarketingPageCopy } from "../lib/marketing-page-copy.ts";
 import { addFloorPlans } from "../lib/platform-floor-plans.ts";
+import { replacePlatformHeroPhoto } from "../lib/platform-hero-photo.ts";
 import { platformCards, shortenPlatformPage } from "../lib/platform-page-summary.ts";
 import { crmQuestions } from "../lib/platform-features.ts";
 
@@ -46,4 +47,10 @@ test("Gym CRM answers four questions", () => assert.equal(crmQuestions.length, 4
 test("the homepage has no section numbers and the old homepage is gone", () => {
   assert.doesNotMatch(withoutSectionNumbers(rewriteHomepageForOwners(readLegacyMainMarkup("index.html"))), /sec-num/);
   assert.equal(existsSync("app/review"), false);
+});
+
+test("the Platform page opens with the bench photo, not the old front desk picture", () => {
+  const withPhoto = replacePlatformHeroPhoto(page, source);
+  assert.doesNotMatch(withPhoto, /front-desk-(?:560|1000)\.jpg/);
+  assert.equal(withPhoto.match(/<img src="\/article-photos\/bench-chat-portrait-1000\.jpg"/g)?.length, 1);
 });

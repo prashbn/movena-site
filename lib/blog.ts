@@ -741,9 +741,9 @@ export const blogPosts = [
     modified: "2026-12-30",
     publishedLabel: "25 December 2026",
     readingTime: "5 minute read",
-    image: "/assets/photos/front-desk-1000.jpg",
-    imageAlt:
-      "A gym team member at the front desk speaking with someone about joining",
+    image: "/article-photos/bench-chat-1600.jpg",
+    imageAlt: "A gym team member talking with someone across a bench in the gym",
+    imageFit: "cover-top",
     introduction: [
       "It’s 6:10 pm. Your coaches are on the floor and the front desk is checking in a full class. Someone messages to ask what a membership costs and whether beginners are welcome. By the time anyone sees it, they may have booked a visit somewhere else.",
       "A sales agent closes that gap. Here, that means software that answers new enquiries using information your gym has approved, helps people arrange a visit and brings in your team when a person is needed. It works beside your team. It doesn’t replace them.",
