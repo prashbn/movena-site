@@ -36,6 +36,8 @@ const routes = [
   "/blog/from-dashboards-to-conversations/",
   "/blog/why-gyms-should-prioritise-a-sales-agent/",
   "/blog/late-cancellation-and-no-show-fees/",
+  "/blog/choose-your-spot-reformer-floor-plans/",
+  "/blog/yoga-stillness-and-flexibility/",
 ];
 
 const frozenDocumentMarkers = new Map([
@@ -103,7 +105,7 @@ async function runContract() {
   assert.match(homepageHtml, /class="site-shell home-page"/);
   assert.match(homepageHtml, /class="nav site-header"/);
   assert.match(homepageHtml, /class="site-footer"/);
-  assert.match(homepageHtml, /aria-label="Movena™ — Move for a better you\."/);
+  assert.match(homepageHtml, /aria-label="Movena™\. Move for a better you\."/);
   assert.match(homepageHtml, /Movena™ is a trade mark of Movena Holdings Pty Ltd\./);
   assert.match(
     homepageHtml,
@@ -374,8 +376,8 @@ async function runContract() {
     assert.match(html, /site-shell marketing-page platform-page feature-page/);
     assert.match(html, /href="\/gym-crm\/"/);
     assert.match(html, /href="\/multi-location-gym-management\/"/);
-    assert.match(main, /Illustrative workflow · Not a product screenshot/);
-    const questionCount = path === "/gym-crm/" ? 8 : 6;
+    if (path !== "/gym-crm/") assert.match(main, /Illustrative workflow · Not a product screenshot/);
+    const questionCount = path === "/gym-crm/" ? 4 : 6;
     assert.equal(main.match(/<details\b/g)?.length, questionCount);
     const data = structuredDataFromHtml(html);
     const graph = data.find(entity => entity["@graph"])?.["@graph"];
@@ -391,12 +393,10 @@ async function runContract() {
     assert.ok(data.some(entity => entity["@id"] === "https://movena.com.au/#software"));
     assert.doesNotMatch(main, /payroll|commissions|performance scores|emails sent automatically|on autopilot|never lose a lead|enterprise-grade|white-label|SSO|legally binding/i);
     if (path === "/gym-crm/") {
-      assert.match(main, /<h2 id="crm-follow-up-heading">Agentic workflows for gym leads[.]<\/h2>/);
-      assert.ok(faq.mainEntity.some(item => item.name === "What is an agentic workflow for leads?"));
-      assert.match(main, /approve it before anything is sent/);
-      assert.match(main, /Facebook and Instagram lead ads/);
-      assert.match(main, /Google lead forms/);
-      assert.match(main, /escalates to you/);
+      assert.match(main, /Someone wants to join your gym[.]/);
+      assert.match(main, /Agentic workflows for leads · Optional add-on/);
+      assert.match(main, /Facebook and Instagram ads/);
+      assert.match(main, /Illustration · Not a product screen/);
       assert.match(main, /href="\/legal\/privacy\/"/);
     } else {
       assert.match(main, /Location allowances and reporting capabilities depend on your plan/);
@@ -483,7 +483,7 @@ async function runContract() {
     "Unlimited members. Unlimited team. Choose by locations and capabilities—not by member count or seats.",
     "Card, BECS direct debit and PayTo",
     "Your own Stripe account",
-    "Connect Xero directly. Export for Xero, QuickBooks or MYOB—QuickBooks and MYOB are export-only.",
+    "Connect Xero directly. Export for Xero, QuickBooks or MYOB. QuickBooks and MYOB are export-only.",
     "Unlimited members",
     "Unlimited owners, managers, staff &amp; coaches",
     "Access control integration",
@@ -522,7 +522,7 @@ async function runContract() {
     "Google",
     "Bring Google marketing leads into Movena.",
     "Kisi",
-    "Access control integration — listed in Kisi’s marketplace.",
+    "Access control integration, listed in Kisi’s marketplace.",
     "https://www.getkisi.com/integrations/movena",
     "https://docs.kisi.io/marketplace/fitness/movena/",
     "Apple Health",
@@ -591,7 +591,7 @@ async function runContract() {
 
   const blogHtml = await (await fetch(`${origin}/blog/`)).text();
   for (const marker of [
-    "Useful notes for people who run gyms—and train in them.",
+    "Useful notes for people who run gyms, and train in them.",
     "Movement and mental health: a practical, pressure-free guide",
     "Strength training for everyday movement",
     "How to fuel for HYROX training and race day",

@@ -5,7 +5,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 
 export const metadata: Metadata = {
-  title: "Page not found — Movena",
+  title: "Page not found | Movena",
   robots: {
     index: false,
     follow: false,

@@ -19,6 +19,9 @@ const allowedSourceHosts = new Set([
   "hbr.org",
   "www.acma.gov.au",
   "www.accc.gov.au",
+  "www.safeworkaustralia.gov.au",
+  "www.nccih.nih.gov",
+  "www.cochrane.org",
 ]);
 
 test("the blog publishes distinct, static member and owner articles", () => {
@@ -36,10 +39,12 @@ test("the blog publishes distinct, static member and owner articles", () => {
       "from-dashboards-to-conversations",
       "why-gyms-should-prioritise-a-sales-agent",
       "late-cancellation-and-no-show-fees",
+      "choose-your-spot-reformer-floor-plans",
+      "yoga-stillness-and-flexibility",
     ],
   );
 
-  assert.equal(new Set(blogPosts.map((post) => post.slug)).size, 11);
+  assert.equal(new Set(blogPosts.map((post) => post.slug)).size, 13);
   assert.equal(blogPostBySlug("missing-article"), undefined);
 
   for (const post of blogPosts) {
@@ -94,6 +99,15 @@ test("the attendance fees article stays fair and makes no promises", () => {
   assert.match(article, /isn’t legal advice/);
   assert.match(article, /doesn’t stop a member booking or coming in/);
   assert.doesNotMatch(article, /guarantee|extra revenue|new revenue|\d+%|credits?\b/i);
+});
+
+test("the floor plan article promises choosing a spot on the web only", () => {
+  const article = JSON.stringify(blogPostBySlug("choose-your-spot-reformer-floor-plans"));
+
+  assert.match(article, /choose their spot when they book on the web/);
+  assert.match(article, /A booking made another way gets the first available spot/);
+  assert.match(article, /If your waitlist rules move someone in/);
+  assert.doesNotMatch(article, /phone|in the app|guarantee|\d+%|credits?\b/i);
 });
 
 test("owner articles keep product and supplier boundaries explicit", () => {

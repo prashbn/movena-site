@@ -26,9 +26,9 @@ const expectedComparisonRows = [
   ["Check-in & waivers", "Included", "Included", "Included"],
   ["Reporting", "Included", "Included", "Included"],
   ["Native Retail / Shop", "Included", "Included", "Included"],
-  ["Multi-location management", "—", "Included", "Included"],
-  ["Enterprise onboarding/support", "—", "—", "Tailored"],
-  ["Advanced analytics and cohort analysis", "—", "—", "Coming soon"],
+  ["Multi-location management", "Not included", "Included", "Included"],
+  ["Enterprise onboarding/support", "Not included", "Not included", "Tailored"],
+  ["Advanced analytics and cohort analysis", "Not included", "Not included", "Coming soon"],
 ] as const;
 
 test("locked package prices and comparison allocation remain exact", () => {
@@ -196,7 +196,7 @@ test("pricing explains Australian payments and accounting export boundaries", ()
   assert.match(components, /Your own Stripe account/);
   assert.match(
     components,
-    /Connect Xero directly\. Export for Xero, QuickBooks or MYOB—QuickBooks and MYOB are export-only\./,
+    /Connect Xero directly\. Export for Xero, QuickBooks or MYOB\. QuickBooks and MYOB are export-only\./,
   );
 });
 
@@ -263,7 +263,7 @@ test("the public integrations surface remains exact and conservative", () => {
     },
     {
       name: "Kisi",
-      description: "Access control integration — listed in Kisi’s marketplace.",
+      description: "Access control integration, listed in Kisi’s marketplace.",
       href: "/integrations/kisi/",
       mark: {
         kind: "image",

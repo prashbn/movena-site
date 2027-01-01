@@ -30,7 +30,7 @@ export type BlogPost = {
   readingTime: string;
   image: string;
   imageAlt: string;
-  imageFit?: "cover" | "contain";
+  imageFit?: "cover" | "cover-top" | "contain";
   introduction: readonly string[];
   sections: readonly BlogSection[];
   safetyNote: string;
@@ -117,8 +117,9 @@ export const blogPosts = [
     published: "2026-08-31",
     publishedLabel: "31 August 2026",
     readingTime: "7 minute read",
-    image: "/assets/photos/coaching-1254w.jpg",
-    imageAlt: "A coach guiding a gym member through a strength exercise",
+    image: "/article-photos/strength-coaching-1600.jpg",
+    imageAlt: "A coach taking notes while a member holds a barbell at the shoulders",
+    imageFit: "cover-top",
     introduction: [
       "Useful strength is not limited to a barbell total. It is the capacity to get up from a chair, carry awkward bags, climb stairs, lift something from the floor and keep doing the activities you enjoy.",
       "Strength training uses resistance from body weight, bands, machines or free weights. The best starting method is the one you can perform safely, control and repeat consistently.",
@@ -235,7 +236,7 @@ export const blogPosts = [
       {
         heading: "After training and racing",
         paragraphs: [
-          "Begin recovery with a normal meal or snack that contains carbohydrate, protein and fluid. The goal is to restore energy, support adaptation and make the next meal easy—not to find a magical thirty-minute window.",
+          "Begin recovery with a normal meal or snack that contains carbohydrate, protein and fluid. The goal is to restore energy, support adaptation and make the next meal easy, not to find a magical thirty-minute window.",
           "Supplements are optional, not the foundation. The AIS recommends a food-first approach and notes that supplement decisions should be made carefully. Athletes subject to anti-doping rules should be especially cautious and seek qualified advice.",
         ],
       },
@@ -294,7 +295,7 @@ export const blogPosts = [
       {
         heading: "Keep the door system authoritative",
         paragraphs: [
-          "Kisi remains authoritative for doors, hardware, opening schedules and physical access restrictions. Movena supplies the membership and booking eligibility—it does not directly operate an electronic strike, turnstile or maglock.",
+          "Kisi remains authoritative for doors, hardware, opening schedules and physical access restrictions. Movena supplies the membership and booking eligibility. It does not directly operate an electronic strike, turnstile or maglock.",
           "That separation is useful. A membership change can flow into access without your team maintaining another list, while door behaviour remains inside the system designed to manage it.",
         ],
       },
@@ -349,9 +350,9 @@ export const blogPosts = [
     modified: "2026-12-31",
     publishedLabel: "2 September 2026",
     readingTime: "7 minute read",
-    image: "/assets/photos/front-desk-1000.jpg",
-    imageAlt:
-      "A staff member using a tablet while speaking with a member at a gym front desk",
+    image: "/article-photos/gym-team-member-1600.jpg",
+    imageAlt: "A smiling gym team member standing on the gym floor with arms folded",
+    imageFit: "cover-top",
     introduction: [
       "Changing gym software is not mainly a file-format problem. It is an operating change involving membership rules, future payments, staff habits and the records members expect you to retain.",
       "Every platform exports data differently. The safest approach is to agree the scope, inspect the real export and rehearse the transition before choosing a final cutover date.",
@@ -495,9 +496,9 @@ export const blogPosts = [
     modified: "2026-12-31",
     publishedLabel: "2 September 2026",
     readingTime: "5 minute read",
-    image: "/assets/photos/after-session-1800.jpg",
-    imageAlt:
-      "Three gym members sitting together and talking after a training session",
+    image: "/article-photos/packing-up-1600.jpg",
+    imageAlt: "A member checking a phone beside a gym bag and treadmills",
+    imageFit: "cover-top",
     introduction: [
       "Cancellation is often the first clear administrative event, but it may not be the first sign that a member’s routine has changed.",
       "Attendance can make that change visible sooner without claiming to explain why it happened.",
@@ -532,7 +533,7 @@ export const blogPosts = [
         heading: "Look for operating patterns",
         paragraphs: [
           "Individual conversations matter, but the list can also reveal recurring friction: a timetable change, an overcrowded class, a program gap or a payment issue. Review themes without exposing personal notes more broadly than necessary.",
-          "Retention work is strongest when the signal leads back to a change your team can make—not simply a larger volume of messages.",
+          "Retention work is strongest when the signal leads back to a change your team can make, not simply a larger volume of messages.",
         ],
       },
     ],
@@ -606,7 +607,7 @@ export const blogPosts = [
         ],
       },
       {
-        heading: "How do we arrive—and how do we leave?",
+        heading: "How do we arrive, and how do we leave?",
         paragraphs: [
           "Ask what the supplier will import, what your team must clean up, how the cutover is verified and how long the old system should remain available. Then ask for the export path before you sign.",
         ],
@@ -622,7 +623,7 @@ export const blogPosts = [
       "General information only. Verify current pricing, contract terms, integrations and product availability with each supplier. Requirements differ between fitness businesses and jurisdictions.",
     sources: [
       {
-        label: "Movena platform — gym CRM and lead management",
+        label: "Movena platform: gym CRM and lead management",
         publisher: "Movena",
         url: "https://movena.com.au/platform/",
       },
@@ -655,8 +656,9 @@ export const blogPosts = [
     modified: "2026-12-31",
     publishedLabel: "2 October 2026",
     readingTime: "4 minute read",
-    image: "/assets/photos/hero-group-1000.jpg",
-    imageAlt: "Members talking together on the gym floor after a session",
+    image: "/article-photos/member-on-phone-1600.jpg",
+    imageAlt: "A woman using her phone on the gym floor",
+    imageFit: "cover-top",
     introduction: [
       "Running a gym means making decisions all day. What is happening with bookings? Which sessions need attention? What does the team need to know?",
       "Until now, finding the answer usually meant opening a dashboard, choosing a report and working through filters. Movena gives you another way.",
@@ -739,9 +741,9 @@ export const blogPosts = [
     modified: "2026-12-30",
     publishedLabel: "25 December 2026",
     readingTime: "5 minute read",
-    image: "/assets/photos/front-desk-1000.jpg",
-    imageAlt:
-      "A gym team member at the front desk speaking with someone about joining",
+    image: "/article-photos/bench-chat-1600.jpg",
+    imageAlt: "A gym team member talking with someone across a bench in the gym",
+    imageFit: "cover-top",
     introduction: [
       "It’s 6:10 pm. Your coaches are on the floor and the front desk is checking in a full class. Someone messages to ask what a membership costs and whether beginners are welcome. By the time anyone sees it, they may have booked a visit somewhere else.",
       "A sales agent closes that gap. Here, that means software that answers new enquiries using information your gym has approved, helps people arrange a visit and brings in your team when a person is needed. It works beside your team. It doesn’t replace them.",
@@ -842,9 +844,9 @@ export const blogPosts = [
     published: "2026-12-30",
     publishedLabel: "30 December 2026",
     readingTime: "4 minute read",
-    image: "/assets/photos/yoga-class-1600.jpg",
-    imageAlt:
-      "A yoga class in session, with members holding a standing pose on their mats",
+    image: "/article-photos/coach-studio-1600.jpg",
+    imageAlt: "A coach in a dark T-shirt standing with his hands on his hips",
+    imageFit: "cover-top",
     introduction: [
       "It’s 5:55 am. The 6 am class is full, with three people on the waitlist. Nine people walk in. Three spots stay empty, and the three who wanted them are still at home.",
       "A late cancellation fee or a no-show fee gives members a reason to cancel while someone else can still take the spot. It works best when you rarely have to charge it.",
@@ -929,6 +931,209 @@ export const blogPosts = [
         label: "The Movena platform",
         publisher: "Movena",
         url: "https://movena.com.au/platform/",
+      },
+    ],
+  },
+  {
+    slug: "choose-your-spot-reformer-floor-plans",
+    category: "Operations",
+    title: "The race for the favourite reformer, and how to end it",
+    description: "Regulars arrive early to claim a machine and newcomers get what’s left. How choosing a spot at booking helps reformer and spin studios, and how to start.",
+    excerpt: "Members shouldn’t have to arrive early to get the spot they like. Let them choose it when they book.",
+    published: "2027-01-01",
+    publishedLabel: "1 January 2027",
+    readingTime: "4 minute read",
+    image: "/home-pilates/class-1600.jpg",
+    imageAlt: "A group Pilates class on reformers in a studio with windows along one wall",
+    introduction: [
+      "The reformer class starts at 6 am. By 5:45 there’s a line at the door. Nobody is early for the warm-up. They want the reformer by the window, and whoever walks in first gets it.",
+      "It looks harmless, and some of it is. But in a race for places, the member who has been coming for years beats the one trying your studio for the first time. Let people choose their spot when they book, and it’s settled before anyone leaves home.",
+    ],
+    sections: [
+      {
+        heading: "The scramble costs more than a few minutes",
+        paragraphs: [
+          "Think about it from the new member’s side. They arrive on time, and every machine they’d have picked has a towel on it. They end up in the front row, where everyone can watch them learn. That’s a hard way to start.",
+          "Your coach pays for it too. The minutes before class are for greeting people, asking about a sore shoulder and setting springs. They shouldn’t go on settling who was there first.",
+        ],
+      },
+      {
+        heading: "People have good reasons for a favourite",
+        paragraphs: [
+          "One member wants to be near the coach. Another wants the back row. Someone else needs the end machine because it’s easier to get on and off. When they can choose, they know it’s sorted before they arrive.",
+          "It’s fairer as well. The window goes to the person who booked it, not the person who lives closest.",
+        ],
+      },
+      {
+        heading: "Draw the room the way members see it",
+        paragraphs: [
+          "A floor plan doesn’t need to be an architect’s drawing. It needs to be a map a member recognises from the doorway.",
+        ],
+        bullets: [
+          "Start with where the instructor stands, then add the rows.",
+          "Mark the entrance, so people can tell which side is which.",
+          "Keep the gaps and the aisle in.",
+          "Put each spot’s code on the machine itself, so R04 on the screen is R04 in the room.",
+          "Ask a coach and a member to find their usual spot. If they hesitate, change the plan.",
+        ],
+      },
+      {
+        heading: "Not every class needs every machine",
+        paragraphs: [
+          "A beginners’ class may run better with eight reformers than fourteen. A mixed class might use all the reformers and only two of the bikes.",
+          "Decide which machines a class uses before you open bookings, and let the number of places follow. Nobody should book a spot you never meant to offer.",
+        ],
+      },
+      {
+        heading: "Plan for the machine that breaks",
+        paragraphs: [
+          "Sooner or later a spring goes or a pedal comes loose. Safe Work Australia’s model code says damaged equipment that poses a risk should be withdrawn from service until the risk is controlled. So the machine is out, and someone has already booked it.",
+          "Tell that person early. Offer another machine of the same type if one is free. If there isn’t one, cancel their booking without a fee. A message the night before is kinder than an apology at the door.",
+        ],
+      },
+      {
+        heading: "Where your team still matters",
+        paragraphs: [
+          "A map can’t see that someone is nervous or coming back from an injury. A coach should still feel free to suggest a different machine on the day.",
+        ],
+      },
+      {
+        heading: "Start with one room",
+        paragraphs: [
+          "You don’t need to map every room at once.",
+        ],
+        bullets: [
+          "Choose the room where people already arrive early to claim a place.",
+          "Tell members the date it starts, and show them how to choose.",
+          "Stop saving spots on the side. One exception and the race is back.",
+          "After a month, ask your coaches whether the start of class is calmer. Ask new members how their first visit felt.",
+        ],
+      },
+      {
+        heading: "How it works in Movena",
+        paragraphs: [
+          "An owner or manager lays out the room once, in rows or by dragging each spot into place. Use reformers, bikes, mats, rowers or your own spot types. Add the plan to a class or private lesson and choose which machines it uses. The number of places follows.",
+          "Members choose their spot when they book on the web. They see which spots are taken, but not who has them. A booking made another way gets the first available spot. Your team can see who’s where.",
+          "When a booking is cancelled, its spot opens up again. If your waitlist rules move someone in, they get that spot. When you mark a machine out for repair, Movena shows the bookings it affects. Your team can choose another spot of the same type, or cancel without a fee if none is free. Movena emails those members.",
+        ],
+      },
+    ],
+    safetyNote: "General information only. Follow the manufacturer’s instructions for your equipment, and check the work health and safety rules in your state or territory.",
+    sources: [
+      {
+        label: "Managing the risks of plant in the workplace, model Code of Practice",
+        publisher: "Safe Work Australia",
+        url: "https://www.safeworkaustralia.gov.au/doc/model-code-practice-managing-risks-plant-workplace",
+      },
+      {
+        label: "The Movena platform",
+        publisher: "Movena",
+        url: "https://movena.com.au/platform/",
+      },
+    ],
+  },
+  {
+    slug: "yoga-stillness-and-flexibility",
+    category: "Wellbeing",
+    title: "Be still, stay flexible: yoga for the years ahead",
+    description:
+      "How yoga makes room for stillness, why flexibility and balance matter as we get older, how to start later in life, and a few ideas for yoga studios.",
+    excerpt:
+      "Most of the day asks us to hurry. A yoga class asks for the opposite, and it can help you keep moving well as you get older.",
+    published: "2027-01-01",
+    publishedLabel: "1 January 2027",
+    readingTime: "3 minute read",
+    image: "/article-photos/yoga-friends-1600.jpg",
+    imageAlt: "Four friends laughing together in a studio, two holding yoga mats",
+    imageFit: "cover-top",
+    introduction: [
+      "Most of the day asks us to hurry. A yoga class asks for the opposite: put the phone away, breathe, and pay attention to one thing at a time.",
+      "That quiet is a good reason to go. Looking after how you move as you get older is another.",
+    ],
+    sections: [
+      {
+        heading: "Stillness is something you practise",
+        paragraphs: [
+          "Mindfulness means paying attention to the present moment without judging it. In yoga, that might be the feel of your feet on the mat or the sound of your breath.",
+          "Your mind will wander. Noticing that and coming back is the practice.",
+          "Research suggests yoga can help with stress and sleep. It isn’t a cure, and it doesn’t replace care from a doctor or psychologist.",
+        ],
+      },
+      {
+        heading: "Try two quiet minutes",
+        paragraphs: [],
+        bullets: [
+          "Sit comfortably, on a chair or the floor.",
+          "Breathe normally and notice each breath.",
+          "When your mind wanders, come back to the next breath.",
+          "Stop if it doesn’t feel good. Mindfulness doesn’t suit everyone.",
+        ],
+      },
+      {
+        heading: "Why flexibility matters as we get older",
+        paragraphs: [
+          "Think about putting on your socks, reaching a high shelf or looking over your shoulder when you reverse the car. Each one needs joints that move comfortably.",
+          "Gentle stretching and bending can help you move more easily. Healthdirect suggests that older adults stretch twice a week, after a light warm-up.",
+        ],
+      },
+      {
+        heading: "Flexibility works best with balance and strength",
+        paragraphs: [
+          "Stretching alone hasn’t been shown to prevent falls. Exercise that trains balance and everyday movements has: in a large review, it cut the rate of falls by about a quarter.",
+          "Yoga can help older adults with balance. Keep some strength work in your week too.",
+        ],
+      },
+      {
+        heading: "Starting later in life",
+        paragraphs: [],
+        bullets: [
+          "Choose a beginner or gentle class, and tell the teacher about injuries or balance problems.",
+          "Use a chair, wall or blocks whenever they help.",
+          "Leave headstands, shoulder stands and forceful breathing out while you’re learning.",
+          "Ease off if something hurts.",
+        ],
+      },
+      {
+        heading: "For yoga studios: make room for stillness",
+        paragraphs: [],
+        bullets: [
+          "Protect the quiet. Ask for phones away, and leave time between classes so nobody is rushed in or out.",
+          "Say who the class is for. “Gentle, chairs available” tells a nervous beginner more than a style name.",
+          "Put props out for everyone. Then nobody has to ask for help.",
+          "Ask about injuries before class, in private.",
+          "Notice who has gone quiet. If a regular stops coming, a friendly message may be all they need.",
+        ],
+      },
+      {
+        heading: "Start small",
+        paragraphs: [
+          "You don’t need to touch your toes to begin. Find a class that feels welcoming, go at your own pace and come back next week.",
+        ],
+      },
+    ],
+    safetyNote:
+      "General information only, not medical advice. If you’re pregnant, have a health condition, have had a fall or are new to exercise, talk to your doctor before you start.",
+    sources: [
+      { label: "Mindfulness", publisher: "Healthdirect Australia", url: "https://www.healthdirect.gov.au/mindfulness" },
+      {
+        label: "Physical activity guidelines for older adults",
+        publisher: "Healthdirect Australia",
+        url: "https://www.healthdirect.gov.au/physical-activity-guidelines-for-older-adults",
+      },
+      {
+        label: "Yoga: effectiveness and safety",
+        publisher: "US National Center for Complementary and Integrative Health",
+        url: "https://www.nccih.nih.gov/health/yoga-effectiveness-and-safety",
+      },
+      {
+        label: "Meditation and mindfulness: effectiveness and safety",
+        publisher: "US National Center for Complementary and Integrative Health",
+        url: "https://www.nccih.nih.gov/health/meditation-and-mindfulness-effectiveness-and-safety",
+      },
+      {
+        label: "Exercise for preventing falls in older people living in the community",
+        publisher: "Cochrane",
+        url: "https://www.cochrane.org/evidence/CD012424_exercise-preventing-falls-older-people-living-community",
       },
     ],
   },

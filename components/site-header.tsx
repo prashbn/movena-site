@@ -42,7 +42,7 @@ function Logo() {
     <Link
       href="/"
       className="logomark site-logo site-header__logo"
-      aria-label="Movena™ — Move for a better you."
+      aria-label="Movena™. Move for a better you."
     >
       <span className="site-logo__wordmark">
         <BrandLockup priority />

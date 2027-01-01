@@ -5,7 +5,7 @@ import {
 } from "./contact-schema.ts";
 
 export const contactSuccessMessage =
-  "Thanks — we’ve received your enquiry. We’ll be in touch soon.";
+  "Thanks, we’ve received your enquiry. We’ll be in touch soon.";
 export const contactErrorMessage =
   "We couldn’t send your enquiry right now. Please try again.";
 

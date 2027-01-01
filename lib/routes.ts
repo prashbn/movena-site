@@ -4,7 +4,7 @@ export const legacyRoutes = [
   {
     path: "/",
     source: "index.html",
-    title: "Gym CRM and management software Australia — Movena",
+    title: "Gym CRM and management software Australia | Movena",
     description:
       "Australian gym CRM and management software with agentic workflows for leads. Manage memberships, bookings and payments. Ask ChatGPT or Claude about your gym.",
     socialDescription:
@@ -14,7 +14,7 @@ export const legacyRoutes = [
   {
     path: "/platform/",
     source: "platform/index.html",
-    title: "Gym CRM, bookings and memberships — Movena",
+    title: "Gym CRM, bookings and memberships | Movena",
     description:
       "Explore agentic workflows for gym leads, from the first reply to a booked consultation. Manage memberships, payments, class timetables and workouts in Movena.",
     socialDescription:
@@ -24,7 +24,7 @@ export const legacyRoutes = [
   {
     path: "/members/",
     source: "members/index.html",
-    title: "For members — Movena",
+    title: "For members | Movena",
     description:
       "Book your next class, follow your coach’s program and see your progress build. Your gym, training and progress in the Movena member app.",
     socialDescription:
@@ -34,15 +34,15 @@ export const legacyRoutes = [
   {
     path: "/help/",
     source: "help/index.html",
-    title: "Help & Support — Movena",
+    title: "Help & Support | Movena",
     description:
-      "Get help with the Movena member app — contact details, account access, bookings, billing, messaging and health data.",
+      "Get help with the Movena member app: contact details, account access, bookings, billing, messaging and health data.",
     kind: "document",
   },
   {
     path: "/help/ai-assistants/",
     source: "help/ai-assistants/index.html",
-    title: "Connect Movena to ChatGPT and Claude — Movena Help",
+    title: "Connect Movena to ChatGPT and Claude | Movena Help",
     description:
       "Find Movena in Claude’s connector directory or connect ChatGPT. Choose what to share with each assistant, check permissions and disconnect at any time.",
     kind: "document",
@@ -50,7 +50,7 @@ export const legacyRoutes = [
   {
     path: "/integrations/kisi/",
     source: "integrations/kisi/index.html",
-    title: "Movena + Kisi — access control for 24/7 and unstaffed gyms",
+    title: "Movena + Kisi: access control for 24/7 and unstaffed gyms",
     description:
       "Connect Movena to Kisi for staffed, 24/7 and unstaffed gyms. Eligible, enrolled members receive access as memberships and bookings change, while Kisi keeps managing the doors and hardware.",
     kind: "document",
@@ -58,17 +58,17 @@ export const legacyRoutes = [
   {
     path: "/legal/privacy/",
     source: "legal/privacy/index.html",
-    title: "Privacy Policy — Movena",
+    title: "Privacy Policy | Movena",
     description:
-      "Movena privacy policy — what the member apps and platform collect, how it is used, who it is shared with, and your choices.",
+      "Movena privacy policy: what the member apps and platform collect, how it is used, who it is shared with, and your choices.",
     kind: "document",
   },
   {
     path: "/legal/terms/",
     source: "legal/terms/index.html",
-    title: "Terms of Service — Movena",
+    title: "Terms of Service | Movena",
     description:
-      "Movena terms of service — how the member apps and platform may be used, your gym's role, payments, health features and Australian consumer rights.",
+      "Movena terms of service: how the member apps and platform may be used, your gym's role, payments, health features and Australian consumer rights.",
     kind: "document",
   },
 ] as const;
@@ -76,63 +76,63 @@ export const legacyRoutes = [
 export const commercialRoutes = [
   {
     path: "/gym-crm/",
-    title: "Gym CRM Australia | Agentic workflows for leads — Movena",
+    title: "Gym CRM Australia | Agentic workflows for leads | Movena",
     description:
       "Movena’s gym CRM uses agentic workflows for lead follow-up. Answer enquiries, book consultations and hand questions to your team when there’s no approved answer.",
     kind: "marketing",
   },
   {
     path: "/multi-location-gym-management/",
-    title: "Multi-location gym management software — Movena",
+    title: "Multi-location gym management software | Movena",
     description:
       "Manage members, billing, classes and your team across locations in one Movena account. Give managers a local view and keep the whole gym business in sight.",
     kind: "marketing",
   },
   {
     path: "/businesses/",
-    title: "Gym and studio software — Who Movena is for",
+    title: "Gym and studio software | Who Movena is for",
     description:
       "See how gyms, studios and personal trainers use Movena for class bookings, TV workouts, assessments, memberships and optional Kisi access.",
     kind: "marketing",
   },
   {
     path: "/pricing/",
-    title: "Gym software pricing with unlimited members — Movena",
+    title: "Gym software pricing with unlimited members | Movena",
     description:
       "Simple location-based Movena pricing with unlimited members and team users on every plan.",
     kind: "marketing",
   },
   {
     path: "/integrations/",
-    title: "Integrations — Movena",
+    title: "Integrations | Movena",
     description:
       "Connect Stripe, Xero and Kisi. Find Movena in Claude’s connector directory or connect ChatGPT for read-only answers about bookings, leads and check-ins.",
     kind: "marketing",
   },
   {
     path: "/app/",
-    title: "Movena member app — Movena",
+    title: "Movena member app | Movena",
     description:
       "Native Movena apps for iPhone and Android. Book classes, follow your program, track progress and shop for merchandise to collect at your gym.",
     kind: "marketing",
   },
   {
     path: "/contact/",
-    title: "Talk to Movena — Movena",
+    title: "Talk to Movena | Movena",
     description:
       "Tell Movena about your gym, locations and the platform capabilities you are interested in.",
     kind: "marketing",
   },
   {
     path: "/blog/",
-    title: "Movena Blog — Gym operations, training and performance",
+    title: "Movena Blog | Gym operations, training and performance",
     description:
       "Practical, carefully sourced articles about gym operations, payments, retention, training, wellbeing and performance from Movena.",
     kind: "marketing",
   },
   {
     path: "/faq/",
-    title: "Frequently asked questions — Movena",
+    title: "Frequently asked questions | Movena",
     description:
       "Learn how to import members from a CSV file, take payments, run class workouts and manage access. Find answers about contracts, the member app and your data.",
     kind: "marketing",

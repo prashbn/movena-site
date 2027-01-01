@@ -1,0 +1,58 @@
+/* One vertical rhythm for the whole site. Loaded last.
+   Every section uses --section-gap (64px on a computer, 40px on a phone), so
+   two neighbours never add up to more than twice that. Change it here, not per page. */
+.site-shell {
+  --section-gap: clamp(2.5rem, 4.5vw, 4rem);
+  --block-gap: clamp(2rem, 3.5vw, 3rem);
+}
+
+/* Platform, Members, Gym CRM and Multi-location. */
+.marketing-page main > section { padding-top: var(--section-gap); }
+.marketing-page main .wrap-band { margin-top: var(--section-gap) !important; }
+.marketing-page main .band,
+.marketing-page main .platform-proof,
+.marketing-page main .platform-website-journey {
+  margin-top: var(--section-gap);
+  padding-block: var(--section-gap);
+}
+/* Two tinted sections in a row need no white strip between them. */
+.marketing-page main .platform-proof + .band,
+.platform-page:not(.feature-page) main .platform-proof { margin-top: 0; }
+.marketing-page main .feature-questions,
+.marketing-page main .members-owner-cta,
+.marketing-page main .close-cta { padding-block: var(--section-gap); }
+.marketing-page .platform-floor-plans,
+.marketing-page .platform-proof__feature,
+.site-shell .platform-proof__demos { margin-top: var(--block-gap); }
+
+/* Pricing, Integrations, Who it's for, FAQ, Blog, Contact and the app page. */
+.commercial-page main > .commercial-section,
+.commercial-page main > .commercial-cta,
+.commercial-page main > .pricing-operations,
+.commercial-page main > .integrations-journey,
+.commercial-page main > .ai-connections,
+.commercial-page main > .businesses-types,
+.commercial-page main > .businesses-disciplines,
+.commercial-page main > .businesses-cta,
+.commercial-page main > .faq-index,
+.commercial-page main > .faq-contact,
+.commercial-page main > .blog-editorial { padding-block: var(--section-gap); }
+.commercial-page main > .comparison-section { padding-top: 0; }
+.commercial-page main > .ai-connections { margin-bottom: 0; }
+.commercial-page main > .integrations-partner,
+.commercial-page main > .integrations-section,
+.commercial-page main > .blog-index,
+.commercial-page main > .contact-hero,
+.commercial-page main > .member-app-page,
+.commercial-page main > .faq-hero { padding-bottom: var(--section-gap); }
+.commercial-page main > .member-app-page,
+.commercial-page main > .faq-hero { padding-top: var(--section-gap); }
+.commercial-page .businesses-section-heading { margin-bottom: var(--block-gap); }
+.commercial-page .member-app-intro { margin-bottom: var(--block-gap); }
+
+.home-page main > .ai-connections { padding-bottom: var(--home-section-gap); }
+
+.site-shell .site-footer { padding-top: var(--section-gap); }
+
+/* Help and legal pages: the line above each heading. */
+.document-page h2 { margin-top: 2.25rem; padding-top: 1.5rem; }

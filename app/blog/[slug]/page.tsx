@@ -35,7 +35,7 @@ export async function generateMetadata({
 
   const metadata = createPageMetadata({
     path: blogPath(post.slug),
-    title: `${post.title} — Movena`,
+    title: `${post.title} | Movena`,
     description: post.description,
   });
 
@@ -147,7 +147,11 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
 
         <figure
           className={`blog-article__media commercial-wrap${
-            post.imageFit === "contain" ? " blog-article__media--contain" : ""
+            post.imageFit === "contain"
+              ? " blog-article__media--contain"
+              : post.imageFit === "cover-top"
+                ? " blog-article__media--top"
+                : ""
           }`}
         >
           <Image

@@ -159,7 +159,7 @@ export function ContactForm() {
         setStatus("success");
         setStatusMessage(
           apiMessage(body) ||
-            "Thanks — we’ve received your enquiry. We’ll be in touch soon.",
+            "Thanks, we’ve received your enquiry. We’ll be in touch soon.",
         );
         return;
       }

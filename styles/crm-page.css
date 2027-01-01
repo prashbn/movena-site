@@ -1,0 +1,70 @@
+/* Gym CRM. The top follows the homepage: white text over a full-width photo. */
+.crm-hero { padding: 1rem 0 var(--section-gap); }
+.crm-hero__panel {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: min(1440px, calc(100% - clamp(1.5rem, 6vw, 5.4rem)));
+  min-height: clamp(34rem, 45vw, 44rem);
+  margin-inline: auto;
+  overflow: hidden;
+  border-radius: var(--radius-media-premium);
+  background: #080f18;
+  isolation: isolate;
+}
+.crm-hero__photo { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+.crm-hero__panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, rgba(8, 15, 24, 0.95) 0%, rgba(8, 15, 24, 0.82) 38%, rgba(8, 15, 24, 0.05) 72%);
+}
+.crm-hero__copy { width: min(58%, 48rem); padding: clamp(2.5rem, 6vw, 6rem); color: #fff; }
+.crm-hero__eyebrow { margin: 0 0 1.2rem; font-size: 0.82rem; font-weight: 550; }
+.marketing-page .crm-hero h1 { max-width: 13ch; margin: 0; color: #fff; font-size: clamp(2.6rem, 4.6vw, 4.3rem); line-height: 1; letter-spacing: -0.055em; }
+.crm-hero__lede { max-width: 39ch; margin: 1.4rem 0 0; color: rgba(255, 255, 255, 0.9); font-size: clamp(1.08rem, 1.35vw, 1.3rem); font-weight: 500; line-height: 1.5; }
+.crm-hero .hero-ctas { margin-top: 1.75rem; }
+.marketing-page .crm-hero .btn-ghost { border-color: rgba(255, 255, 255, 0.42); background: transparent; color: #fff; }
+.marketing-page .crm-hero .btn-ghost:hover { border-color: rgba(255, 255, 255, 0.76); background: rgba(255, 255, 255, 0.1); }
+@media (max-width: 900px) {
+  .crm-hero__panel { align-items: flex-end; min-height: 44rem; }
+  .crm-hero__photo { height: 56%; object-position: 76% top; }
+  .crm-hero__panel::before { background: linear-gradient(0deg, #080f18 44%, rgba(8, 15, 24, 0.5) 62%, transparent 84%); }
+  .crm-hero__copy { width: 100%; padding: 2rem 1.5rem; }
+}
+
+/* The moving lead demo, shared with the homepage. */
+.crm-demo-note { max-width: 62ch; margin: 1.5rem 0 0; color: var(--ink-2); font-size: 1rem; line-height: 1.6; }
+
+.marketing-page .crm-sources { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1rem; margin: var(--block-gap) 0 0; padding: 0; list-style: none; }
+.crm-sources li { display: grid; justify-items: center; align-content: start; gap: 0.9rem; font-size: 0.98rem; font-weight: 600; line-height: 1.35; text-align: center; }
+.crm-sources span { display: grid; place-items: center; width: 4.5rem; aspect-ratio: 1; border-radius: 1.3rem; background: #2f54d0; color: #fff; }
+.crm-sources li:nth-child(2) span { background: #7a55d6; }
+.crm-sources li:nth-child(3) span { background: #ffb547; color: #2a1700; }
+.crm-sources li:nth-child(4) span { background: #8fe3d4; color: #07332c; }
+.crm-sources li:nth-child(5) span { background: #1f8f5f; }
+.crm-sources svg { width: 52%; }
+
+.crm-pipeline { margin: var(--block-gap) 0 0; }
+.crm-pipeline__stage { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(0.7rem, 1.6vw, 1.4rem); padding: clamp(1rem, 3vw, 2.6rem); border-radius: 1.75rem; background: #2f54d0; }
+.marketing-page .crm-pipeline h3 { margin: 0 0 0.9rem; color: #fff; font-size: 1.05rem; letter-spacing: -0.01em; }
+.marketing-page .crm-pipeline ul { display: grid; gap: 0.7rem; margin: 0; padding: 0; list-style: none; }
+.crm-pipeline li { display: grid; gap: 0.15rem; padding: 0.95rem 1.05rem; border-radius: 0.95rem; background: var(--block); color: #0b1a4a; font-size: 0.85rem; }
+.crm-pipeline li strong { font-size: 1.05rem; }
+.crm-pipeline li em { justify-self: start; margin-top: 0.45rem; padding: 0.25rem 0.65rem; border-radius: 1rem; background: #0b1a4a; color: #fff; font-size: 0.75rem; font-style: normal; font-weight: 600; }
+.crm-pipeline li.is-due { box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.92); }
+.crm-pipeline__column--new { --block: #d3bcff; }
+.crm-pipeline__column--contacted { --block: #a9d6ff; }
+.crm-pipeline__column--trial { --block: #ffb547; }
+.crm-pipeline__column--joined { --block: #8fe3d4; }
+.crm-pipeline figcaption { margin-top: 0.8rem; color: var(--site-ink-soft); font-size: 0.8rem; }
+@media (max-width: 760px) {
+  .crm-demo-note { padding-inline: 0.55rem; }
+  .marketing-page .crm-sources { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem 1rem; }
+  .crm-sources li:last-child { grid-column: 1 / -1; }
+  .crm-pipeline__stage { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 1.6rem; }
+}
+@media (max-width: 380px) {
+  .crm-hero__panel { min-height: 52rem; }
+}

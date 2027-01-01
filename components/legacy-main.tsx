@@ -11,6 +11,9 @@ import { AiConnections } from "./ai-connections";
 import { PlatformWebsiteJourney } from "./platform-website-journey";
 import { rewriteHomepageForOwners, withoutSectionNumbers } from "@/lib/home-owner-copy";
 import { rewriteMarketingPageCopy } from "@/lib/marketing-page-copy";
+import { addFloorPlans } from "@/lib/platform-floor-plans";
+import { replacePlatformHeroPhoto } from "@/lib/platform-hero-photo";
+import { withoutEmDashes } from "@/lib/plain-punctuation";
 import { shortenPlatformPage } from "@/lib/platform-page-summary";
 
 type LegacyMainProps = {
@@ -21,9 +24,9 @@ type LegacyMainProps = {
 
 export function LegacyMain({ source, ownerHomepage = false, showTrialPromotion = false }: LegacyMainProps) {
   const originalMarkup = readLegacyMainMarkup(source);
-  const markup = source === "index.html" && ownerHomepage
+  const markup = withoutEmDashes(source === "index.html" && ownerHomepage
     ? withoutSectionNumbers(rewriteHomepageForOwners(originalMarkup, showTrialPromotion))
-    : shortenPlatformPage(rewriteMarketingPageCopy(originalMarkup, source), source);
+    : replacePlatformHeroPhoto(addFloorPlans(shortenPlatformPage(rewriteMarketingPageCopy(originalMarkup, source), source), source), source), source);
   if (source === "index.html") {
     // Keep the frozen source; render interactive discovery and real product proof natively.
     const sections = markup.split(/(<section id="(?:members|loop|platform|disciplines|retention)"[^>]*>[\s\S]*?<\/section>)/g);
