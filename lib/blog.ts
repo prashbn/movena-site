@@ -932,6 +932,104 @@ export const blogPosts = [
       },
     ],
   },
+  {
+    slug: "choose-your-spot-reformer-floor-plans",
+    category: "Operations",
+    title: "The race for the favourite reformer, and how to end it",
+    description: "Regulars arrive early to claim a machine and newcomers get what’s left. How choosing a spot at booking helps reformer and spin studios, and how to start.",
+    excerpt: "Members shouldn’t have to arrive early to get the spot they like. Let them choose it when they book.",
+    published: "2027-01-01",
+    publishedLabel: "1 January 2027",
+    readingTime: "4 minute read",
+    image: "/home-pilates/class-1600.jpg",
+    imageAlt: "A group Pilates class on reformers in a studio with windows along one wall",
+    introduction: [
+      "The reformer class starts at 6 am. By 5:45 there’s a line at the door. Nobody is early for the warm-up. They want the reformer by the window, and whoever walks in first gets it.",
+      "It looks harmless, and some of it is. But in a race for places, the member who has been coming for years beats the one trying your studio for the first time. Let people choose their spot when they book, and it’s settled before anyone leaves home.",
+    ],
+    sections: [
+      {
+        heading: "The scramble costs more than a few minutes",
+        paragraphs: [
+          "Think about it from the new member’s side. They arrive on time, and every machine they’d have picked has a towel on it. They end up in the front row, where everyone can watch them learn. That’s a hard way to start.",
+          "Your coach pays for it too. The minutes before class are for greeting people, asking about a sore shoulder and setting springs. They shouldn’t go on settling who was there first.",
+        ],
+      },
+      {
+        heading: "People have good reasons for a favourite",
+        paragraphs: [
+          "One member wants to be near the coach. Another wants the back row. Someone else needs the end machine because it’s easier to get on and off. When they can choose, they know it’s sorted before they arrive.",
+          "It’s fairer as well. The window goes to the person who booked it, not the person who lives closest.",
+        ],
+      },
+      {
+        heading: "Draw the room the way members see it",
+        paragraphs: [
+          "A floor plan doesn’t need to be an architect’s drawing. It needs to be a map a member recognises from the doorway.",
+        ],
+        bullets: [
+          "Start with where the instructor stands, then add the rows.",
+          "Mark the entrance, so people can tell which side is which.",
+          "Keep the gaps and the aisle in.",
+          "Put each spot’s code on the machine itself, so R04 on the screen is R04 in the room.",
+          "Ask a coach and a member to find their usual spot. If they hesitate, change the plan.",
+        ],
+      },
+      {
+        heading: "Not every class needs every machine",
+        paragraphs: [
+          "A beginners’ class may run better with eight reformers than fourteen. A mixed class might use all the reformers and only two of the bikes.",
+          "Decide which machines a class uses before you open bookings, and let the number of places follow. Nobody should book a spot you never meant to offer.",
+        ],
+      },
+      {
+        heading: "Plan for the machine that breaks",
+        paragraphs: [
+          "Sooner or later a spring goes or a pedal comes loose. Safe Work Australia’s model code says damaged equipment that poses a risk should be withdrawn from service until the risk is controlled. So the machine is out, and someone has already booked it.",
+          "Tell that person early. Offer another machine of the same type if one is free. If there isn’t one, cancel their booking without a fee. A message the night before is kinder than an apology at the door.",
+        ],
+      },
+      {
+        heading: "Where your team still matters",
+        paragraphs: [
+          "A map can’t see that someone is nervous or coming back from an injury. A coach should still feel free to suggest a different machine on the day.",
+        ],
+      },
+      {
+        heading: "Start with one room",
+        paragraphs: [
+          "You don’t need to map every room at once.",
+        ],
+        bullets: [
+          "Choose the room where people already arrive early to claim a place.",
+          "Tell members the date it starts, and show them how to choose.",
+          "Stop saving spots on the side. One exception and the race is back.",
+          "After a month, ask your coaches whether the start of class is calmer. Ask new members how their first visit felt.",
+        ],
+      },
+      {
+        heading: "How it works in Movena",
+        paragraphs: [
+          "An owner or manager lays out the room once, in rows or by dragging each spot into place. Use reformers, bikes, mats, rowers or your own spot types. Add the plan to a class or private lesson and choose which machines it uses. The number of places follows.",
+          "Members choose their spot when they book on the web. They see which spots are taken, but not who has them. A booking made another way gets the first available spot. Your team can see who’s where.",
+          "When a booking is cancelled, its spot opens up again. If your waitlist rules move someone in, they get that spot. When you mark a machine out for repair, Movena shows the bookings it affects. Your team can choose another spot of the same type, or cancel without a fee if none is free. Movena emails those members.",
+        ],
+      },
+    ],
+    safetyNote: "General information only. Follow the manufacturer’s instructions for your equipment, and check the work health and safety rules in your state or territory.",
+    sources: [
+      {
+        label: "Managing the risks of plant in the workplace, model Code of Practice",
+        publisher: "Safe Work Australia",
+        url: "https://www.safeworkaustralia.gov.au/doc/model-code-practice-managing-risks-plant-workplace",
+      },
+      {
+        label: "The Movena platform",
+        publisher: "Movena",
+        url: "https://movena.com.au/platform/",
+      },
+    ],
+  },
 ] as const satisfies readonly BlogPost[];
 
 export type BlogSlug = (typeof blogPosts)[number]["slug"];

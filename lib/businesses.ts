@@ -14,8 +14,8 @@ export const businessTypes = [
   {
     name: "Pilates and yoga",
     description:
-      "Keep class capacity, bookings, waitlists, memberships and class packs together. Members can book or cancel from their phone while your team works from one timetable.",
-    capabilities: ["Class capacity", "Memberships and packs", "Member app"],
+      "Lay out your reformers and mats, and let members choose their spot when they book on the web. Keep memberships, class packs and waitlists together.",
+    capabilities: ["Floor plans", "Memberships and packs", "Member app"],
   },
   {
     name: "Boxing and martial arts",

@@ -5,6 +5,7 @@ import test from "node:test";
 import { rewriteHomepageForOwners, withoutSectionNumbers } from "../lib/home-owner-copy.ts";
 import { readLegacyMainMarkup } from "../lib/legacy-content.ts";
 import { rewriteMarketingPageCopy } from "../lib/marketing-page-copy.ts";
+import { addFloorPlans } from "../lib/platform-floor-plans.ts";
 import { platformCards, shortenPlatformPage } from "../lib/platform-page-summary.ts";
 import { crmQuestions } from "../lib/platform-features.ts";
 
@@ -19,6 +20,15 @@ test("Platform keeps a line for every feature and leaves out how it works", () =
   }
   assert.doesNotMatch(page, /four steps|screened|off by default|Email drafts|three steps/i);
   assert.match(page, /The lead workflow is an optional add-on for each location\./);
+});
+
+test("floor plans sit between the timetable and the cards, and promise the web only", () => {
+  const withPlans = addFloorPlans(page, source);
+  const at = withPlans.indexOf("Everyone has a favourite spot.");
+  assert.ok(withPlans.indexOf('class="tt"') < at && at < withPlans.indexOf("<h3>Timetable and bookings</h3>"));
+  assert.match(withPlans, /members choose their spot when they book on the web/);
+  assert.match(withPlans, /\/product-pieces\/class-map\.png/);
+  assert.equal(addFloorPlans("<p>a</p>", "index.html"), "<p>a</p>");
 });
 
 test("the Messaging card is unchanged", () => {
