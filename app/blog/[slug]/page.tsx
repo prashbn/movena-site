@@ -82,6 +82,9 @@ function ArticleBody({ post }: { post: BlogPost }) {
                 ))}
               </ul>
             ) : null}
+            {section.closing?.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
           </section>
         ))}
       </div>

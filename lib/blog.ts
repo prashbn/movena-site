@@ -2,6 +2,8 @@ export type BlogSection = {
   heading: string;
   paragraphs: readonly string[];
   bullets?: readonly string[];
+  /** Shown after the bullets. */
+  closing?: readonly string[];
 };
 
 export type BlogSource = {
@@ -1135,6 +1137,126 @@ export const blogPosts = [
         publisher: "Cochrane",
         url: "https://www.cochrane.org/evidence/CD012424_exercise-preventing-falls-older-people-living-community",
       },
+    ],
+  },
+  {
+    slug: "switching-gym-software",
+    category: "Buying guide",
+    title: "Moving from Mindbody, Glofox or Wodify? Read this before you cancel",
+    description:
+      "Switching gym software in Australia: what to check in your contract, what to ask your current provider, how saved cards move and how to protect the next payment.",
+    excerpt:
+      "What you do before you cancel decides how smooth the move is for your members.",
+    published: "2027-01-01",
+    publishedLabel: "1 January 2027",
+    readingTime: "4 minute read",
+    image: "/article-photos/front-desk-wide-1600.jpg",
+    imageAlt: "A gym team member with a tablet smiling at a member across the front desk",
+    imageFit: "cover-top",
+    introduction: [
+      "You’ve decided to change your gym software. The tempting next step is to cancel the old one and get it over with.",
+      "Wait a week. What you do before you cancel decides how smooth the move is for your members.",
+    ],
+    sections: [
+      {
+        heading: "Check your agreement first",
+        paragraphs: [
+          "Find the contract, not the sales email. Look for:",
+        ],
+        bullets: [
+          "How much notice you need to give, and how.",
+          "The date it ends, and whether it renews by itself.",
+          "Any fee for leaving early.",
+          "How long you can still sign in after it ends.",
+        ],
+        closing: [
+          "Then choose your moving date around those answers.",
+        ],
+      },
+      {
+        heading: "Ask your current provider these five questions",
+        paragraphs: [
+          "Put them in writing:",
+        ],
+        bullets: [
+          "Can we download our full member list ourselves?",
+          "Does it show each member’s plan, price and next payment date?",
+          "Can we download past payments, attendance and signed waivers?",
+          "Can our members’ saved cards be moved, and who has to ask?",
+          "Is there a fee, and how long does each step take?",
+        ],
+        closing: [
+          "Ask whoever you’re with. The answers can depend on your plan and your contract, so don’t rely on what another gym was told.",
+        ],
+      },
+      {
+        heading: "Start with saved payment details",
+        paragraphs: [
+          "This is the part that catches people out. You can’t download your members’ card numbers. They have to move securely from one payment company to another.",
+          "Stripe, for example, can bring in saved cards from a previous payment company. That company has to send them, and Stripe says it can take from a few days to several months. Bank debits may follow different rules, so ask about those separately.",
+          "If members will need to enter their details again, tell them early and give them a simple link.",
+        ],
+      },
+      {
+        heading: "Protect the next payment",
+        paragraphs: [],
+        bullets: [
+          "List every member’s next payment date before you move.",
+          "Agree on the last payment the old system will take and the first one the new system will take.",
+          "Turn off the old payments before you turn on the new ones, so nobody is charged twice.",
+          "Check the first week’s payments by hand.",
+        ],
+      },
+      {
+        heading: "Tell members once, clearly",
+        paragraphs: [
+          "They only need three things: what’s changing, what they need to do and who to ask. Try this:",
+          "“From Monday 1 March, you’ll book classes in a new app. Your membership and price stay the same. Look out for an email with your sign-in link, or ask us at the desk.”",
+        ],
+      },
+      {
+        heading: "What moves to Movena",
+        paragraphs: [
+          "Your members’ names, emails, mobile numbers and locations come in from a CSV file. You see who will be added, and any rows that need fixing, before anything is saved. Nobody gets an email until you send it.",
+          "Plans, balances and past history don’t come in with that file. You assign each member’s plan from your own records, and we can work through your export with you. If you’re hoping to move saved cards, talk to us before you set a date.",
+        ],
+      },
+      {
+        heading: "Is Movena right for you?",
+        paragraphs: [
+          "It’s a good fit if you run a gym or studio in Australia, have one location or several, and want memberships, bookings, payments, programs and enquiries in one place.",
+          "It may not suit you yet if you need:",
+        ],
+        bullets: [
+          "Payroll built in.",
+          "Years of bookings and payments moved across.",
+          "A direct connection to QuickBooks or MYOB. Movena connects directly to Xero, and exports files for the other two.",
+        ],
+      },
+      {
+        heading: "Before you cancel",
+        paragraphs: [],
+        bullets: [
+          "Your member list is in the new system, and the numbers match.",
+          "Every active member has the right plan and price.",
+          "Your records are saved somewhere safe.",
+          "Your team has run a normal day on the new system.",
+        ],
+        closing: [
+          "Now you can cancel.",
+        ],
+      },
+    ],
+    safetyNote:
+      "General information only. Check your own contract, and get advice if you’re unsure. Mindbody, Glofox and Wodify are trade marks of their owners. Movena isn’t connected with them.",
+    sources: [
+      {
+        label: "Importing saved payment details",
+        publisher: "Stripe",
+        url: "https://docs.stripe.com/get-started/data-migrations/pan-import",
+      },
+      { label: "Frequently asked questions", publisher: "Movena", url: "https://movena.com.au/faq/" },
+      { label: "Movena pricing", publisher: "Movena", url: "https://movena.com.au/pricing/" },
     ],
   },
 ] as const satisfies readonly BlogPost[];

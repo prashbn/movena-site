@@ -38,6 +38,7 @@ const routes = [
   "/blog/late-cancellation-and-no-show-fees/",
   "/blog/choose-your-spot-reformer-floor-plans/",
   "/blog/yoga-stillness-and-flexibility/",
+  "/blog/switching-gym-software/",
 ];
 
 const frozenDocumentMarkers = new Map([

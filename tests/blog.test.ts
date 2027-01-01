@@ -41,10 +41,11 @@ test("the blog publishes distinct, static member and owner articles", () => {
       "late-cancellation-and-no-show-fees",
       "choose-your-spot-reformer-floor-plans",
       "yoga-stillness-and-flexibility",
+      "switching-gym-software",
     ],
   );
 
-  assert.equal(new Set(blogPosts.map((post) => post.slug)).size, 13);
+  assert.equal(new Set(blogPosts.map((post) => post.slug)).size, 14);
   assert.equal(blogPostBySlug("missing-article"), undefined);
 
   for (const post of blogPosts) {
@@ -170,4 +171,13 @@ test("blog routes provide static generation, metadata, structured data and respo
   assert.match(css, /\.blog-hero__inner[\s\S]*max-width: 1320px/);
   assert.match(css, /prefers-reduced-motion: reduce/);
   assert.doesNotMatch(indexPage + articlePage, /fetch\s*\(|use client|CMS/i);
+});
+
+test("the switching article names other products without making claims about them", () => {
+  const article = blogPostBySlug("switching-gym-software");
+  assert.ok(article);
+  const named = /Mindbody|Glofox|Wodify/;
+  assert.match(article.title, named);
+  assert.match(article.safetyNote, /trade marks of their owners[.] Movena isn’t connected with them/);
+  assert.doesNotMatch(JSON.stringify([article.introduction, article.sections]), named);
 });
