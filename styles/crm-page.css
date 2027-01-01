@@ -1,6 +1,6 @@
-/* Gym CRM. The top follows the homepage: white text over a full-width photo. */
-.crm-hero { padding: 1rem 0 var(--section-gap); }
-.crm-hero__panel {
+/* The top of Gym CRM and Platform follows the homepage: white text over a full-width photo. */
+.photo-hero { padding: 1rem 0 var(--section-gap); }
+.photo-hero__panel {
   position: relative;
   display: flex;
   align-items: center;
@@ -12,26 +12,26 @@
   background: #080f18;
   isolation: isolate;
 }
-.crm-hero__photo { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
-.crm-hero__panel::before {
+.photo-hero__photo { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+.photo-hero__panel::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
   background: linear-gradient(90deg, rgba(8, 15, 24, 0.95) 0%, rgba(8, 15, 24, 0.82) 38%, rgba(8, 15, 24, 0.05) 72%);
 }
-.crm-hero__copy { width: min(58%, 48rem); padding: clamp(2.5rem, 6vw, 6rem); color: #fff; }
-.crm-hero__eyebrow { margin: 0 0 1.2rem; font-size: 0.82rem; font-weight: 550; }
-.marketing-page .crm-hero h1 { max-width: 13ch; margin: 0; color: #fff; font-size: clamp(2.6rem, 4.6vw, 4.3rem); line-height: 1; letter-spacing: -0.055em; }
-.crm-hero__lede { max-width: 39ch; margin: 1.4rem 0 0; color: rgba(255, 255, 255, 0.9); font-size: clamp(1.08rem, 1.35vw, 1.3rem); font-weight: 500; line-height: 1.5; }
-.crm-hero .hero-ctas { margin-top: 1.75rem; }
-.marketing-page .crm-hero .btn-ghost { border-color: rgba(255, 255, 255, 0.42); background: transparent; color: #fff; }
-.marketing-page .crm-hero .btn-ghost:hover { border-color: rgba(255, 255, 255, 0.76); background: rgba(255, 255, 255, 0.1); }
+.photo-hero__copy { width: min(58%, 48rem); padding: clamp(2.5rem, 6vw, 6rem); color: #fff; }
+.photo-hero__eyebrow { margin: 0 0 1.2rem; font-size: 0.82rem; font-weight: 550; }
+.marketing-page .photo-hero h1 { max-width: 13ch; margin: 0; color: #fff; font-size: clamp(2.6rem, 4.6vw, 4.3rem); line-height: 1; letter-spacing: -0.055em; }
+.photo-hero__lede { max-width: 39ch; margin: 1.4rem 0 0; color: rgba(255, 255, 255, 0.9); font-size: clamp(1.08rem, 1.35vw, 1.3rem); font-weight: 500; line-height: 1.5; }
+.photo-hero .hero-ctas { margin-top: 1.75rem; }
+.marketing-page .photo-hero .btn-ghost { border-color: rgba(255, 255, 255, 0.42); background: transparent; color: #fff; }
+.marketing-page .photo-hero .btn-ghost:hover { border-color: rgba(255, 255, 255, 0.76); background: rgba(255, 255, 255, 0.1); }
 @media (max-width: 900px) {
-  .crm-hero__panel { align-items: flex-end; min-height: 44rem; }
-  .crm-hero__photo { height: 56%; object-position: 76% top; }
-  .crm-hero__panel::before { background: linear-gradient(0deg, #080f18 44%, rgba(8, 15, 24, 0.5) 62%, transparent 84%); }
-  .crm-hero__copy { width: 100%; padding: 2rem 1.5rem; }
+  .photo-hero__panel { align-items: flex-end; min-height: 44rem; }
+  .photo-hero__photo { height: 56%; object-position: 76% top; }
+  .photo-hero__panel::before { background: linear-gradient(0deg, #080f18 44%, rgba(8, 15, 24, 0.5) 62%, transparent 84%); }
+  .photo-hero__copy { width: 100%; padding: 2rem 1.5rem; }
 }
 
 /* The moving lead demo, shared with the homepage. */
@@ -65,6 +65,15 @@
   .crm-sources li:last-child { grid-column: 1 / -1; }
   .crm-pipeline__stage { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 1.6rem; }
 }
+.photo-hero--platform { padding-bottom: 0; }
+/* Two people talking: keep the whole photo on the right, and fade its left edge. */
+@media (min-width: 901px) {
+  .photo-hero--platform .photo-hero__photo { left: auto; right: 0; width: 74%; }
+  .photo-hero--platform .photo-hero__panel::before { background: linear-gradient(90deg, #080f18 26%, rgba(8, 15, 24, 0.84) 36%, rgba(8, 15, 24, 0.45) 48%, rgba(8, 15, 24, 0) 64%); }
+  .photo-hero--platform .photo-hero__copy { width: 50%; }
+}
+.marketing-page .hero--below-photo { padding-top: var(--block-gap); }
+.marketing-page .hero--below-photo .frame { margin-top: 0; }
 @media (max-width: 380px) {
-  .crm-hero__panel { min-height: 52rem; }
+  .photo-hero__panel { min-height: 52rem; }
 }

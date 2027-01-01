@@ -7,14 +7,14 @@ import { siteConfig } from "@/lib/site-config";
 // the homepage: white text over a full-width photo.
 export function CrmHero() {
   return (
-    <header className="crm-hero">
-      <div className="crm-hero__panel">
-        <Image className="crm-hero__photo" src="/article-photos/member-phone-wide-2000.jpg" alt="A woman in a gym reading a message on her phone"
+    <header className="photo-hero">
+      <div className="photo-hero__panel">
+        <Image className="photo-hero__photo" src="/article-photos/member-phone-wide-2000.jpg" alt="A woman in a gym reading a message on her phone"
           width={2000} height={1143} priority sizes="(max-width: 1440px) 100vw, 1440px" />
-        <div className="crm-hero__copy">
-          <p className="crm-hero__eyebrow">Gym CRM and lead management</p>
+        <div className="photo-hero__copy">
+          <p className="photo-hero__eyebrow">Gym CRM and lead management</p>
           <h1>It’s 9 pm. <br />Someone wants to join your gym.</h1>
-          <p className="crm-hero__lede">By morning, they may have joined another one. Movena can answer tonight, offer them a time to visit and bring in your team when a person is needed.</p>
+          <p className="photo-hero__lede">By morning, they may have joined another one. Movena can answer tonight, offer them a time to visit and bring in your team when a person is needed.</p>
           <div className="hero-ctas">
             <Link className="btn btn-primary" href={siteConfig.contactHref}>Book a demo</Link>
             <Link className="btn btn-ghost" href="/pricing/">See pricing</Link>
