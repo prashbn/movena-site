@@ -13,3 +13,32 @@
 @media (max-width: 860px) {
   .marketing-page .platform-floor-plans { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* A drawing, not the product: coloured blocks and their statuses. */
+.marketing-page .spot-blocks { min-width: 0; margin: 0; }
+.marketing-page .spot-blocks__stage { padding: clamp(1.2rem, 3.4vw, 2.8rem); border-radius: 1.75rem; background: #2f54d0; }
+.marketing-page .spot-blocks__room {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) 0.35fr repeat(3, minmax(0, 1fr));
+  gap: clamp(0.45rem, 1.2vw, 0.9rem);
+}
+.marketing-page .spot-blocks__room .spot-block:nth-child(6n + 4) { grid-column: 5; }
+.marketing-page .spot-block {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border: 2px solid transparent;
+  border-radius: clamp(0.6rem, 1.4vw, 1.1rem);
+  color: #fff;
+}
+.marketing-page .spot-block svg { width: 52%; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.marketing-page .spot-block--reformer { background: #8fe3d4; }
+.marketing-page .spot-block--bike { background: #d3bcff; }
+.marketing-page .spot-block--taken { opacity: 0.42; color: #0b1a4a; }
+.marketing-page .spot-block--yours { background: #ffb547; color: #2a1700; box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.92); }
+.marketing-page .spot-block--repair { border: 2px dashed rgba(255, 255, 255, 0.75); background: transparent; }
+.marketing-page .spot-blocks__key { display: flex; flex-wrap: wrap; gap: 0.7rem 1.3rem; margin: clamp(1.3rem, 2.6vw, 2rem) 0 0; padding: 0; color: #fff; font-size: 0.88rem; list-style: none; }
+.marketing-page .spot-blocks__key li { display: flex; align-items: center; gap: 0.5rem; }
+.marketing-page .spot-blocks__key .spot-block { width: 1.35rem; border-radius: 0.4rem; box-shadow: none; }
+.marketing-page .spot-blocks figcaption { margin-top: 0.8rem; color: var(--site-ink-soft); font-size: 0.8rem; }
+.marketing-page .spot-blocks__key .spot-block svg { width: 86%; stroke-width: 3; }

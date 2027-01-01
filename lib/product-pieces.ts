@@ -32,8 +32,6 @@ function piecesMarkup(pieces: readonly Piece[], phone = false): string {
   return `<figure class="product-pieces${phone ? " product-pieces--phone" : ""}"><div class="product-pieces__stage"><div class="product-pieces__grid">${images}</div>${device}</div><figcaption>${caption}</figcaption></figure>`;
 }
 
-// The member website's spot picker. Phones get the picker as it looks on a phone.
-export const classMapMarkup = `<figure class="product-pieces"><div class="product-pieces__stage"><picture><source media="(max-width: 640px)" srcset="/product-pieces/class-map-phone.png" width="1098" height="2178"><img class="product-piece" src="/product-pieces/class-map.png" width="1428" height="1332" loading="lazy" decoding="async" alt="A class map with two rows of reformers and a row of spin bikes. Some spots are reserved, one bike is under maintenance and reformer R09 is chosen."></picture></div><figcaption>${caption}</figcaption></figure>`;
 export const overviewPiecesMarkup = piecesMarkup(overview);
 export const financialsPiecesMarkup = piecesMarkup(financials);
 export const programPiecesMarkup = piecesMarkup(program);

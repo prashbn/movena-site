@@ -27,7 +27,9 @@ test("floor plans sit between the timetable and the cards, and promise the web o
   const at = withPlans.indexOf("Everyone has a favourite spot.");
   assert.ok(withPlans.indexOf('class="tt"') < at && at < withPlans.indexOf("<h3>Timetable and bookings</h3>"));
   assert.match(withPlans, /members choose their spot when they book on the web/);
-  assert.match(withPlans, /\/product-pieces\/class-map\.png/);
+  const section = withPlans.slice(at, withPlans.indexOf("<h3>Timetable and bookings</h3>"));
+  assert.doesNotMatch(section, /<img|product-pieces/);
+  assert.match(section, /Illustration · Not a product screen/);
   assert.equal(addFloorPlans("<p>a</p>", "index.html"), "<p>a</p>");
 });
 

@@ -9,7 +9,7 @@ import {
 import { join, relative } from "node:path";
 import test from "node:test";
 
-import { classMapMarkup, financialsPiecesMarkup, overviewPiecesMarkup, programPiecesMarkup, programPiecesWithPhoneMarkup } from "../lib/product-pieces.ts";
+import { financialsPiecesMarkup, overviewPiecesMarkup, programPiecesMarkup, programPiecesWithPhoneMarkup } from "../lib/product-pieces.ts";
 
 function filesUnder(root: string): string[] {
   const results: string[] = [];
@@ -63,8 +63,8 @@ test("Next public assets are an exact, non-destructive copy of legacy assets", (
 });
 
 test("public product pictures are small pieces, never whole screens", () => {
-  const pieces = [classMapMarkup, overviewPiecesMarkup, financialsPiecesMarkup, programPiecesMarkup, programPiecesWithPhoneMarkup].join("");
-  for (const [, src] of pieces.matchAll(/src(?:set)?="([^"]+)"/g)) assert.ok(existsSync(join("public", src)), src);
+  const pieces = [overviewPiecesMarkup, financialsPiecesMarkup, programPiecesMarkup, programPiecesWithPhoneMarkup].join("");
+  for (const [, src] of pieces.matchAll(/src="([^"]+)"/g)) assert.ok(existsSync(join("public", src)), src);
   assert.match(pieces, /From the product · Demonstration data/);
   for (const screen of ["movena-financials.png", "movena-program-builder.png", "movena-exercise-library.png"]) {
     assert.equal(existsSync(join("public/product-screenshots", screen)), false, screen);
