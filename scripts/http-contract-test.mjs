@@ -376,8 +376,8 @@ async function runContract() {
     assert.match(html, /site-shell marketing-page platform-page feature-page/);
     assert.match(html, /href="\/gym-crm\/"/);
     assert.match(html, /href="\/multi-location-gym-management\/"/);
-    assert.match(main, /Illustrative workflow · Not a product screenshot/);
-    const questionCount = path === "/gym-crm/" ? 8 : 6;
+    if (path !== "/gym-crm/") assert.match(main, /Illustrative workflow · Not a product screenshot/);
+    const questionCount = path === "/gym-crm/" ? 4 : 6;
     assert.equal(main.match(/<details\b/g)?.length, questionCount);
     const data = structuredDataFromHtml(html);
     const graph = data.find(entity => entity["@graph"])?.["@graph"];
@@ -393,12 +393,10 @@ async function runContract() {
     assert.ok(data.some(entity => entity["@id"] === "https://movena.com.au/#software"));
     assert.doesNotMatch(main, /payroll|commissions|performance scores|emails sent automatically|on autopilot|never lose a lead|enterprise-grade|white-label|SSO|legally binding/i);
     if (path === "/gym-crm/") {
-      assert.match(main, /<h2 id="crm-follow-up-heading">Agentic workflows for gym leads[.]<\/h2>/);
-      assert.ok(faq.mainEntity.some(item => item.name === "What is an agentic workflow for leads?"));
-      assert.match(main, /approve it before anything is sent/);
-      assert.match(main, /Facebook and Instagram lead ads/);
-      assert.match(main, /Google lead forms/);
-      assert.match(main, /escalates to you/);
+      assert.match(main, /Someone wants to join your gym[.]/);
+      assert.match(main, /Agentic workflows for leads · Optional add-on/);
+      assert.match(main, /Facebook and Instagram ads/);
+      assert.match(main, /Illustration · Not a product screen/);
       assert.match(main, /href="\/legal\/privacy\/"/);
     } else {
       assert.match(main, /Location allowances and reporting capabilities depend on your plan/);

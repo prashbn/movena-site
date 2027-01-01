@@ -228,7 +228,7 @@ function Conversation({ lead }: { lead: Enquiry }) {
   );
 }
 
-export function HomeEnquiryStory() {
+export function HomeEnquiryStory({ crmPage = false }: { crmPage?: boolean }) {
   const { frame, source, select, seek, paused, setPaused, running } = useEnquiryPlayback();
   const lead = enquiries[source];
 
@@ -278,9 +278,10 @@ export function HomeEnquiryStory() {
             <span className="lead-clock mono" aria-hidden="true">0:00 / 0:14</span>
           </div>
         </div>
+        {crmPage && <p className="crm-demo-note">Your lead workflow is only a few clicks away. You choose what goes out automatically and what your team checks first. The lead workflow is an optional add-on for each location.</p>}
         <div className="lead-note">
           <span>Instagram and Messenger are coming soon.</span>
-          <a className="link-arrow" href="/gym-crm/">Explore gym CRM <span aria-hidden="true">→</span></a>
+          {!crmPage && <a className="link-arrow" href="/gym-crm/">Explore gym CRM <span aria-hidden="true">→</span></a>}
           <a href="/legal/privacy/">How we use your information</a>
         </div>
       </div>
