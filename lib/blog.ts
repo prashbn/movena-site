@@ -30,7 +30,7 @@ export type BlogPost = {
   readingTime: string;
   image: string;
   imageAlt: string;
-  imageFit?: "cover" | "contain";
+  imageFit?: "cover" | "cover-top" | "contain";
   introduction: readonly string[];
   sections: readonly BlogSection[];
   safetyNote: string;
@@ -117,8 +117,9 @@ export const blogPosts = [
     published: "2026-08-31",
     publishedLabel: "31 August 2026",
     readingTime: "7 minute read",
-    image: "/assets/photos/coaching-1254w.jpg",
-    imageAlt: "A coach guiding a gym member through a strength exercise",
+    image: "/article-photos/strength-coaching-1600.jpg",
+    imageAlt: "A coach taking notes while a member holds a barbell at the shoulders",
+    imageFit: "cover-top",
     introduction: [
       "Useful strength is not limited to a barbell total. It is the capacity to get up from a chair, carry awkward bags, climb stairs, lift something from the floor and keep doing the activities you enjoy.",
       "Strength training uses resistance from body weight, bands, machines or free weights. The best starting method is the one you can perform safely, control and repeat consistently.",
@@ -349,9 +350,9 @@ export const blogPosts = [
     modified: "2026-12-31",
     publishedLabel: "2 September 2026",
     readingTime: "7 minute read",
-    image: "/assets/photos/front-desk-1000.jpg",
-    imageAlt:
-      "A staff member using a tablet while speaking with a member at a gym front desk",
+    image: "/article-photos/gym-team-member-1600.jpg",
+    imageAlt: "A smiling gym team member standing on the gym floor with arms folded",
+    imageFit: "cover-top",
     introduction: [
       "Changing gym software is not mainly a file-format problem. It is an operating change involving membership rules, future payments, staff habits and the records members expect you to retain.",
       "Every platform exports data differently. The safest approach is to agree the scope, inspect the real export and rehearse the transition before choosing a final cutover date.",
@@ -495,9 +496,9 @@ export const blogPosts = [
     modified: "2026-12-31",
     publishedLabel: "2 September 2026",
     readingTime: "5 minute read",
-    image: "/assets/photos/after-session-1800.jpg",
-    imageAlt:
-      "Three gym members sitting together and talking after a training session",
+    image: "/article-photos/packing-up-1600.jpg",
+    imageAlt: "A member checking a phone beside a gym bag and treadmills",
+    imageFit: "cover-top",
     introduction: [
       "Cancellation is often the first clear administrative event, but it may not be the first sign that a member’s routine has changed.",
       "Attendance can make that change visible sooner without claiming to explain why it happened.",
@@ -655,8 +656,9 @@ export const blogPosts = [
     modified: "2026-12-31",
     publishedLabel: "2 October 2026",
     readingTime: "4 minute read",
-    image: "/assets/photos/hero-group-1000.jpg",
-    imageAlt: "Members talking together on the gym floor after a session",
+    image: "/article-photos/member-on-phone-1600.jpg",
+    imageAlt: "A woman using her phone on the gym floor",
+    imageFit: "cover-top",
     introduction: [
       "Running a gym means making decisions all day. What is happening with bookings? Which sessions need attention? What does the team need to know?",
       "Until now, finding the answer usually meant opening a dashboard, choosing a report and working through filters. Movena gives you another way.",
@@ -842,9 +844,9 @@ export const blogPosts = [
     published: "2026-12-30",
     publishedLabel: "30 December 2026",
     readingTime: "4 minute read",
-    image: "/assets/photos/yoga-class-1600.jpg",
-    imageAlt:
-      "A yoga class in session, with members holding a standing pose on their mats",
+    image: "/article-photos/yoga-friends-1600.jpg",
+    imageAlt: "Four friends laughing together in a studio, two holding yoga mats",
+    imageFit: "cover-top",
     introduction: [
       "It’s 5:55 am. The 6 am class is full, with three people on the waitlist. Nine people walk in. Three spots stay empty, and the three who wanted them are still at home.",
       "A late cancellation fee or a no-show fee gives members a reason to cancel while someone else can still take the spot. It works best when you rarely have to charge it.",

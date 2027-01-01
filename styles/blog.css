@@ -270,6 +270,10 @@
   box-shadow: var(--shadow-media-premium);
 }
 
+.blog-article__media--top img {
+  object-position: center top;
+}
+
 .blog-article__media--contain img {
   object-fit: contain;
   background: var(--site-paper-bright);
