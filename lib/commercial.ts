@@ -58,9 +58,9 @@ export const packageComparisonRows = [
   ["Check-in & waivers", "Included", "Included", "Included"],
   ["Reporting", "Included", "Included", "Included"],
   ["Native Retail / Shop", "Included", "Included", "Included"],
-  ["Multi-location management", "—", "Included", "Included"],
-  ["Enterprise onboarding/support", "—", "—", "Tailored"],
-  ["Advanced analytics and cohort analysis", "—", "—", "Coming soon"],
+  ["Multi-location management", "Not included", "Included", "Included"],
+  ["Enterprise onboarding/support", "Not included", "Not included", "Tailored"],
+  ["Advanced analytics and cohort analysis", "Not included", "Not included", "Coming soon"],
 ] as const;
 
 export const optionalAddOns = [

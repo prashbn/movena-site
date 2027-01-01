@@ -35,7 +35,7 @@ export async function generateMetadata({
 
   const metadata = createPageMetadata({
     path: blogPath(post.slug),
-    title: `${post.title} — Movena`,
+    title: `${post.title} | Movena`,
     description: post.description,
   });
 

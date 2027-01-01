@@ -52,7 +52,7 @@ export const faqItems = [
       },
       {
         type: "paragraph",
-        text: "Payments settle into your own Stripe account—not a Movena account you need to withdraw from. Stripe sets its processing fees and discloses them in your Stripe account. For recurring memberships, Stripe also charges a separate Stripe Billing fee to your connected account. Both Stripe fees are separate from Movena’s platform administration fee.",
+        text: "Payments settle into your own Stripe account, not a Movena account you need to withdraw from. Stripe sets its processing fees and discloses them in your Stripe account. For recurring memberships, Stripe also charges a separate Stripe Billing fee to your connected account. Both Stripe fees are separate from Movena’s platform administration fee.",
       },
       {
         type: "paragraph",
@@ -75,11 +75,11 @@ export const faqItems = [
     ],
   },
   {
-    question: "Can Movena open our doors—and who do we buy the hardware from?",
+    question: "Can Movena open our doors, and who do we buy the hardware from?",
     content: [
       {
         type: "paragraph",
-        text: "Movena connects memberships to Kisi door access. When a membership lapses, access ends automatically—no door list to update.",
+        text: "Movena connects memberships to Kisi door access. When a membership lapses, access ends automatically, with no door list to update.",
       },
       {
         type: "paragraph",
@@ -108,7 +108,7 @@ export const faqItems = [
     content: [
       {
         type: "paragraph",
-        text: "Yes—when Movena is connected to Kisi and the rest of your physical-security setup is designed for unstaffed operation. Movena can grant an enrolled member facility access from an eligible active membership, or time-bounded access from an eligible booking. Membership cancellations and expiries remove access when the entitlement ends, and an access suspension prevents entry until it is lifted—so reception does not maintain a separate door list.",
+        text: "Yes, when Movena is connected to Kisi and the rest of your physical-security setup is designed for unstaffed operation. Movena can grant an enrolled member facility access from an eligible active membership, or time-bounded access from an eligible booking. Membership cancellations and expiries remove access when the entitlement ends, and an access suspension prevents entry until it is lifted, so reception does not maintain a separate door list.",
       },
       {
         type: "paragraph",
@@ -159,7 +159,7 @@ export const faqItems = [
     content: [
       {
         type: "paragraph",
-        text: "Probably not. Add a Movena enquiry form to your website and submissions go straight to your Leads page—no exports and nothing sitting in an inbox.",
+        text: "Probably not. Add a Movena enquiry form to your website and submissions go straight to your Leads page, with no exports and nothing sitting in an inbox.",
       },
       {
         type: "paragraph",

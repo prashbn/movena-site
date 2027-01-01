@@ -236,7 +236,7 @@ export const blogPosts = [
       {
         heading: "After training and racing",
         paragraphs: [
-          "Begin recovery with a normal meal or snack that contains carbohydrate, protein and fluid. The goal is to restore energy, support adaptation and make the next meal easy—not to find a magical thirty-minute window.",
+          "Begin recovery with a normal meal or snack that contains carbohydrate, protein and fluid. The goal is to restore energy, support adaptation and make the next meal easy, not to find a magical thirty-minute window.",
           "Supplements are optional, not the foundation. The AIS recommends a food-first approach and notes that supplement decisions should be made carefully. Athletes subject to anti-doping rules should be especially cautious and seek qualified advice.",
         ],
       },
@@ -295,7 +295,7 @@ export const blogPosts = [
       {
         heading: "Keep the door system authoritative",
         paragraphs: [
-          "Kisi remains authoritative for doors, hardware, opening schedules and physical access restrictions. Movena supplies the membership and booking eligibility—it does not directly operate an electronic strike, turnstile or maglock.",
+          "Kisi remains authoritative for doors, hardware, opening schedules and physical access restrictions. Movena supplies the membership and booking eligibility. It does not directly operate an electronic strike, turnstile or maglock.",
           "That separation is useful. A membership change can flow into access without your team maintaining another list, while door behaviour remains inside the system designed to manage it.",
         ],
       },
@@ -533,7 +533,7 @@ export const blogPosts = [
         heading: "Look for operating patterns",
         paragraphs: [
           "Individual conversations matter, but the list can also reveal recurring friction: a timetable change, an overcrowded class, a program gap or a payment issue. Review themes without exposing personal notes more broadly than necessary.",
-          "Retention work is strongest when the signal leads back to a change your team can make—not simply a larger volume of messages.",
+          "Retention work is strongest when the signal leads back to a change your team can make, not simply a larger volume of messages.",
         ],
       },
     ],
@@ -607,7 +607,7 @@ export const blogPosts = [
         ],
       },
       {
-        heading: "How do we arrive—and how do we leave?",
+        heading: "How do we arrive, and how do we leave?",
         paragraphs: [
           "Ask what the supplier will import, what your team must clean up, how the cutover is verified and how long the old system should remain available. Then ask for the export path before you sign.",
         ],
@@ -623,7 +623,7 @@ export const blogPosts = [
       "General information only. Verify current pricing, contract terms, integrations and product availability with each supplier. Requirements differ between fitness businesses and jurisdictions.",
     sources: [
       {
-        label: "Movena platform — gym CRM and lead management",
+        label: "Movena platform: gym CRM and lead management",
         publisher: "Movena",
         url: "https://movena.com.au/platform/",
       },

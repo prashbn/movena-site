@@ -23,10 +23,10 @@ export default function BlogPage() {
       <header className="blog-hero">
         <div className="commercial-wrap blog-hero__inner">
           <p className="commercial-kicker">The Movena Journal</p>
-          <h1>Useful notes for people who run gyms—and train in them.</h1>
+          <h1>Useful notes for people who run gyms, and train in them.</h1>
           <p className="blog-hero__lede">
             Practical, carefully sourced articles about gym operations,
-            payments, retention, movement and performance—written to help,
+            payments, retention, movement and performance, written to help,
             not to fill a keyword calendar.
           </p>
         </div>
@@ -60,7 +60,7 @@ export default function BlogPage() {
               sources for claims that can change.
             </p>
             <p>
-              Movena articles provide general education—not legal, financial,
+              Movena articles provide general education, not legal, financial,
               medical, psychological or personalised nutrition advice.
             </p>
           </div>

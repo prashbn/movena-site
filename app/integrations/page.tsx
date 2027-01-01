@@ -28,14 +28,14 @@ export default function IntegrationsPage() {
           <div>
             <p className="commercial-kicker">Movena</p>
             <h1>Your tools.<br />One connected business.</h1>
-            <p className="integrations-hero__lede">Connect the services your gym relies on—from lead capture and payments to access control and accounting.</p>
+            <p className="integrations-hero__lede">Connect the services your gym relies on, from lead capture and payments to access control and accounting.</p>
           </div>
         </div>
       </header>
       <section className="integrations-journey" aria-labelledby="integrations-journey-heading">
         <div className="commercial-wrap">
           <h2 id="integrations-journey-heading">From the first enquiry to the gym floor.</h2>
-          <p className="integrations-journey__lede">One connected member journey—with your team in control.</p>
+          <p className="integrations-journey__lede">One connected member journey, with your team in control.</p>
           <ol className="integrations-journey__steps">
             {memberJourney.map((step, index) => (
               <li key={step.title}>

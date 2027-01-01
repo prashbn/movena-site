@@ -42,7 +42,7 @@ export function HomeLoop({ ownerFirst = false }: { ownerFirst?: boolean } = {}) 
               </div>
             </li>
           </ol>
-          <p className="home-loop-caption">{ownerFirst ? "Illustrative workflow with example results, not a product screenshot." : "Illustrative workflow with example results—not a product screenshot. Results build history; attendance earns badges."}</p>
+          <p className="home-loop-caption">{ownerFirst ? "Illustrative workflow with example results, not a product screenshot." : "Illustrative workflow with example results, not a product screenshot. Results build history; attendance earns badges."}</p>
         </div>
       </div>
     </section>

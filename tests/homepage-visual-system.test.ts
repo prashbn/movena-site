@@ -11,7 +11,7 @@ test("the preserved homepage retains its copy and assets while metadata follows 
   const homeRoute = legacyRoutes.find((route) => route.path === "/");
 
   assert.ok(homepage.includes(copy));
-  assert.equal(homeRoute?.title, "Gym CRM and management software Australia — Movena");
+  assert.equal(homeRoute?.title, "Gym CRM and management software Australia | Movena");
   assert.match(homeRoute?.description ?? "", /Australian gym CRM and management software/);
   assert.match(homeRoute?.socialDescription ?? "", /Run every location from one place/);
   assert.doesNotMatch(homepage, /Memberships, timetable, billing and check-in/);
@@ -124,7 +124,7 @@ test("trade mark notice is limited to the shared header and footer", () => {
   const config = readFileSync("lib/site-config.ts", "utf8");
   const shellCss = readFileSync("styles/premium-shell.css", "utf8");
 
-  assert.match(header, /aria-label="Movena™ — Move for a better you\."/);
+  assert.match(header, /aria-label="Movena™\. Move for a better you\."/);
   assert.match(header, /className="site-logo__trademark" aria-hidden="true">™<\/span>/);
   assert.equal((header.match(/>™<\/span>/g) ?? []).length, 1);
   assert.match(footer, /Movena™ is a trade mark of Movena Holdings Pty Ltd\./);

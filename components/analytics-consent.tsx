@@ -140,14 +140,14 @@ export function AnalyticsConsentManager() {
               <label className="analytics-consent__choice">
                 <input type="checkbox" checked={allowAnalyticsChoice}
                   onChange={(event) => setAllowAnalyticsChoice(event.target.checked)} />
-                <span><strong>Allow analytics</strong> — Google Analytics helps us
+                <span><strong>Allow analytics</strong>: Google Analytics helps us
                   understand website use.</span>
               </label>
             ) : null}
             <label className="analytics-consent__choice">
               <input type="checkbox" checked={allowAdsChoice}
                 onChange={(event) => setAllowAdsChoice(event.target.checked)} />
-              <span><strong>Allow ad measurement</strong> — Shows us whether our ads
+              <span><strong>Allow ad measurement</strong>: Shows us whether our ads
                 lead to enquiries, using cookies and hashed contact details.</span>
             </label>
             <Link href="/legal/privacy/">Read our privacy policy</Link>

@@ -104,7 +104,7 @@ async function runContract() {
   assert.match(homepageHtml, /class="site-shell home-page"/);
   assert.match(homepageHtml, /class="nav site-header"/);
   assert.match(homepageHtml, /class="site-footer"/);
-  assert.match(homepageHtml, /aria-label="Movena™ — Move for a better you\."/);
+  assert.match(homepageHtml, /aria-label="Movena™\. Move for a better you\."/);
   assert.match(homepageHtml, /Movena™ is a trade mark of Movena Holdings Pty Ltd\./);
   assert.match(
     homepageHtml,
@@ -484,7 +484,7 @@ async function runContract() {
     "Unlimited members. Unlimited team. Choose by locations and capabilities—not by member count or seats.",
     "Card, BECS direct debit and PayTo",
     "Your own Stripe account",
-    "Connect Xero directly. Export for Xero, QuickBooks or MYOB—QuickBooks and MYOB are export-only.",
+    "Connect Xero directly. Export for Xero, QuickBooks or MYOB. QuickBooks and MYOB are export-only.",
     "Unlimited members",
     "Unlimited owners, managers, staff &amp; coaches",
     "Access control integration",
@@ -523,7 +523,7 @@ async function runContract() {
     "Google",
     "Bring Google marketing leads into Movena.",
     "Kisi",
-    "Access control integration — listed in Kisi’s marketplace.",
+    "Access control integration, listed in Kisi’s marketplace.",
     "https://www.getkisi.com/integrations/movena",
     "https://docs.kisi.io/marketplace/fitness/movena/",
     "Apple Health",
@@ -592,7 +592,7 @@ async function runContract() {
 
   const blogHtml = await (await fetch(`${origin}/blog/`)).text();
   for (const marker of [
-    "Useful notes for people who run gyms—and train in them.",
+    "Useful notes for people who run gyms, and train in them.",
     "Movement and mental health: a practical, pressure-free guide",
     "Strength training for everyday movement",
     "How to fuel for HYROX training and race day",
