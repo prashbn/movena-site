@@ -52,5 +52,5 @@ test("the homepage has no section numbers and the old homepage is gone", () => {
 test("the Platform page opens with the bench photo, not the old front desk picture", () => {
   const withPhoto = replacePlatformHeroPhoto(page, source);
   assert.doesNotMatch(withPhoto, /front-desk-(?:560|1000)\.jpg/);
-  assert.equal(withPhoto.match(/<img src="\/article-photos\/bench-chat-portrait-1000\.jpg"/g)?.length, 1);
+  assert.equal(withPhoto.match(/<img src="\/article-photos\/bench-chat-full-1600\.jpg"/g)?.length, 1);
 });

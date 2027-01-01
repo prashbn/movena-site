@@ -21,8 +21,8 @@ export function PlatformFeaturePage({ route, questions, children }: {
   );
 }
 
-export function FeatureHero({ eyebrow, title, description, photo, alt }: {
-  eyebrow: string; title: ReactNode; description: string; photo: string; alt: string;
+export function FeatureHero({ eyebrow, title, description, photo, alt, wide = false }: {
+  eyebrow: string; title: ReactNode; description: string; photo: string; alt: string; wide?: boolean;
 }) {
   return (
     <header className="hero">
@@ -42,8 +42,8 @@ export function FeatureHero({ eyebrow, title, description, photo, alt }: {
               <Link className="btn btn-ghost" href="/pricing/">See pricing</Link>
             </div>
           </div>
-          <figure className="shot shot-portrait">
-            <Image src={photo} width={1000} height={1250} alt={alt} priority sizes="(max-width: 900px) 100vw, 500px" />
+          <figure className={`shot ${wide ? "shot-feature" : "shot-portrait"}`}>
+            <Image src={photo} width={wide ? 1600 : 1000} height={wide ? 1067 : 1250} alt={alt} priority sizes="(max-width: 900px) 100vw, 500px" />
           </figure>
         </div>
       </div>

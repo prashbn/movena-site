@@ -16,7 +16,8 @@ export default function GymCrmPage() {
         eyebrow="Gym CRM and lead management"
         title={<>Every enquiry.<br />A clear next step.</>}
         description="Someone is thinking about joining your gym. Give your team one place to follow the conversation, arrange the next step and turn an enquiry into a member."
-        photo="/article-photos/bench-chat-portrait-1000.jpg"
+        wide
+        photo="/article-photos/bench-chat-full-1600.jpg"
         alt="A gym team member talking with someone across a bench in the gym"
       />
       <FeatureFacts items={["Forms, ads + messages", "Reminders for your team", "You approve the facts", "Funnel by location"]} />
