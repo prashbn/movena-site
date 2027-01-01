@@ -134,28 +134,21 @@ export function AnalyticsConsentManager() {
           tabIndex={-1}
         >
           <div className="analytics-consent__copy">
-            <p className="analytics-consent__eyebrow">Your privacy</p>
             <h2>Choose your privacy settings</h2>
-            <p>
-              Optional measurement stays off until you choose. You can change
-              these choices through Analytics settings in the footer.
-            </p>
+            <p>Optional measurement stays off until you choose.</p>
             {measurementId ? (
               <label className="analytics-consent__choice">
                 <input type="checkbox" checked={allowAnalyticsChoice}
                   onChange={(event) => setAllowAnalyticsChoice(event.target.checked)} />
                 <span><strong>Allow analytics</strong> — Google Analytics helps us
-                  understand website use. We do not send your enquiry details to Google.</span>
+                  understand website use.</span>
               </label>
             ) : null}
             <label className="analytics-consent__choice">
               <input type="checkbox" checked={allowAdsChoice}
                 onChange={(event) => setAllowAdsChoice(event.target.checked)} />
-              <span><strong>Allow ad measurement</strong> — OpenAI measures whether
-                ChatGPT ads lead to enquiries using a click identifier and cookies.
-                Its pixel may detect and hash supported contact details in your
-                browser for matching. Raw contact details are not sent through
-                this matching feature.</span>
+              <span><strong>Allow ad measurement</strong> — Shows us whether our ads
+                lead to enquiries, using cookies and hashed contact details.</span>
             </label>
             <Link href="/legal/privacy/">Read our privacy policy</Link>
           </div>
