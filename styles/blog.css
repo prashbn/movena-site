@@ -305,7 +305,8 @@
   margin: 0;
 }
 
-.blog-prose p + p {
+.blog-prose p + p,
+.blog-prose ul + p {
   margin-top: 1rem;
 }
 
