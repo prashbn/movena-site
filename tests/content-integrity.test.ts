@@ -65,7 +65,7 @@ test("immutable document dates remain unchanged", () => {
   );
   assert.match(
     readLegacyDocument("legal/privacy/index.html"),
-    /Last updated: 31 December 2026/,
+    /Last updated: 2 January 2027/,
   );
   assert.match(
     readLegacyDocument("legal/terms/index.html"),

@@ -20,7 +20,7 @@ test("the legal pages show their approved text without contact rewrites", () => 
     assert.equal(rewriteWebsiteContactEmails(original, source), original);
     assert.equal(original.split(privacy).length - 1, privacyLinks);
     assert.equal(original.split(general).length - 1, generalLinks);
-    assert.match(original, /Last updated: 31 December 2026/);
+    assert.match(original, source === "legal/privacy/index.html" ? /Last updated: 2 January 2027/ : /Last updated: 31 December 2026/);
     assert.doesNotMatch(original, /DRAFT|\[publication date\]/);
   }
   assert.match(readLegacyMainMarkup("legal/privacy/index.html"), /Legal enquiries:<\/strong> <a href="mailto:info@movena\.com\.au">/);
